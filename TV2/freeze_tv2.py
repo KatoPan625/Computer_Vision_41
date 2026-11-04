@@ -12,7 +12,7 @@ import shutil
 import sys
 
 
-PROJECT = Path(__file__).resolve().parent
+PROJECT = Path(__file__).resolve().parents[1]
 PACKAGES = ('numpy', 'opencv-python', 'torch', 'torchvision', 'ultralytics',
             'pycocotools', 'PyYAML')
 SCOPE = ('Development-only as-of snapshot; does not retroactively establish the '
@@ -53,6 +53,10 @@ def environment():
 
 def source_file(name):
     path = Path(name)
+    if path.parts and path.parts[0] == 'TV2':
+        path = Path(*path.parts[1:])
+    if not path.parts:
+        return False
     return ((path.suffix == '.py' and (len(path.parts) == 1 or path.parts[0] in ('src', 'tests', 'scripts')))
             or path.parts[0] == 'configs'
             or (len(path.parts) == 1 and (path.name.startswith('requirements') or path.name == '.python-version')))
@@ -94,7 +98,7 @@ def freeze_files(project, output, paths):
     (output / 'README.md').write_text(
         '# TV2 Development — as-of snapshot\n\n' + SCOPE + '\n\n'
         'Verify from the project root (read-only):\n\n'
-        '```powershell\n& \'.\\.venv\\Scripts\\python.exe\' -B freeze_tv2.py verify --manifest '
+        '```powershell\n& \'.\\.venv\\Scripts\\python.exe\' -B TV2\\freeze_tv2.py verify --manifest '
         + (output / 'manifest.json').relative_to(project).as_posix() + '\n```\n\n'
         'A zero exit code means the listed bytes still match, not that training has been reproduced.\n', encoding='utf-8')
     return manifest
@@ -132,6 +136,25 @@ def verify_freeze(manifest_path, project):
     return issues
 
 
+def collect_source_paths(project):
+    """Select TV2 files and shared guides without scanning other members' work."""
+    project = Path(project).resolve()
+    module = project / 'TV2'
+    files = set()
+    for folder in (module, module / 'src', module / 'tests', module / 'scripts'):
+        files.update(folder.glob('*.py'))
+    for pattern in ('configs/*.json', 'requirements*.txt', '.python-version', 'README.md',
+                    'docs/*.md', 'reports/tv2_development/*.*', 'reports/tv2_development/cases/*.*',
+                    'deliverables/tv2_20261104/*.docx', 'deliverables/tv2_20261104/slides/*.pptx',
+                    'deliverables/tv2_20261104/*.json'):
+        files.update(module.glob(pattern))
+    for pattern in ('README.md', 'CONTRIBUTING.md', '.gitignore', 'archive/legacy_20261104.*',
+                    'deliverables/tv2_20261104/*.json',
+                    'deliverables/tv2_20261104/_build/build_slides.mjs'):
+        files.update(project.glob(pattern))
+    return sorted(path for path in files if path.is_file())
+
+
 def collect_paths(project):
     """Use explicit Development metadata; never recursively discover the data tree."""
     project = Path(project).resolve()
@@ -146,18 +169,8 @@ def collect_paths(project):
         files.add(path)
         return path
 
-    for folder in (project, project / 'src', project / 'tests', project / 'scripts'):
-        for path in folder.glob('*.py'):
-            add(path)
-    for pattern in ('configs/*.json', 'requirements*.txt', '.python-version'):
-        for path in project.glob(pattern):
-            add(path)
-    for pattern in ('README.md', 'docs/*.md', 'archive/legacy_20261104.*', 'deliverables/tv2_20261104/*.docx',
-                    'deliverables/tv2_20261104/slides/*.pptx',
-                    'deliverables/tv2_20261104/*.json',
-                    'deliverables/tv2_20261104/_build/build_slides.mjs'):
-        for path in project.glob(pattern):
-            add(path)
+    for path in collect_source_paths(project):
+        add(path)
     derived = project / 'derived/detection/development_v1'
     manifest = json.loads(add(derived / 'manifest.json').read_text(encoding='utf-8'))
     if manifest.get('split') != 'Development' or manifest.get('classes') != ['D00', 'D10', 'D20']:
@@ -192,6 +205,9 @@ def collect_paths(project):
         replay = project / 'results/tv2_integration_20261104' / (model + '_cache_replay02')
         if replay.is_dir():
             runs.append(replay)
+        layout_replay = project / 'results/tv2_integration_20261104' / (model + '_layout_replay01')
+        if layout_replay.is_dir():
+            runs.append(layout_replay)
         for run in runs:
             config = json.loads(add(run / 'run_config.json').read_text(encoding='utf-8'))
             if config.get('split') != 'Development':
@@ -202,7 +218,7 @@ def collect_paths(project):
                 for filename in ('metrics.json', 'by_stratum.csv', 'by_class.csv', 'per_image.csv'):
                     add(run / subset / filename)
     for folder in ('results/detector_calibration/run01', 'results/detector_summary/final01',
-                   'results/detector_summary/clean_20261104'):
+                   'results/detector_summary/clean_20261104', 'results/detector_summary/layout_20261104'):
         for pattern in ('*.json', '*.csv', '*.md', '*.png'):
             for path in (project / folder).glob(pattern):
                 add(path)

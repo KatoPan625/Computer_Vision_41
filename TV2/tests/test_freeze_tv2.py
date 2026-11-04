@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from freeze_tv2 import freeze_files, verify_freeze
+from freeze_tv2 import collect_source_paths, freeze_files, source_file, verify_freeze
 
 
 class FreezeTV2Tests(unittest.TestCase):
@@ -64,6 +64,27 @@ class FreezeTV2Tests(unittest.TestCase):
         path.write_text(json.dumps(manifest), encoding='utf-8')
         with self.assertRaises(ValueError):
             verify_freeze(path, self.root)
+
+    def test_tv2_source_prefix_is_copied_without_other_member_code(self):
+        for name in ('TV2/src/model.py', 'TV2/configs/detector_A.json',
+                     'TV2/requirements-detectors.txt', 'TV2/.python-version'):
+            with self.subTest(name=name):
+                self.assertTrue(source_file(name))
+        self.assertFalse(source_file('TV3/src/model.py'))
+
+    def test_source_inventory_keeps_tv2_and_shared_guides_only(self):
+        names = ['README.md', 'CONTRIBUTING.md', '.gitignore', 'TV2/run_detectors.py',
+                 'TV2/src/model.py', 'TV2/configs/detector_A.json', 'TV2/docs/protocol.md',
+                 'TV3/src/model.py', 'TV4/run_metrics.py']
+        for name in names:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('fixture\n', encoding='utf-8')
+        paths = collect_source_paths(self.root)
+        manifest = freeze_files(self.root, self.output, paths)
+        self.assertEqual(set(manifest['files']), set(names[:7]))
+        self.assertTrue((self.output/'snapshot/TV2/src/model.py').is_file())
+        self.assertFalse((self.output/'snapshot/TV3').exists())
 
 
 if __name__ == '__main__':

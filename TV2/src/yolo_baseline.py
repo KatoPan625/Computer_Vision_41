@@ -17,11 +17,11 @@ from src.image_io import read_image
 from src.detector_data import CLASSES, apply_clahe
 
 
-PROJECT = Path(__file__).resolve().parents[1]
+WORKSPACE = Path(__file__).resolve().parents[2]
 
 
 def _configure_ultralytics():
-    config = PROJECT / ".cache" / "ultralytics"
+    config = WORKSPACE / ".cache" / "ultralytics"
     os.environ["YOLO_CONFIG_DIR"] = str(config)
     os.environ["YOLO_AUTOINSTALL"] = "False"
     os.environ["YOLO_OFFLINE"] = "True"

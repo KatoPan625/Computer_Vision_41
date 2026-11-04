@@ -20,7 +20,7 @@ from src.detector_data import CLASSES
 from src.box_utils import box_iou
 
 
-PROJECT = Path(__file__).resolve().parent
+PROJECT = Path(__file__).resolve().parents[1]
 TIERS = ("Tuong_phan_thap", "Tuong_phan_trung_binh", "Tuong_phan_cao", "ALL")
 CASES = ("Japan_000070", "Japan_000091", "Japan_001180")
 
@@ -263,7 +263,7 @@ def build_report(output: Path, data_root: Path = PROJECT / "Du_lieu_thu_nghiem")
               "Các ảnh lỗi và bảng cho biết pipeline chưa giải quyết được mọi trường hợp, chưa chứng minh nhân quả riêng của C.", "",
               "Các phần còn thiếu để nghiệm thu TV2: tích hợp P do Khôi bàn giao, thống nhất protocol cuối với Tiến/Đạt, quyền chạy Evaluation của An, E1 chính thức và diễn tập. "
               "Không coi báo cáo này là E1 hoặc toàn bộ TV2 đã hoàn thành.", "", "## Tái lập báo cáo", "", "```powershell",
-              "& '.\\.venv\\Scripts\\python.exe' build_detector_report.py --output results\\detector_summary\\report_recheck_01", "```", "",
+              "& '.\\.venv\\Scripts\\python.exe' TV2\\build_detector_report.py --output results\\detector_summary\\report_recheck_01", "```", "",
               "Lệnh chỉ đọc artifact Development đã lưu, kiểm tra hash/chọn checkpoint và tạo CSV/PNG/Markdown trong output mới; không nạp model, train hoặc đọc Evaluation. "
               "Để tái lập dự đoán/huấn luyện, dùng lệnh detector đã ghi trong tài liệu TV2 và các run_config/training_config tương ứng."]
     (output / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

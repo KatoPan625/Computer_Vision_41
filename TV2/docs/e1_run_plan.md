@@ -1,5 +1,7 @@
 # Kế hoạch E1 detector — CHƯA CHẠY EVALUATION
 
+> Chạy các lệnh thực nghiệm từ **gốc repo** `Computer_Vision_41`. Code/config ở `TV2/`; dữ liệu, weights, results, derived và `.venv` ở gốc repo. Riêng test dùng `Push-Location TV2` như ví dụ bên dưới.
+
 A/B/C đã có checkpoint và kết quả Development. **Evaluation vẫn chưa chạy; CLI hiện tại chỉ hỗ trợ Development.** Kế hoạch/lệnh Otsu trước đây không còn áp dụng cho phương án detector/mAP mới và được thay bằng tài liệu này.
 
 Cập nhật04/11: Khôi chưa bàn giao P. Phần tiếp nhận cache và snapshot đã được triển khai, xem [TV2_DELIVERY](TV2_DELIVERY.md) và [hợp đồng P](p_handoff_contract.md). Chúng không thay nghiệm thu P/runner hay cấp quyền Evaluation. Theo Sheet, B05 còn phụ thuộc B04/P04, nên không chạy sớm chỉ để điền ô còn thiếu.
@@ -7,7 +9,7 @@ Cập nhật04/11: Khôi chưa bàn giao P. Phần tiếp nhận cache và snaps
 ## Kiểm tra trước khi xin quyền chạy
 
 - [ ] Nhóm xác nhận ba lớp D00/D10/D20, tọa độ XML/box, hồ sơ phân tầng và ảnh âm; Đạt xác nhận nguồn dữ liệu và sự tách biệt với dữ liệu train của checkpoint.
-- [ ] Freeze code, `requirements-detectors.txt`, config A/B/C, hash weights và manifest Development; lưu ngày/người xác nhận.
+- [ ] Freeze code, `TV2/requirements-detectors.txt`, config A/B/C, hash weights và manifest Development; lưu ngày/người xác nhận.
 - [ ] Dùng đúng checkpoint chọn trên inner-validation: A epoch 12 `best_common_map50.pt`, B epoch 5 `best_common_map50.pt`, C epoch 3 `best.pt`. Không thay bằng epoch cuối hoặc native best YOLO.
 - [ ] Giữ score floor .001, NMS .5, cap 100, backend COCO bbox; cutoff P/R/F1 A=.15/B=.05/C=.10 đã chọn trên validation. Không chọn lại bằng đường cong Evaluation.
 - [ ] Tiến xác nhận evaluator/runner chung; Khôi bàn giao P và cấu hình khi cần so sánh P. P hiện còn thiếu, nên B04 chưa tích hợp thật.
@@ -17,8 +19,10 @@ Cập nhật04/11: Khôi chưa bàn giao P. Phần tiếp nhận cache và snaps
 
 ```powershell
 Set-Location 'D:\Projects\XLAVTGMT\Computer_Vision_41'
-& '.\.venv\Scripts\python.exe' -m unittest discover -s tests -v
-& '.\.venv\Scripts\python.exe' run_detectors.py --config configs\detector_A.json evaluate --model A --checkpoint results\detector_training\A_run01\best_common_map50.pt --output results\detector_development\A_before_e1_recheck01
+Push-Location TV2
+& '..\.venv\Scripts\python.exe' -B -m unittest discover -s tests -v
+Pop-Location
+& '.\.venv\Scripts\python.exe' -B TV2\run_detectors.py --config TV2\configs\detector_A.json evaluate --model A --checkpoint results\detector_training\A_run01\best_common_map50.pt --output results\detector_development\A_before_e1_recheck01
 ```
 
 Các lệnh B/C tương ứng ở [detector_handoff.md](detector_handoff.md). Output phải mới. Lệnh `evaluate` ở trên chỉ chấm 63 ảnh Development rồi tách inner-train/inner-validation; **không phải lệnh Evaluation**. Không thêm `--split Evaluation`: parser hiện không hỗ trợ và sẽ từ chối.

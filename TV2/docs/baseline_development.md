@@ -31,27 +31,27 @@ AP/P/R/F1 đều ở thang [0,1]. Việc chọn lại confidence chỉ đổi P/
 | Cao | 6 | 1/0/3 | 0.084541 | 0.058797 | 0.332927 |
 | Toàn validation | 18 | 6/5/5 | 0.253881 | 0.096671 | 0.168588 |
 
-Tầng thấp chỉ có D10; tầng cao không có D10. AP lớp không có GT là **N/A**, không tự thay bằng 0. Bảng theo class và mẫu số nằm trong [validation_by_class.csv](../results/detector_summary/final01/validation_by_class.csv). Thành phần lớp, số ảnh âm, tỷ lệ mục tiêu và cảnh nền khác nhau nên đường AP theo tầng chưa tách riêng tác động tương phản.
+Tầng thấp chỉ có D10; tầng cao không có D10. AP lớp không có GT là **N/A**, không tự thay bằng 0. Bảng theo class và mẫu số nằm trong [validation_by_class.csv](../reports/tv2_development/validation_by_class.csv). Thành phần lớp, số ảnh âm, tỷ lệ mục tiêu và cảnh nền khác nhau nên đường AP theo tầng chưa tách riêng tác động tương phản.
 
-![AP50 theo tầng](../results/detector_summary/final01/validation_ap50.png)
+![AP50 theo tầng](../reports/tv2_development/validation_ap50.png)
 
-![Đường chọn checkpoint](../results/detector_summary/final01/training_curves.png)
+![Đường chọn checkpoint](../reports/tv2_development/training_curves.png)
 
 ## Ba ca thất bại A trên validation nội bộ
 
-Các GT được đọc từ XML gốc. Phân tích là chẩn đoán Development; không thay ít nhất ba ca Evaluation thật của E1. [case_diagnostics.csv](../results/detector_summary/final01/case_diagnostics.csv) lưu best IoU đúng lớp trên mọi score, score tương ứng, kết quả sau confidence và trạng thái ghép 0,25/0,15.
+Các GT được đọc từ XML gốc. Phân tích là chẩn đoán Development; không thay ít nhất ba ca Evaluation thật của E1. [case_diagnostics.csv](../reports/tv2_development/case_diagnostics.csv) lưu best IoU đúng lớp trên mọi score, score tương ứng, kết quả sau confidence và trạng thái ghép 0,25/0,15.
 
 **Japan_000070 — tầng thấp, hai D10, TP/FP/FN=0/0/2.** Nét nứt mảnh gần vạch sơn. GT0 có ứng viên đúng lớp IoU=0,648758 nhưng score=0,002748; GT1 best IoU đúng lớp chỉ0,036332. Như vậy một GT có vấn đề confidence, GT còn lại chưa có hình học box đúng lớp tốt; không thể gọi cả hai là đơn thuần “không thấy nét nứt vì tương phản”.
 
-[Ảnh gốc](../results/detector_development/A_calibrated01/cases/Japan_000070_original.png) · [GT/pred](../results/detector_development/A_calibrated01/overlays/Japan_000070.png)
+[Ảnh gốc](../reports/tv2_development/cases/Japan_000070_original.png) · [GT/pred](../reports/tv2_development/cases/Japan_000070_overlay.png)
 
 **Japan_000091 — tầng trung bình, một D00, TP/FP/FN=0/0/1.** Nét nứt nhỏ/ngắn theo góc nhìn. Có ứng viên đúng lớp IoU=0,677122 nhưng score=0,013368, dưới cả0,25 và0,15. Việc bị bỏ sót ở operating point này liên quan confidence; kích thước/góc nhìn vẫn là yếu tố nhiễu.
 
-[Ảnh gốc](../results/detector_development/A_calibrated01/cases/Japan_000091_original.png) · [GT/pred](../results/detector_development/A_calibrated01/overlays/Japan_000091.png)
+[Ảnh gốc](../reports/tv2_development/cases/Japan_000091_original.png) · [GT/pred](../reports/tv2_development/cases/Japan_000091_overlay.png)
 
 **Japan_001180 — tầng cao, một D20, TP/FP/FN=0/1/1.** GT D20 rộng có ứng viên đúng lớp IoU=0,875084 nhưng score=0,097759, thấp hơn ngưỡng0,15. Dự đoán qua ngưỡng là D00 score=0,396662, box nhỏ với IoU chỉ0,039135 đối với GT. Có cả confidence, class và định vị; sửa tên lớp của box D00 đó cũng chưa làm nó khớp GT.
 
-[Ảnh gốc](../results/detector_development/A_calibrated01/cases/Japan_001180_original.png) · [GT/pred](../results/detector_development/A_calibrated01/overlays/Japan_001180.png)
+[Ảnh gốc](../reports/tv2_development/cases/Japan_001180_original.png) · [GT/pred](../reports/tv2_development/cases/Japan_001180_overlay.png)
 
 Không tiếp tục hạ confidence riêng cho ba ca để làm đẹp số. Đây là bằng chứng mô hình không ổn định ở một số mẫu, chưa phải can thiệp kiểm soát chứng minh C là nguyên nhân độc lập.
 
@@ -63,12 +63,12 @@ A cao nhất về AP50 trong ba cấu hình; C cao hơn A về AP50–95, nên k
 
 ## Artifact và tái lập
 
-- [Báo cáo tự sinh](../results/detector_summary/final01/report.md), [model_summary.csv](../results/detector_summary/final01/model_summary.csv), [bảng theo tầng](../results/detector_summary/final01/validation_comparison.csv), [manifest](../results/detector_summary/final01/manifest.json).
+- [Báo cáo tự sinh](../reports/tv2_development/report.md), [model_summary.csv](../reports/tv2_development/model_summary.csv), [bảng theo tầng](../reports/tv2_development/validation_comparison.csv), manifest nguồn trong `results/detector_summary/final01/manifest.json` (gói artifact đầy đủ, không kèm Git).
 - Kết quả nguồn: `results/detector_training/{A,B,C}_run01/`, `results/detector_development/{A,B,C}_run01/` và `{A,B,C}_calibrated01/`.
 
 ```powershell
 Set-Location 'D:\Projects\XLAVTGMT\Computer_Vision_41'
-& '.\.venv\Scripts\python.exe' build_detector_report.py --output results\detector_summary\report_recheck_01
+& '.\.venv\Scripts\python.exe' -B TV2\build_detector_report.py --output results\detector_summary\report_recheck_01
 ```
 
 Lệnh tổng hợp chỉ đọc artifact/GT Development, xác nhận đủ18/63 bản ghi, split45/18, checkpoint tốt nhất, hash predictions và AP fixed/calibrated; xuất CSV, PNG và Markdown trong output mới. Không nạp model hay chạy inference, không đọc Evaluation. Lệnh chạy lại detector/huấn luyện theo tài liệu và config thực tế của TV2; báo cáo này không tự thay bước chạy mô hình.

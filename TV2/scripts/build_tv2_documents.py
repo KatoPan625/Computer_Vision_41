@@ -14,8 +14,9 @@ from docx.shared import Inches, Pt, RGBColor
 
 
 ROOT = Path(__file__).resolve().parents[1]
+WORKSPACE = ROOT.parent
 OUT = ROOT / "deliverables/tv2_20261104"
-SUMMARY = ROOT / "results/detector_summary/final01"
+SUMMARY = WORKSPACE / "results/detector_summary/final01"
 REFERENCES = [
     ("RDD2022 và nguồn ảnh", "https://arxiv.org/abs/2209.08538"),
     ("YOLOv8", "https://docs.ultralytics.com/models/yolov8/"),
@@ -168,7 +169,7 @@ def build():
         doc.add_heading(f"{image_id} {tier.lower()}", 2)
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.add_run().add_picture(str(ROOT / f"results/detector_development/A_calibrated01/overlays/{image_id}.png"), width=Inches(1.65))
+        p.add_run().add_picture(str(WORKSPACE / f"results/detector_development/A_calibrated01/overlays/{image_id}.png"), width=Inches(1.65))
         paragraph(doc, f"GT {label}; TP/FP/FN = {counts}. {analysis}")
 
     doc.add_page_break()
@@ -177,8 +178,8 @@ def build():
     paragraph(doc, "Trước E1 cần nhóm xác nhận protocol, quy ước tọa độ XML và hồ sơ chia tầng; nhận code/weights/config/class mapping P; khóa snapshot code, config, weights và môi trường; sau đó An cho phép mở Evaluation rõ ràng. E1 phải dùng cấu hình đã khóa, giữ đủ ảnh âm, báo cáo từng tầng/tổng/lớp và phân tích ít nhất ba ca lỗi Evaluation thật. Không chọn lại cutoff trên Evaluation.")
     paragraph(doc, "Kết quả hiện mới có một seed và validation nhỏ. Backbone đóng băng cùng ngân sách ngắn hạn chế mức fine-tune. Môi trường hiện kế thừa system-site-packages, chưa kiểm tra cài sạch trên máy khác; seed cố định không bảo đảm bitwise giống trên mọi phần cứng. Các tiêu chí tương phản do Đạt bàn giao chưa được nghiên cứu này xác nhận là chỉ số đo tương phản cục bộ riêng của nét nứt.")
     doc.add_heading("Tái lập từ artifact", 1)
-    paragraph(doc, "Lệnh test: .venv\\Scripts\\python.exe -m unittest discover -s tests -v. Lệnh tổng hợp: .venv\\Scripts\\python.exe build_detector_report.py --output results\\detector_summary\\report_recheck_moi. Output phải mới. Bộ tổng hợp đọc kết quả đã lưu, không huấn luyện hoặc chạy inference; metric kiểm chứng nằm ở results/detector_development/{A,B,C}_calibrated01/inner_validation/metrics.json.")
-    paragraph(doc, "Nguồn các số: results/detector_summary/final01/model_summary.csv, validation_comparison.csv, validation_by_class.csv và case_diagnostics.csv. Metadata/checkpoint ở results/detector_training/{A,B,C}_run01; cutoff ở configs/detector_A.json, detector_B.json, detector_C.json. Cách chạy từng model trong docs/detector_handoff.md.")
+    paragraph(doc, "Từ repo root, vào TV2 để chạy test bằng ..\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v, rồi trở về repo root. Lệnh tổng hợp: .venv\\Scripts\\python.exe TV2\\build_detector_report.py --output results\\detector_summary\\report_recheck_moi. Output phải mới. Bộ tổng hợp đọc kết quả đã lưu, không huấn luyện hoặc chạy inference; metric kiểm chứng nằm ở results/detector_development/{A,B,C}_calibrated01/inner_validation/metrics.json.")
+    paragraph(doc, "Nguồn các số: results/detector_summary/final01/model_summary.csv, validation_comparison.csv, validation_by_class.csv và case_diagnostics.csv. Metadata/checkpoint ở results/detector_training/{A,B,C}_run01; cutoff ở TV2/configs/detector_A.json, detector_B.json, detector_C.json. Cách chạy từng model trong TV2/docs/detector_handoff.md.")
     doc.add_heading("Tài liệu tham khảo", 1)
     for i, (title, url) in enumerate(REFERENCES, 1):
         p = paragraph(doc, f"[{i}] {title}. {url}")
@@ -192,8 +193,8 @@ def build():
     assert len(Document(output).tables) == 3
     assert len(Document(output).inline_shapes) == 3
     inputs = [SUMMARY / n for n in ["model_summary.csv", "validation_comparison.csv", "case_diagnostics.csv"]]
-    provenance = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
-    (OUT / "document_sources.json").write_text(json.dumps({"scope": "Development only, not official E1", "inputs": provenance, "source_script": str(Path(__file__).relative_to(ROOT)), "docx_sha256": hashlib.sha256(output.read_bytes()).hexdigest(), "docx_render_status": "pending"}, indent=2), encoding="utf-8")
+    provenance = {str(p.relative_to(WORKSPACE)): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
+    (OUT / "document_sources.json").write_text(json.dumps({"scope": "Development only, not official E1", "inputs": provenance, "source_script": str(Path(__file__).relative_to(WORKSPACE)), "docx_sha256": hashlib.sha256(output.read_bytes()).hexdigest(), "docx_render_status": "pending"}, indent=2), encoding="utf-8")
     print(output)
 
 

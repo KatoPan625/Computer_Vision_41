@@ -16,3 +16,6 @@ deliverables/**/document_sources.json
 .env
 .env.*
 !.env.example
+*.pt
+*.pth
+*.onnx

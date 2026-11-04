@@ -71,7 +71,7 @@ Các phần còn thiếu để nghiệm thu TV2: tích hợp P do Khôi bàn gia
 ## Tái lập báo cáo
 
 ```powershell
-& '.\.venv\Scripts\python.exe' build_detector_report.py --output results\detector_summary\report_recheck_01
+& '.\.venv\Scripts\python.exe' -B TV2\build_detector_report.py --output results\detector_summary\report_recheck_01
 ```
 
 Lệnh chỉ đọc artifact Development đã lưu, kiểm tra hash/chọn checkpoint và tạo CSV/PNG/Markdown trong output mới; không nạp model, train hoặc đọc Evaluation. Để tái lập dự đoán/huấn luyện, dùng lệnh detector đã ghi trong tài liệu TV2 và các run_config/training_config tương ứng.

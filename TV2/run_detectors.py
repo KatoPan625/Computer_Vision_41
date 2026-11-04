@@ -20,8 +20,9 @@ from src.detector_metrics import evaluate_detections
 
 
 PROJECT = Path(__file__).resolve().parent
-os.environ.setdefault("YOLO_CONFIG_DIR", str(PROJECT / ".cache" / "ultralytics"))
-os.environ.setdefault("TORCH_HOME", str(PROJECT / ".cache" / "torch"))
+WORKSPACE = PROJECT.parent
+os.environ.setdefault("YOLO_CONFIG_DIR", str(WORKSPACE / ".cache" / "ultralytics"))
+os.environ.setdefault("TORCH_HOME", str(WORKSPACE / ".cache" / "torch"))
 os.environ.setdefault("YOLO_AUTOINSTALL", "false")
 
 
@@ -179,14 +180,14 @@ def train(args, config, samples, manifest):
     if args.model == "C":
         from src.faster_rcnn_baseline import train_faster
         result = train_faster(samples, split["train_ids"], split["val_ids"], args.output,
-                              PROJECT / "weights/pretrained/fasterrcnn_resnet50_fpn_coco-258fb6c6.pth",
+                              WORKSPACE / "weights/pretrained/fasterrcnn_resnet50_fpn_coco-258fb6c6.pth",
                               device=config["device"], seed=config["seed"], threads=config["threads"],
                               **config["faster"])
     else:
         from src.yolo_baseline import train_yolo
         variant = "clahe" if args.model == "B" else "raw"
         result = train_yolo(Path(manifest["dataset_paths"][variant]), val_samples, args.output,
-                            PROJECT / "weights/pretrained/yolov8n.pt", preprocess=variant,
+                            WORKSPACE / "weights/pretrained/yolov8n.pt", preprocess=variant,
                             seed=config["seed"], threads=config["threads"], **config["yolo"])
     # Recheck source inputs after training; training never opens the held-out split.
     ensure_data(args.data_root, args.derived, config)
@@ -348,12 +349,12 @@ def score_cache(args, config, samples, manifest):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config",type=Path,default=PROJECT/"configs/detector_experiment.json")
-    parser.add_argument("--data-root",type=Path,default=PROJECT/"Du_lieu_thu_nghiem")
-    parser.add_argument("--derived",type=Path,default=PROJECT/"derived/detection/development_v1")
+    parser.add_argument("--data-root",type=Path,default=WORKSPACE/"Du_lieu_thu_nghiem")
+    parser.add_argument("--derived",type=Path,default=WORKSPACE/"derived/detection/development_v1")
     subs=parser.add_subparsers(dest="command",required=True)
     subs.add_parser("prepare")
     calibration=subs.add_parser("calibrate")
-    calibration.add_argument("--runs-root",type=Path,default=PROJECT/"results/detector_development")
+    calibration.add_argument("--runs-root",type=Path,default=WORKSPACE/"results/detector_development")
     calibration.add_argument("--output",type=Path,required=True)
     scoring=subs.add_parser("score",help="Score a supplied Development cache; no P implementation or model inference")
     scoring.add_argument("--model",choices=("A","B","C","P"),required=True)
