@@ -1,0 +1,31 @@
+{
+  "scope": "External assets needed for full Development inference/reproduction; not included in Git",
+  "data": "Development63images/XML from Dat; inner split in split.json",
+  "checkpoints": [
+    {
+      "model_id": "A",
+      "relative_path": "results/detector_training/A_run01/best_common_map50.pt",
+      "sha256": "d87e3994df2b716efbd4fa9422caa9f458b389fdf44b2e6e698244fe952932be",
+      "bytes": 21529677,
+      "selected_epoch": 12,
+      "distribution": "Request trained checkpoint from An; binary not included in Git"
+    },
+    {
+      "model_id": "B",
+      "relative_path": "results/detector_training/B_run01/best_common_map50.pt",
+      "sha256": "1e60e9d15f223905a55af7608b71cbd455224455b93f0d039ce61296d5aef567",
+      "bytes": 21528781,
+      "selected_epoch": 5,
+      "distribution": "Request trained checkpoint from An; binary not included in Git"
+    },
+    {
+      "model_id": "C",
+      "relative_path": "results/detector_training/C_run01/best.pt",
+      "sha256": "c9a9a015b6e384a98cd48e6567b1162037889104905fc75545163f8e5cd68d24",
+      "bytes": 165751521,
+      "selected_epoch": 3,
+      "distribution": "Request trained checkpoint from An; binary not included in Git"
+    }
+  ],
+  "evaluation": "Not read or published"
+}

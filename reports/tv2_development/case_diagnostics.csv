@@ -1,0 +1,5 @@
+﻿image_id,stratum,gt_index,gt_label,gt_box,best_correct_class_iou_all_scores,score_of_best_correct_class_iou,max_correct_class_score,best_correct_class_iou_above_confidence,best_any_class_iou_above_confidence,best_any_class_label_above_confidence,best_any_class_score_above_confidence,matched_at_confidence_025,matched_at_selected_confidence
+Japan_000070,Tuong_phan_thap,0,D10,"[384, 410, 476, 434]",0.6487577648603127,0.0027479513082653284,0.009028568863868713,0.0,0.0,,0.0,False,False
+Japan_000070,Tuong_phan_thap,1,D10,"[326, 337, 368, 350]",0.03633170983082717,0.0024333735927939415,0.009028568863868713,0.0,0.0,,0.0,False,False
+Japan_000091,Tuong_phan_trung_binh,0,D00,"[262, 424, 292, 472]",0.6771222753056751,0.013368015177547932,0.013368015177547932,0.0,0.0,,0.0,False,False
+Japan_001180,Tuong_phan_cao,0,D20,"[4, 363, 562, 600]",0.8750842502060142,0.09775948524475098,0.09775948524475098,0.0,0.03913484391307237,D00,0.3966618776321411,False,False
