@@ -1,0 +1,44 @@
+# Môi trường Python và cache cục bộ của TV3
+/.venv/
+/venv/
+/.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Dữ liệu gốc/dẫn xuất và output chạy; chia sẻ riêng khi bàn giao
+/Du_lieu_thu_nghiem/
+/Du_lieu_thu_nghiem*.zip
+/derived/
+/results/
+/weights/
+/logs/
+/archive/
+
+# Checkpoint và model export, kể cả khi đặt ngoài weights/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.engine
+
+# Biến môi trường riêng; giữ file mẫu để hướng dẫn cấu hình
+.env
+.env.*
+!.env.example
+
+# File tạm editor/hệ điều hành
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Giữ src/, tests/, configs/, docs/, reports/, requirements và đề gốc trong Git.
+# Không ignore toàn bộ JSON/CSV/PNG/PDF vì có thể là tài liệu/minh chứng cần bàn giao.
