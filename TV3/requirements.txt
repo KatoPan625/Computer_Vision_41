@@ -1,0 +1,14 @@
+# Python 3.13, CPU environment matching the existing TV2 detector protocol.
+# Exact baseline pins remain owned by TV2; do not duplicate or edit them here.
+--extra-index-url https://download.pytorch.org/whl/cpu
+-r ../TV2/requirements-detectors.txt
+
+# Select CPU wheels explicitly instead of installing the CUDA distributions.
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+
+# Run the existing unittest-compatible suite through pytest as requested.
+pytest==9.2.0
+
+# Imported directly by TV2/build_detector_report.py.
+matplotlib==3.11.2
