@@ -239,24 +239,3 @@ Deadline lấy từ đặc tả trong repo, chưa kiểm Sheet trực tuyến. P
 P01 được giữ **nguyên toàn file** trong lượt pre-push: SHA256 `29a9ba3aa80a88a88c00c0a90c84c02133024edb53ede6d86931d077fa2fd6fc`. Hash nội dung giữa hai marker đăng ký trước, không gồm marker: `3bb333040e5cee4e9316f424fe8b31d59af90f52ff4a31b7a3fa48f56af29b1a`. Có timestamp/hash local gốc; chưa có commit trước code để chứng minh thứ tự qua Git. Các dòng trạng thái cũ trong P01 là snapshot của lượt review P01; trạng thái sử dụng hiện tại đọc ở README này, không sửa dự đoán sau thực nghiệm.
 
 Pre-push review đã phát hiện converter dùng `assert` cho hàng rào checksum/geometry; đã thay bằng lỗi tường minh và thêm một test chạy Python `-O`, chứng minh nguồn thay sau QA vẫn bị từ chối. Không đổi thuật toán, kiến trúc, dữ liệu gốc, baseline, runner hoặc metric.
-
-## 9. File đưa lên Git và minh chứng
-
-Nên bàn giao `README.md`, `.gitignore`, hai requirements, `src/`, `scripts/`, `tests/`, `docs/proposed_method/P01_theory.md`; kèm đặc tả/đề bài và các báo cáo Markdown khi nhóm cần đối chiếu. Các báo cáo audit là lịch sử, không dùng dòng trạng thái cũ thay kết luận hiện tại.
-
-Không đưa `.venv/`, `.cache/`, `__pycache__/`, dữ liệu gốc/ZIP, `derived/`, `results/`, credentials/`.env`, checkpoint chưa duyệt lên GitHub. Hai JSON lịch sử `reports/proposed_method/environment_setup_evidence.json` và `repository_audit_evidence.json` có đường dẫn riêng của máy chạy; hiện chưa tracked, nên để ngoài lần stage bàn giao hoặc làm bản lược thông tin riêng sau khi review. Không sửa bằng chứng gốc chỉ để đổi hash. Không phát hiện file bàn giao rỗng, bản trùng byte hoặc secret theo các mẫu quét phổ biến; đây không phải bảo đảm phát hiện mọi loại secret.
-
-Minh chứng nhỏ để review đã được tóm tắt ở mục smoke cùng hash checkpoint; nếu cần JSON/log gốc, chia sẻ artifact riêng đã bỏ đường dẫn riêng tư, không force-add cả `results/` hoặc checkpoint. Bản raw cục bộ vẫn giữ để truy vết.
-
-Trước thao tác Git của người bàn giao, kiểm tra bằng các lệnh chỉ đọc:
-
-```bash
-git status --short
-git diff -- TV3/README.md
-git diff --cached --name-only
-git ls-files TV3
-git ls-files --others --exclude-standard TV3
-git check-ignore TV3/.venv/bin/python TV3/derived/p02_development_v1/data.yaml
-```
-
-Snapshot pre-push: nhánh `TV3`, remote `origin` là repository chung, chưa có upstream cho nhánh TV3. Chỉ `TV3/README.md` đã tracked; source/P01 và các file mới còn untracked, index trống. Không có commit local mới so với `origin/main` lưu tại máy; chưa fetch để xác minh remote mới nhất. Vì vậy push ngay hiện tại **chưa đưa P01/P02 lên GitHub**; cần chọn đúng file TV3 để stage/commit trong bước riêng sau review. `.agents/` và `skills-lock.json` ngoài TV3 không thuộc gói bàn giao này.
