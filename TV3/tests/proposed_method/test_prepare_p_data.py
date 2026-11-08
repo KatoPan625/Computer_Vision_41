@@ -7,6 +7,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 
@@ -95,6 +96,38 @@ def test_export_preserves_split_raw_pixels_and_all_three_class_ids(tool, inputs)
     assert not (inputs['out']/'clahe').exists()
 
 
+def test_inspect_relocated_audit_uses_only_current_development(tool, inputs, monkeypatch):
+    recorded = inputs['root'] / 'absent_original/TV3/Du_lieu_thu_nghiem'
+    current = inputs['root'] / 'clone/TV3/Du_lieu_thu_nghiem'
+    shutil.copytree(inputs['data'] / 'Chia_tap_du_lieu/Development',
+                    current / 'Chia_tap_du_lieu/Development')
+    audit = json.loads(inputs['audit'].read_text())
+    audit['data_root'] = str(recorded)
+    inputs['audit'].write_text(json.dumps(audit))
+    original_bytes = inputs['audit'].read_bytes()
+    original_stat, original_open = os.stat, Path.open
+
+    def check(value):
+        if isinstance(value, (str, os.PathLike)):
+            assert not Path(value).is_relative_to(recorded.parents[1])
+            assert 'Evaluation' not in Path(value).parts
+
+    def metadata(path, *args, **kwargs):
+        check(path)
+        return original_stat(path, *args, **kwargs)
+
+    def opened(path, *args, **kwargs):
+        check(path)
+        return original_open(path, *args, **kwargs)
+
+    monkeypatch.setattr(os, 'stat', metadata)
+    monkeypatch.setattr(Path, 'open', opened)
+    samples, report = tool.inspect_development(current, inputs['split'], inputs['audit'])
+    assert len(samples) == 63 and len(report['source_sha256']) == 126
+    assert all(sample.image_path.is_relative_to(current) for sample in samples)
+    assert inputs['audit'].read_bytes() == original_bytes
+
+
 # Một ID bị trộn vào cả hai tập phải chặn trước khi tạo output, không tự chia lại.
 def test_overlap_in_published_split_is_rejected(tool, inputs):
     split=json.loads(inputs['split'].read_text());split['val_ids'][0]=split['train_ids'][0]
@@ -163,6 +196,43 @@ def test_converter_never_opens_evaluation(tool, inputs, monkeypatch):
         return original(path,*args,**kwargs)
     monkeypatch.setattr(Path,'open',guarded_open)
     tool.prepare_dataset(inputs['data'],inputs['split'],inputs['audit'],inputs['out'],verify=False)
+
+
+def test_source_symlink_is_rejected_before_evaluation_target_metadata(tool, inputs, monkeypatch):
+    """Chỉ dùng Evaluation giả; guard không được resolve/stat đích alias."""
+    image = inputs['data'] / inputs['rows'][0]['image_path']
+    image.unlink()
+    image.symlink_to(inputs['sealed'])
+    original_stat, original_lstat = os.stat, os.lstat
+    touched = []
+
+    def observe(original, value, *args, **kwargs):
+        if isinstance(value, (str, os.PathLike)) and 'Evaluation' in Path(value).parts:
+            touched.append(str(value))
+        return original(value, *args, **kwargs)
+
+    monkeypatch.setattr(os, 'stat', lambda path, *a, **k: observe(original_stat, path, *a, **k))
+    monkeypatch.setattr(os, 'lstat', lambda path, *a, **k: observe(original_lstat, path, *a, **k))
+    with pytest.raises(tool.PreparationError):
+        tool.prepare_dataset(inputs['data'], inputs['split'], inputs['audit'], inputs['out'], verify=False)
+    assert touched == [], 'Source preflight touched the Evaluation symlink target'
+
+
+def test_relative_input_from_evaluation_fixture_is_blocked_before_metadata(tool, inputs, monkeypatch):
+    """Cwd Evaluation giả không được làm đường tương đối vượt lexical guard."""
+    monkeypatch.chdir(inputs['sealed'].parent)
+    original = os.lstat
+    touched = []
+
+    def observe(path, *args, **kwargs):
+        if isinstance(path, (str, os.PathLike)) and 'Evaluation' in Path(path).parts:
+            touched.append(str(path))
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(os, 'lstat', observe)
+    with pytest.raises(ValueError):
+        tool.safe_input_path(Path('.'))
+    assert touched == []
 
 
 # Output cũ không được ghi đè, và không được ghi vào dữ liệu gốc.

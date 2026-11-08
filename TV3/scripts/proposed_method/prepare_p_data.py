@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import sys
 from zoneinfo import ZoneInfo
@@ -38,15 +39,40 @@ class PreparationError(ValueError):
         super().__init__(json.dumps({'errors': report['errors']}, ensure_ascii=False))
 
 
-# Chặn alias trước khi mở bytes: chỉ nhận file trong Development, không symlink/hardlink.
-# Hardlink nhiều tên bị từ chối để tránh mở nhầm nội dung Evaluation dưới một tên Development.
-def allowed_source(path, development):
-    resolved = path.resolve(strict=True)
-    if (not resolved.is_relative_to(development.resolve()) or path.is_symlink()
-            or any(part.casefold() == 'evaluation' for part in resolved.parts)
-            or path.stat().st_nlink != 1 or not path.is_file()):
+def safe_input_path(path: Path, *, must_exist: bool = True) -> Path:
+    """Chặn Evaluation và symlink từng component trước khi stat/resolve đích.
+
+    Converter được đọc raw Development, nên không cấm tên thư mục dữ liệu gốc
+    như loader derived. Output mới được phép có suffix đường dẫn chưa tồn tại.
+    """
+    path = Path(path).absolute()
+    if '..' in path.parts or any(part.casefold() == 'evaluation' for part in path.parts):
         raise ValueError(f'Unsafe Development source path/alias: {path}')
-    return resolved
+    current = Path(path.anchor)
+    for component in path.parts[1:]:
+        current /= component
+        try:
+            metadata = current.lstat()
+        except FileNotFoundError:
+            if must_exist:
+                raise
+            break
+        if stat.S_ISLNK(metadata.st_mode):
+            raise ValueError(f'Unsafe Development source path/alias: {current}')
+    return path
+
+
+def allowed_source(path: Path, development: Path) -> Path:
+    """Chỉ nhận file Development không symlink/hardlink, không stat đích alias."""
+    development = safe_input_path(development)
+    path = Path(path).absolute()
+    if not path.is_relative_to(development):
+        raise ValueError(f'Unsafe Development source path/alias: {path}')
+    path = safe_input_path(path)
+    metadata = path.lstat()
+    if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1:
+        raise ValueError(f'Unsafe Development source path/alias: {path}')
+    return path
 
 
 # Đối chiếu 63ID audit với split45/18, mỗi tầng15/6; chỉ đọc metadata đã công bố.
@@ -70,13 +96,16 @@ def frozen_split(split, audited):
 # Đọc lại audit manifest và tất cả file Development trước khi tạo output; giữ lỗi target là blocker.
 # inspect_annotation đã có được tái sử dụng để ghi cả nhãn ngoài phạm vi và cảnh báo của chúng.
 def inspect_development(data_root, split_file, audit_file):
+    data_root, split_file, audit_file = [safe_input_path(Path(p)) for p in (data_root, split_file, audit_file)]
     dev = data_root / 'Chia_tap_du_lieu/Development'
-    if dev.is_symlink() or any(part.casefold() == 'evaluation' for part in dev.resolve().parts):
-        raise ValueError('Unsafe Development directory alias')
+    safe_input_path(dev)
     split_bytes, audit_bytes = split_file.read_bytes(), audit_file.read_bytes()
     audit = json.loads(audit_bytes)
-    if audit.get('error_count') != 0 or Path(audit['data_root']).resolve() != data_root:
-        raise ValueError('Audit manifest must be error-free and refer to this data root')
+    recorded_root = Path(audit['data_root'])
+    if (audit.get('error_count') != 0 or not recorded_root.is_absolute()
+            or '..' in recorded_root.parts
+            or any(part.casefold() == 'evaluation' for part in recorded_root.parts)):
+        raise ValueError('Audit manifest must be error-free with safe recorded provenance')
     audited = audit['development_manifest']
     split_ids = frozen_split(json.loads(split_bytes), audited)
     expected = {r['image_id']: r for r in audited}
@@ -84,10 +113,13 @@ def inspect_development(data_root, split_file, audit_file):
               'source_stats_before': {}, 'split_ids': split_ids,
               'split_source': str(split_file), 'split_sha256': sha256(split_bytes).hexdigest(),
               'audit_source': str(audit_file), 'audit_sha256': sha256(audit_bytes).hexdigest()}
+    # Không đọc root cũ. 63 ID và 126 checksum phía dưới quyết định identity dữ liệu.
+    report['source_binding'] = {'recorded_root': str(recorded_root), 'current_root': str(data_root)}
     discovered, annotations = [], []
     for tier in TIERS:
         for directory in (dev / tier, dev / 'XML_tuong_ung' / tier):
-            if not directory.is_dir() or directory.is_symlink():
+            safe_input_path(directory)
+            if not directory.is_dir():
                 raise ValueError(f'Missing/unsafe Development directory: {directory}')
         discovered += [(p, tier) for p in sorted((dev / tier).iterdir())
                        if p.suffix.lower() in {'.jpg', '.jpeg', '.png'}]
@@ -107,11 +139,11 @@ def inspect_development(data_root, split_file, audit_file):
             continue
         payloads = []
         for path, hash_key in [(image, 'image_sha256'), (xml, 'annotation_sha256')]:
-            if not path.exists():
-                report['errors'].append({'code': 'missing_xml' if path == xml else 'missing_image', 'path': str(path)})
-                break
             try:
                 allowed_source(path, dev)
+            except FileNotFoundError:
+                report['errors'].append({'code': 'missing_xml' if path == xml else 'missing_image', 'path': str(path)})
+                break
             except ValueError as error:
                 report['errors'].append({'code': 'unsafe_source_alias', 'path': str(path), 'detail': str(error)})
                 break
@@ -158,7 +190,7 @@ def verify_training_geometry(output, manifest, imgsz=640):
     os.environ['YOLO_OFFLINE'], os.environ['YOLO_AUTOINSTALL'] = 'True', 'False'
     from ultralytics.cfg import get_cfg
     from TV3.src.proposed_method.training import PTrainer
-    from TV3.src.proposed_method.preprocessing import PConfig
+    from TV3.src.proposed_method.preprocessing import PConfig, preprocess
     rows = {r['image_id']: r for r in manifest['samples']}
     options = {'imgsz': imgsz, 'cache': False, 'task': 'detect', 'mosaic': 0., 'mixup': 0.,
                'cutmix': 0., 'copy_paste': 0., 'degrees': 0., 'translate': 0., 'scale': 0.,
@@ -177,6 +209,11 @@ def verify_training_geometry(output, manifest, imgsz=640):
         trainer.p_config = PConfig(imgsz=imgsz)
         trainer.args = get_cfg(overrides=options | {'fliplr': 1. if flip else 0.})
         trainer.data = {'nc': 3, 'channels': 3, 'names': dict(enumerate(CLASSES)), 'p_input_stage': 'raw'}
+        # QA chuẩn bị dữ liệu chạy trước ready_data_only; fixture chỉ có quyền tại root cache riêng.
+        if output.is_relative_to(TV3 / '.cache'):
+            trainer.data['p_synthetic_fixture_root'] = output
+        else:
+            trainer.data['p_preparation_manifest'] = manifest
         dataset = trainer.build_dataset(str(output / 'images' / partition), mode=mode, batch=1)
         expected_ids = {r['image_id'] for r in rows.values() if r['partition'] == partition}
         if {Path(p).stem for p in dataset.im_files} != expected_ids:
@@ -185,9 +222,7 @@ def verify_training_geometry(output, manifest, imgsz=640):
             row = rows[Path(path).stem]
             loaded, original_hw, resized_hw = dataset.load_image(index)
             raw = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_COLOR)
-            lab = cv2.cvtColor(raw, cv2.COLOR_BGR2LAB)
-            lab[:, :, 0] = cv2.createCLAHE(2., (8, 8)).apply(lab[:, :, 0])
-            once = cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
+            once = preprocess(raw, trainer.p_config)
             oracle = cv2.resize(once, (resized_hw[1], resized_hw[0]), interpolation=cv2.INTER_LINEAR)
             np.testing.assert_array_equal(loaded, oracle, err_msg='CLAHE must be once on raw L before resize')
             np.testing.assert_array_equal(dataset.load_image(index)[0], oracle)
@@ -235,7 +270,8 @@ def verify_training_geometry(output, manifest, imgsz=640):
 # Chỉ xuất raw trong TV3 sau preflight sạch; giữ nguyên file ảnh và split ID, tạo nhãn rỗng cho ảnh âm.
 # Không gọi CLAHE khi xuất; manifest ghi hashes, cảnh báo và trạng thái kiểm hình học thật.
 def prepare_dataset(data_root, split_file, audit_file, output, *, verify=True, imgsz=640):
-    data_root, split_file, audit_file, output = [Path(p).resolve() for p in (data_root, split_file, audit_file, output)]
+    data_root, split_file, audit_file = [safe_input_path(Path(p)) for p in (data_root, split_file, audit_file)]
+    output = safe_input_path(Path(output), must_exist=False)
     if not output.is_relative_to(TV3) or output == TV3 or output.is_relative_to(data_root):
         raise ValueError('Output must be a new directory inside TV3 and outside source data')
     if output.exists():

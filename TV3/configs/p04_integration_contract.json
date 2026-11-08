@@ -1,0 +1,21 @@
+{
+  "status": "pending_owner_confirmation",
+  "p03_acceptance_reference": null,
+  "m03": {"owner": "Tiến", "runner_reference": null},
+  "m04": {
+    "owner": "Tiến",
+    "selected_variant": null,
+    "result_reference": null,
+    "accepted_evaluator_reference": null,
+    "p_confidence": null
+  },
+  "e3": {"owner": "Đạt", "protocol_reference": null},
+  "e4": {
+    "owner": "Huy",
+    "protocol_reference": null,
+    "controlled_c_definition": null,
+    "levels": null,
+    "failure_rule": null
+  },
+  "b04": {"owner": "An", "integration_acceptance_reference": null}
+}

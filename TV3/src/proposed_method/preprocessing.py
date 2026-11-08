@@ -6,6 +6,8 @@ import math
 import cv2
 import numpy as np
 
+from .clahe import equalize_luminance
+
 
 @dataclass(frozen=True)
 class PConfig:
@@ -43,10 +45,25 @@ def validate_image(image):
 
 # Giữ H/W và a,b; equalize chỉ L trên ảnh gốc trước bất kỳ resize/letterbox nào.
 # OFF trả bản sao giống từng byte, tránh LAB round-trip và tránh mutate mảng caller.
-def preprocess(image_bgr, config: PConfig):
+def preprocess(image_bgr: np.ndarray, config: PConfig, *,
+               stages: dict[str, np.ndarray] | None = None) -> np.ndarray:
+    """CLAHE tự cài trên LAB/L trước resize; OFF trả bản sao raw cùng byte."""
     validate_image(image_bgr)
+    if stages is not None:
+        stages['raw_bgr'] = image_bgr.copy()
     if not (config.enable_c_block and config.enable_clahe):
-        return image_bgr.copy()
+        output = image_bgr.copy()
+        if stages is not None:
+            stages['output_bgr'] = output.copy()
+        return output
     lab = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2LAB)
-    lab[:, :, 0] = cv2.createCLAHE(config.clip_limit, config.tile_grid_size).apply(lab[:, :, 0])
-    return cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
+    if stages is not None:
+        stages['lab_before'] = lab.copy()
+        stages['l_before'] = lab[:, :, 0].copy()
+    lab[:, :, 0] = equalize_luminance(lab[:, :, 0], config.clip_limit, config.tile_grid_size)
+    output = cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
+    if stages is not None:
+        stages['lab_after'] = lab.copy()
+        stages['l_after'] = lab[:, :, 0].copy()
+        stages['output_bgr'] = output.copy()
+    return output

@@ -1,4 +1,8 @@
-"""Audit logic fixtures are unit tests, never detection accuracy experiments."""
+"""Audit logic fixtures are unit tests, never detection accuracy experiments.
+
+The development integration test requires TV3/Du_lieu_thu_nghiem, including
+the frozen Development population, originals and Evaluation path inventory.
+"""
 
 from collections import Counter
 import builtins
@@ -216,6 +220,8 @@ def test_audit_does_not_modify_any_input_or_make_outputs_in_data(dataset):
 
 # Chạy audit trên Development thật và đối chiếu 63 ID, tầng, 76 box, 19 ảnh âm và kích thước.
 # Evaluation chỉ được kiểm số lượng/ID; dùng loader TV2 để đối chiếu manifest thật.
+@pytest.mark.integration
+@pytest.mark.development
 def test_real_development_manifest_matches_the_frozen_population():
     tool = load_tool()
     result = tool.audit_dataset(TV3 / "Du_lieu_thu_nghiem")

@@ -1,3 +1,5 @@
+> **Lưu ý lịch sử:** Đặc tả ngày 04/11 dưới đây còn các phương án ứng viên và cấu trúc dự kiến. P hiện tại là **CLAHE trên LAB/L + YOLOv8-s + CA tại P3**; xem [P01](docs/proposed_method/P01_theory.md) và [README vận hành](README.md). Giữ nguyên toàn bộ nội dung gốc để truy vết.
+
 # ĐẶC TẢ THỰC THI DÀNH CHO CODEX — TV3 KHÔI, COMPUTER VISION 41
 
 > Phiên bản đặc tả: 04/11/2026. Nguồn: Google Sheet `BT lớn ` (tab Tổng quan, Công việc, Yêu cầu 41), 5 PDF `Computer_Vision 18/20/23/27/41.pdf`, và `Du_lieu_thu_nghiem.zip` do nhóm cung cấp. Tài liệu này là **chỉ dẫn triển khai đề xuất** cho Codex, không phải bằng chứng mã nguồn của Khôi đã có hoặc P đã được chốt. Google Sheet có thể thay đổi; trước khi triển khai, đối chiếu lại bản mới nhất.
