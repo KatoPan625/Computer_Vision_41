@@ -496,3 +496,4 @@ git check-ignore TV3/.venv/bin/python TV3/derived/p02_development_v1/data.yaml
 ```
 
 README không tự xác nhận index trống, mọi file đã tracked hoặc nhánh đã sẵn sàng push; trạng thái Git phải đọc tại thời điểm bàn giao. Stage/commit/push là bước riêng theo chỉ dẫn của Khôi.
+Pre-push review đã phát hiện converter dùng `assert` cho hàng rào checksum/geometry; đã thay bằng lỗi tường minh và thêm một test chạy Python `-O`, chứng minh nguồn thay sau QA vẫn bị từ chối. Không đổi thuật toán, kiến trúc, dữ liệu gốc, baseline, runner hoặc metric.
