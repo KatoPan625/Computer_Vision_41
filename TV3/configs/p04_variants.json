@@ -1,0 +1,25 @@
+{
+  "base": {
+    "clip_limit": 2.0,
+    "tile_grid_size": [8, 8],
+    "reduction": 8,
+    "imgsz": 640,
+    "enable_c_block": true,
+    "enable_clahe": true,
+    "enable_ca": true
+  },
+  "variants": {
+    "full": {},
+    "clip_1": {"clip_limit": 1.0},
+    "clip_4": {"clip_limit": 4.0},
+    "reduction_4": {"reduction": 4},
+    "reduction_16": {"reduction": 16},
+    "clahe_off": {"enable_clahe": false},
+    "ca_off": {"enable_ca": false},
+    "both_off": {"enable_clahe": false, "enable_ca": false}
+  },
+  "surveys": {
+    "clip_limit": ["clip_1", "full", "clip_4"],
+    "reduction": ["reduction_4", "full", "reduction_16"]
+  }
+}

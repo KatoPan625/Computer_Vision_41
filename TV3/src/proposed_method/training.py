@@ -4,6 +4,7 @@ Chỉ dùng ảnh YOLO derived raw có thể ghi cache trong khu vực TV3; khô
 ảnh gốc/XML hoặc nhánh CLAHE sẵn. Đây chưa phải runner train/E1–E4 của nhóm.
 """
 
+from collections import Counter
 from dataclasses import asdict
 import math
 from pathlib import Path
@@ -15,41 +16,81 @@ from ultralytics.models.yolo.detect import DetectionTrainer
 
 from .detector import CLASSES, PModel
 from .preprocessing import PConfig, preprocess
-
-RAW_DATA = Path(__file__).resolve().parents[2] / 'Du_lieu_thu_nghiem'
+from . import dataset_guard
 
 
 class PDataset(YOLODataset):
     # Khóa input_stage=raw và cấm cache disk/RAM bên ngoài để không tái dùng ảnh CLAHE sẵn.
     # Buffer augmentation riêng bên dưới chỉ giữ ảnh đã xử lý đúng một lần.
-    def __init__(self, *args, p_config=None, input_stage='raw', **kwargs):
+    def __init__(self, *args, p_config: PConfig | None = None, input_stage: str = 'raw',
+                 synthetic_fixture_root: str | Path | None = None,
+                 preparation_manifest: dict | None = None, **kwargs):
+        """Nạp raw derived Development; fixture/pending QA cần scope khai báo riêng."""
         if input_stage != 'raw' or kwargs.get('cache') not in (None, False):
             raise ValueError('P dataset requires raw images and cache=False')
         self.p_config = p_config or PConfig()
+        self.synthetic_fixture_root = synthetic_fixture_root
+        self._image_guard = dataset_guard.ImagePathGuard(synthetic_fixture_root, preparation_manifest)
         kwargs['cache'] = False
         super().__init__(*args, **kwargs)
 
-    # Chặn đầu vào ảnh gốc/Evaluation trước khi YOLO tạo label cache; không sửa dataset gốc.
-    def get_img_files(self, img_path):
-        paths = img_path if isinstance(img_path, list) else [img_path]
-        for item in paths:
-            path = Path(item).resolve()
-            if path.is_relative_to(RAW_DATA.resolve()) or any(p.casefold() == 'evaluation' for p in path.parts):
-                raise ValueError('Use derived Development raw images, never the source dataset/Evaluation')
-        files = super().get_img_files(img_path)
-        for filename in files:
-            path = Path(filename).resolve()
-            if path.is_relative_to(RAW_DATA.resolve()) or any(p.casefold() == 'evaluation' for p in path.parts):
-                raise ValueError('Source/Evaluation alias in derived image list')
-        return files
+    def _guard(self) -> dataset_guard.ImagePathGuard:
+        """Lấy guard cả khi dataset được dựng trực tiếp để kiểm interface loader."""
+        if not hasattr(self, '_image_guard'):
+            self._image_guard = dataset_guard.ImagePathGuard(getattr(self, 'synthetic_fixture_root', None))
+        return self._image_guard
+
+    def get_img_files(self, img_path: str | Path | list[str]) -> list[str]:
+        """Kiểm toàn bộ namespace/manifest trước speed probe hoặc label scan upstream."""
+        files = self._guard().discover(img_path)
+        count = self.fraction if isinstance(self.fraction, int) else max(1, round(len(files) * self.fraction))
+        return files[:count] if count < len(files) else files
+
+    def get_labels(self) -> list[dict]:
+        """Giữ namespace/population và đối chiếu GT cache với nhãn YOLO nguồn."""
+        guard = self._guard()
+        guard.companions(self.im_files)
+        original_files = Counter(str(dataset_guard.lexical_path(path)) for path in self.im_files)
+        labels = super().get_labels()
+        # Upstream thay im_files bằng nội dung pickle; kiểm trước khi BaseDataset dùng lại.
+        cached_paths = [dataset_guard.lexical_path(filename) for filename in self.im_files]
+        if Counter(str(path) for path in cached_paths) != original_files:
+            raise ValueError('Label cache changed the preflighted Development image population')
+        guard.companions(cached_paths)
+        for label, path in zip(labels, cached_paths):
+            source = path.parents[2] / 'labels' / path.parent.name / f'{path.stem}.txt'
+            try:
+                text = source.read_text(encoding='utf-8')
+            except FileNotFoundError:
+                text = ''  # Native YOLO: nhãn thiếu hoặc rỗng đều là ảnh âm.
+            try:
+                rows = [line.split() for line in text.splitlines() if line.strip()]
+                expected = np.array(rows, dtype=np.float32) if rows else np.zeros((0, 5), np.float32)
+                if expected.ndim != 2 or expected.shape[1] != 5 or not np.isfinite(expected).all():
+                    raise ValueError('Expected finite five-column YOLO box labels')
+                # Native verifier chỉ dùng thứ tự np.unique khi thật sự có hàng trùng.
+                _, indices = np.unique(expected, axis=0, return_index=True)
+                if len(indices) < len(expected):
+                    expected = expected[indices]
+                valid = (label['normalized'] is True and label['bbox_format'] == 'xywh'
+                         and not len(label['segments']) and label['keypoints'] is None
+                         and np.array_equal(label['cls'], expected[:, :1])
+                         and np.array_equal(label['bboxes'], expected[:, 1:]))
+            except (KeyError, TypeError, ValueError) as error:
+                raise ValueError(f'Label cache ground truth is invalid: {source}') from error
+            if not valid:
+                raise ValueError(f'Label cache ground truth differs from raw YOLO labels: {source}')
+        return labels
 
     # Đọc raw bằng imdecode để hỗ trợ Unicode, CLAHE trước resize và bỏ qua .npy cache có sẵn.
     # Trả (ảnh, H/W gốc, H/W resized) như BaseDataset8.4.201, giữ đúng buffer cho mosaic.
     # Copy khi trả ảnh để augmentation in-place không sửa bản đã lưu trong buffer.
-    def load_image(self, i, rect_mode=True, resize_short=False):
+    def load_image(self, i: int, rect_mode: bool = True, resize_short: bool = False
+                   ) -> tuple[np.ndarray, tuple[int, int], tuple[int, int]]:
+        path = self._guard().image(self.im_files[i])
         if self.ims[i] is not None:
             return self.ims[i].copy(), self.im_hw0[i], self.im_hw[i]
-        path = Path(self.im_files[i])
+        self._guard().verify_content([path])
         image = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_COLOR)
         if image is None:
             raise ValueError(f'Cannot decode raw image: {path}')
@@ -110,4 +151,6 @@ class PTrainer(DetectionTrainer):
                         augment=mode == 'train', hyp=self.args, rect=self.args.rect or mode == 'val',
                         stride=32, pad=0.0 if mode == 'train' else 0.5,
                         single_cls=False, classes=None, data=self.data, fraction=1.0,
+                        synthetic_fixture_root=self.data.get('p_synthetic_fixture_root'),
+                        preparation_manifest=self.data.get('p_preparation_manifest'),
                         cache=False, p_config=self.p_config, input_stage=self.data['p_input_stage'])

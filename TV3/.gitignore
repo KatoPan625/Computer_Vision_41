@@ -1,5 +1,6 @@
 # Môi trường Python và cache cục bộ của TV3
 /.venv/
+/.venv-*/
 /venv/
 /.cache/
 __pycache__/
@@ -7,6 +8,10 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.hypothesis/
+.ipynb_checkpoints/
+/.tox/
+/.nox/
 .coverage
 .coverage.*
 htmlcov/
@@ -19,6 +24,22 @@ htmlcov/
 /weights/
 /logs/
 /archive/
+/exports/
+/test-results/
+*.log
+
+# Gói artifact bàn giao tại root TV3; không đưa dữ liệu/weights đóng gói lên Git
+/*.zip
+/*.7z
+/*.rar
+/*.tar
+/*.tar.gz
+/*.tgz
+
+# Output đóng gói Python; requirements/lock và source vẫn được theo dõi
+/build/
+/dist/
+*.egg-info/
 
 # Checkpoint và model export, kể cả khi đặt ngoài weights/
 *.pt
@@ -27,6 +48,10 @@ htmlcov/
 *.safetensors
 *.onnx
 *.engine
+*.torchscript
+*.tflite
+*.mlmodel
+*.mlpackage/
 
 # Biến môi trường riêng; giữ file mẫu để hướng dẫn cấu hình
 .env
@@ -39,6 +64,9 @@ htmlcov/
 *~
 .DS_Store
 Thumbs.db
+/.idea/
+/.vscode/
+*.code-workspace
 
 # Giữ src/, tests/, configs/, docs/, reports/, requirements và đề gốc trong Git.
 # Không ignore toàn bộ JSON/CSV/PNG/PDF vì có thể là tài liệu/minh chứng cần bàn giao.

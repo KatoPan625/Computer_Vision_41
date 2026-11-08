@@ -1,4 +1,9 @@
-"""Kiểm tra kỹ thuật P với weights ngẫu nhiên; không phải thí nghiệm accuracy."""
+"""Kiểm tra kỹ thuật P với weights ngẫu nhiên; không phải thí nghiệm accuracy.
+
+Only the optimizer smoke integration requires TV3/derived/p02_development_v1
+and its unchanged source Development files referenced by the manifest. Models
+and checkpoints in the remaining tests are built from temporary fixtures.
+"""
 
 import importlib
 import os
@@ -216,6 +221,7 @@ def test_training_image_preprocessing_matches_inference_before_resize(api, yolo_
     from ultralytics.cfg import get_cfg
     config = api.pre.PConfig(imgsz=64)
     dataset = api.train.PDataset(img_path=str(yolo_data), imgsz=64, batch_size=1,
+                                synthetic_fixture_root=yolo_data.parents[1],
                                 augment=augment, hyp=get_cfg(), data={'names': {0: 'D00', 1: 'D10', 2: 'D20'},
                                 'nc': 3, 'channels': 3}, p_config=config)
     # Cache npy cố ý sai: đường P phải đọc raw, không nhận ảnh đã preprocessing từ disk cache.
@@ -263,7 +269,8 @@ def test_trainer_builds_preprocessed_dataset_for_both_modes(api, yolo_data, mode
     trainer = object.__new__(api.train.PTrainer)
     trainer.p_config = api.pre.PConfig(imgsz=64)
     trainer.args = get_cfg(overrides={'imgsz': 64, 'cache': False, 'task': 'detect'})
-    trainer.data = {'nc': 3, 'channels': 3, 'names': {0: 'D00', 1: 'D10', 2: 'D20'}, 'p_input_stage': 'raw'}
+    trainer.data = {'nc': 3, 'channels': 3, 'names': {0: 'D00', 1: 'D10', 2: 'D20'}, 'p_input_stage': 'raw',
+                    'p_synthetic_fixture_root': yolo_data.parents[1]}
     dataset = trainer.build_dataset(str(yolo_data), mode=mode, batch=1)
     assert isinstance(dataset, api.train.PDataset)
     assert dataset[0]['img'].shape[0] == 3
@@ -284,6 +291,7 @@ def test_augmentation_does_not_mutate_preprocessed_buffer(api, yolo_data, image)
     from ultralytics.cfg import get_cfg
     config = api.pre.PConfig(imgsz=64)
     dataset = api.train.PDataset(img_path=str(yolo_data), imgsz=64, batch_size=1, augment=True,
+                                synthetic_fixture_root=yolo_data.parents[1],
                                 hyp=get_cfg(), data={'names': {0: 'D00', 1: 'D10', 2: 'D20'},
                                 'nc': 3, 'channels': 3}, p_config=config)
     expected = dataset.load_image(0)[0].copy()
@@ -297,6 +305,9 @@ def test_optimizer_smoke_tool_exists():
 
 
 # Chạy đúng một step trên GT Development thật; bắt lỗi quên optimizer.step hoặc gắn nhãn trained.
+@pytest.mark.integration
+@pytest.mark.development
+@pytest.mark.smoke
 def test_optimizer_smoke_updates_ca_and_reloads_real_development():
     import tempfile
     tool = importlib.import_module('TV3.scripts.proposed_method.smoke_optimizer')

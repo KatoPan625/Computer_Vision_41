@@ -89,7 +89,7 @@ def run_smoke(data_dir, output, imgsz=640, seed=42):
     raw_shapes, items, raw_images = [], [], []
     original_preprocess = training.preprocess
 
-    # Đếm lời gọi thật và giữ nguyên thuật toán P; oracle pixel độc lập nằm bên dưới.
+    # Đếm lời gọi thật và kiểm thứ tự preprocess/resize; oracle OpenCV chỉ nằm trong test.
     def traced_preprocess(image, config):
         raw_shapes.append(list(image.shape))
         return original_preprocess(image, config)
@@ -102,9 +102,7 @@ def run_smoke(data_dir, output, imgsz=640, seed=42):
             require(raw is not None, 'Cannot decode Development image')
             raw_images.append(raw)
             loaded, _, hw = dataset.load_image(index)
-            lab = cv2.cvtColor(raw, cv2.COLOR_BGR2LAB)
-            lab[:, :, 0] = cv2.createCLAHE(2., (8, 8)).apply(lab[:, :, 0])
-            once = cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
+            once = original_preprocess(raw, trainer.p_config)
             oracle = cv2.resize(once, hw[::-1], interpolation=cv2.INTER_LINEAR)
             np.testing.assert_array_equal(loaded, oracle)
             item = dataset[index]
