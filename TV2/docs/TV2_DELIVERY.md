@@ -1,26 +1,36 @@
-# Bàn giao TV2 — An — 04/11/2026
+# Bàn giao TV2 — An — cập nhật09/11/2026
 
 > Chạy các lệnh thực nghiệm từ **gốc repo** `Computer_Vision_41`. Code/config ở `TV2/`; dữ liệu, weights, results, derived và `.venv` ở gốc repo. Riêng test dùng `Push-Location TV2` như ví dụ bên dưới.
 
-Đây là bản hiện hành của phần TV2. A/B/C đã có code, weights và kết quả Development thật. **Chưa phải nghiệm thu toàn bộ TV2**: Khôi xác nhận qua An chưa bàn giao P; E1 Evaluation chưa được phép chạy và chưa chạy. Không thay kết quả Development thành E1.
+Đây là bản hiện hành sau E1 ngày 09/11/2026. An đã cho phép mở Evaluation; A/B/C/P đã chạy xong trên 27 ảnh, giữ cấu hình đã khóa. Có bảng tổng/tầng/lớp/từng ảnh, audit độc lập, 3 ca lỗi thật, Word 6 trang và slide 9 trang. Xem [kết quả và minh chứng](TV2_E1_RESULTS_2026-11-09.md), [bộ bàn giao E1](../deliverables/tv2_e1_20261109/README.md) và [gói tích hợp E3 cho Đạt](../deliverables/TV2_to_Dat_E3_20261109/README.md). Bản chia sẻ TV2 ở nhánh `tv2/tv3-integration`; xem `GITHUB_HANDOFF.md` để lấy về nhánh riêng trước khi PR ghép vào main. Diễn tập Q02 và nghiệm thu/ghép nhóm được ghi riêng; E2/E3/E4 vẫn thuộc chủ nhiệm tương ứng. Các đoạn dưới ghi lịch sử Development và snapshot cũ.
 
-Sau dọn code04/11: code/test Otsu, tài liệu đã thay thế và draft cũ nằm trong `archive/legacy_20261104.zip`, có manifest/hash. Lượt cleanup có68 test đạt; sau sắp xếp repo hiện có71 test đạt, gồm3 test mới bảo vệ đường dẫn/phạm vi thành viên. 51 test thuộc luồng cũ được lưu trữ cùng luồng đó; các test I/O/IoU còn cần được giữ ở module dùng chung. Xem `CLEANUP_2026-11-04.md`.
+Sau dọn code04/11: code/test Otsu, tài liệu đã thay thế và draft cũ nằm trong `archive/legacy_20261104.zip`, có manifest/hash. Lượt cleanup có68 test đạt; sau sắp xếp repo04/11 có71 test đạt, gồm3 test mới bảo vệ đường dẫn/phạm vi thành viên. 51 test thuộc luồng cũ được lưu trữ cùng luồng đó; các test I/O/IoU còn cần được giữ ở module dùng chung. Xem `CLEANUP_2026-11-04.md`.
+
+Lượt tích hợp05/11 có77 test TV2 đạt, gồm kiểm tra đường tiếp nhận P; bộ test TV3 trên Windows với UTF-8 có66 passed,4 failed,2 deselected,0 warning, chưa nghiệm thu toàn bộ. Các mốc68/71 phía trên là kết quả lịch sử04/11. Kết quả kiểm chứng lượt mới xem [review06/11](TV2_REVIEW_2026-11-06.md).
+
+Lượt06/11:85/85 test TV2 đạt. Đã sửa kiểm hash checkpoint trong lúc inference/export và dùng chung kiểm tra provenance cho calibration/score. Replay cả ba cache giữ nguyên9 bộ metric; calibration giữ đúng cutoff A=.15/B=.05/C=.10. Chưa có checkpoint P mới hoặc E1.
+
+Lượt08/11:87/87 test TV2 đạt;21/21 test TV4 đạt và9bộ metric Development khớp với backend pycocotools. TV3 unit trên Windows có176pass/40fail/9deselected; xem phân loại lỗi và gói cần nhận ở [review08/11](TV2_TEAM_UPDATE_2026-11-08.md). Chưa đổi backend hoặc kiểm bundle trained thật.
+
+Sau khi nhận Downloads/deliverables.zip: P AP50=.230040, AP50–95=.073770; đề xuất confidence.30 có F1=.285714. Hai lượt raw predictions đủ63ảnh khớp chính xác; CLAHE NumPy/OpenCV khớp pixel ở default trên63ảnh; parity P với TV4 pycocotools cũng khớp. Xem [biên bản nhận P](P_HANDOFF_RECEIPT_2026-11-08.md). Các dòng trước là mốc trước khi nhận artifact.
 
 ## Sản phẩm hiện có
 
-- Phần viết Word4 trang: `TV2/deliverables/tv2_20261104/TV2_bao_cao_Development.docx`.
-- PowerPoint7 slide: `TV2/deliverables/tv2_20261104/slides/TV2_baseline_Development.pptx`, có3 bảng editable,3 ảnh lỗi nhúng và speaker notes.
+Sản phẩm hiện hành: [Word và PowerPoint E1](../deliverables/tv2_e1_20261109/README.md), [bảng/ca lỗi](../reports/tv2_e1_20261109/report.md). Các file ngày 04/11 dưới đây giữ làm bản Development lịch sử.
+
+- Phần viết Word4 trang: `TV2/deliverables/tv2_20261104/TV2_bao_cao_Development.docx` (snapshot04/11, chưa có P hoặc E1).
+- PowerPoint7 slide: `TV2/deliverables/tv2_20261104/slides/TV2_baseline_Development.pptx`, có3 bảng editable,3 ảnh lỗi nhúng và speaker notes; giữ snapshot04/11, chưa cập nhật P/E1 trong file deck.
 - Lời trình bày khoảng6phút và10 câu hỏi: `TV2/docs/TV2_presentation_notes.md`.
 - Biên bản kiểm chứng lượt trước chỉ có trên máy An: `deliverables/tv2_20261104/artifact_validation.json` ở gốc repo, giữ nguyên bản ghi cũ. Word/PPTX hiện ở `TV2/deliverables/`; lượt kiểm chứng đã render bằng Word và xem đủ4trang/7slide, package/layout/import đạt. Chưa mở PPTX bằng ứng dụng PowerPoint native.
 
 | Đầu việc của An | Minh chứng | Trạng thái thực tế |
 |---|---|---|
-| B01: baseline và giao diện | `detector_protocol.md`, configs A/B/C, nguồn/hash weights | Sheet đã đánh dấu nghiệm thu; protocol chi tiết cần phối hợp Tiến/Đạt trước E1 |
+| B01: baseline và giao diện | `detector_protocol.md`, configs A/B/C, nguồn/hash weights | Sheet đã đánh dấu nghiệm thu; runner, XML và tiêu chí tầng đã có phản hồi ngày 09/11 |
 | B02: cài baseline, đọc/ghi | `TV2/run_detectors.py`, `TV2/src/{detector_data,yolo_baseline,faster_rcnn_baseline}.py` | Hoàn thành trên Development; đã tick Sheet theo yêu cầu An sau kiểm chứng cleanup |
-| B03: khảo sát Development | `baseline_development.md`, `results/detector_summary/clean_20261104/` | Đã tick Sheet: có bảng theo tầng/class và ba ca lỗi; Tiến còn đối chiếu evaluator chung trước E1 |
-| B04: lệnh baseline/P | `TV2/run_detectors.py score`, `p_handoff_contract.md` | Baseline và luồng nhận cache đã kiểm chứng; **chưa tích hợp/suy luận P thật** |
-| B05: E1 chính thức | `e1_run_plan.md` | **Chưa chạy**; còn P/E2/protocol cuối và quyền mở Evaluation |
-| B06: phần viết, hình, slide | `TV2/deliverables/tv2_20261104/`, `e1_detector_draft.md` | Có tài liệu Development để ghép; chờ thay/bổ sung phần E1 bằng số thật |
+| B03: khảo sát Development | `baseline_development.md`, `results/detector_summary/clean_20261104/` | Đã tick Sheet: có bảng theo tầng/class và ba ca lỗi; pycocotools chung đã đối chiếu, nhóm chọn runner An |
+| B04: lệnh baseline/P | `TV2/run_detectors.py evaluate/score`, `p_handoff_contract.md` | Đã nhận checkpoint/log, strict-load và suy luận lặp đủ 63 ảnh; An chuyển lại quyết định dùng runner An/checkpoint P, chưa tự nghiệm thu toàn bộ B04/M03 |
+| B05: E1 chính thức | `TV2_E1_RESULTS_2026-11-09.md` | **Đã chạy** 27 ảnh, có audit và 3 ca lỗi thật, giữ nguyên cấu hình |
+| B06: phần viết, hình, slide | `TV2/deliverables/tv2_e1_20261109/` | Đã có Word 6 trang, slide 9 trang, bảng/hình/ca lỗi E1; nhóm duyệt khi ghép |
 | Q02: bảo vệ | `q02_defense_notes.md`, `TV2_presentation_notes.md` | Có nội dung luyện tập; chưa thể nhận An đã diễn tập/được nhóm nghiệm thu |
 
 Phân công đã đọc lại từ `Công việc!A4:K37` ngày 04/11: B04 phụ thuộc P02/M03; B05 phụ thuộc B04/P04; B06 phụ thuộc B05. Không làm P hoặc E2–E4 thay tác giả, không tự đổi phân công.
@@ -34,10 +44,11 @@ Chỉ 18 ảnh inner-validation thuộc Development, 16 GT, 10 ảnh dương/8 �
 | A: YOLOv8-n raw | epoch12 | 0.253881 | 0.085471 | 0.15 | 3/1/13 | 0.300000 |
 | B: YOLOv8-n + CLAHE | epoch5 | 0.096671 | 0.019011 | 0.05 | 5/70/11 | 0.109890 |
 | C: Faster R-CNN ResNet50-FPN | epoch3 | 0.168588 | 0.106915 | 0.10 | 4/22/12 | 0.190476 |
+| P: YOLOv8-s + CLAHE + CA | epoch20 | 0.230040 | 0.073770 | 0.30 theo runner An | 3/2/13 | 0.285714 |
 
 Các giá trị ở thang[0,1]. Mỗi model dùng một cutoff chung mọi tầng. AP dùng toàn bộ score sau floor.001, không cắt ở cutoff P/R/F1. Tầng thấp của validation chỉ có6 ảnh/2 ảnh dương/3GT đềuD10; A/B/C đều TP=0 tại các cutoff đã khóa. Chưa đủ chứng cứ giải quyết tốt C hay quy lỗi riêng cho tương phản. C có AP50 D00=D10=0; AP tổng do D20. Không suy B kém ⇒ CLAHE luôn có hại, hoặc P chắc chắn tốt hơn.
 
-Nguồn: `results/detector_development/{A,B,C}_calibrated01/inner_validation/metrics.json`. Bảng/biểu đồ/case cụ thể ở `results/detector_summary/final01/`. `all_development` chứa45 ảnh train, không dùng làm điểm tổng quát hóa.
+Nguồn A/B/C: `results/detector_development/{A,B,C}_calibrated01/inner_validation/metrics.json`; P: `results/tv2_p_handoff_20261108/P_proposed030_repeat/inner_validation/metrics.json`. Ngưỡng P=0.30 được giữ khi áp dụng quyết định dùng runner An; tên file và metadata đề xuất lịch sử được giữ nguyên. Tầng thấp P TP0/FP0/FN3, AP50=.112211; D00 AP50=0. Chưa có bằng chứng P vượt A theo metric chính ở lượt này. Bảng/biểu đồ/case cụ thể ở `results/detector_summary/final01/`. `all_development` chứa45 ảnh train, không dùng làm điểm tổng quát hóa.
 
 ## Chạy và kiểm chứng
 
@@ -70,16 +81,13 @@ Lệnh create chỉ chạy khi thư mục đó chưa tồn tại; nếu đã có
 
 Snapshot trước cleanup giữ nguyên ở `results/tv2_freeze_20261104/`; bản `results/tv2_freeze_clean_20261104/` ghi trạng thái sau dọn và trước khi chuyển code vào `TV2/`. Cả hai là bản lịch sử, không phải manifest để verify trực tiếp bố cục mới. Bản `layout` dùng cho bố cục mới sau khi được tạo; đọc kết quả lệnh thật trước khi nhận snapshot đã hoàn tất. Báo cáo `results/detector_summary/clean_20261104/` có cùng số liệu với final01 và được bảo toàn.
 
-## Việc còn cần nhận để hoàn thành thật
+Các snapshot04/11 cũng là mốc lịch sử sau những sửa đổi05–06/11. Verify với source hiện hành sẽ báo khác source như dự kiến; giữ bản gốc để truy vết. Chọn thư mục snapshot mới khi khóa code/protocol ở mốc tiếp theo; freeze TV2 hiện tại không bao gồm source/checkpoint của các thành viên khác hoặc thay việc khóa P cuối.
 
-1. **Khôi:** code/weights P, nguồn train, mapping class, CLAHE/Coordinate Attention, cách gọi, ảnh trung gian và công tắc ablation theo `p_handoff_contract.md`. An kiểm tra suy luận P thật trên Development, sau đó chấm chung; cache giả hoặc chỉ khai tên P không đủ.
-2. **Tiến:** nghiệm thu evaluator/runner chung, cấu hình và checkpoint P được khóa sau E2. Các test metric hiện có là bằng chứng kỹ thuật, không thay xác nhận của người chủ trì.
-3. **Đạt:** hồ sơ tiêu chí phân tầng C, nguồn/giấy phép và quy ước tọa độ XML. Giữ giả định VOC1-based đã công bố, không tự sửa XML/tầng vì model dự đoán kém.
-4. **An:** khi các đầu vào trên đã khóa, cho phép rõ việc mở/chấm Evaluation. File yêu cầu gốc hiện cấm bước này; yêu cầu làm tự chủ không tự gỡ ràng buộc đó.
-5. **Sau E1:** bổ sung bảng27 ảnh theo tầng/class/tổng và ≥3 ảnh lỗi Evaluation thật, cập nhật phần viết/slide, diễn tập Q02. Nếu chưa tách được C với các nhiễu thì kết luận đúng mức chứng cứ, không tạo kết quả mong muốn.
+## Phần còn lại sau E1
 
-## Khi gửi phần TV2 cho nhóm
+1. An đọc, diễn tập Q02 và ghép phần TV2 vào báo cáo nhóm. Các file không tự xác nhận đã diễn tập hoặc nghiệm thu.
+2. Nhóm ghi nghiệm thu B04/M03 và trạng thái E2/P04 theo chủ nhiệm; E1 đã có nên không tiếp tục chờ quyền mở Evaluation.
+3. Đạt triển khai runner E3 bằng API đã kiểm. Giữ cùng checkpoint, dữ liệu và ngưỡng khi thống nhất thiết kế; [gói E3](../deliverables/TV2_to_Dat_E3_20261109/README.md) có 27 ID/hash và thông số đề nghị.
+4. Bổ sung hồ sơ nguồn/giấy phép hoặc quy tắc dữ liệu chung khi nhóm có; phản hồi Đạt đã xác nhận tầng thủ công và quy ước XML. Không sửa dữ liệu theo điểm mô hình.
 
-Gửi code/test/config/requirements, checkpoint đã chọn cùng nguồn/hash, bảng CSV/predictions/biểu đồ/case, tài liệu và slide. Giữ cấu trúc project hoặc ghi cách khôi phục đường dẫn; YAML/manifest hiện có đường tuyệt đối. Cần dữ liệu Development đầy đủ khi kiểm chứng63 ảnh; liên kết dữ liệu và hồ sơ phân tầng do Đạt cung cấp, không tự đưa Evaluation vào gói này.
-
-Môi trường hiện dùng `.venv` Python3.13.15 kế thừa system-site-packages; đã pin phiên bản detector, chưa kiểm tra cài sạch trên máy khác. Các kết quả yếu không làm bài tự động không đạt; đề41 trang9 yêu cầu chẩn đoán trung thực khi không vượt baseline.
+Môi trường hiện dùng `.venv` Python 3.13.15 kế thừa system-site-packages; chưa kiểm cài sạch hoặc huấn luyện tái lập lần hai. P chưa vượt A/B ở E1; báo cáo giữ kết quả yếu và phân tích trung thực. Source/weights/split E1 đã khóa; thí nghiệm cải tiến sau khi Evaluation đã mở cần công bố việc này và thiết kế đánh giá phù hợp.

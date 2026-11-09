@@ -1,0 +1,1 @@
+﻿model_id,split,stratum,images,positive_images,negative_images,gt_count,confidence_threshold,map50,map50_95,precision,recall,f1,tp,fp,fn,fp_on_negative_images,checkpoint_sha256,config_sha256,prediction_sha256

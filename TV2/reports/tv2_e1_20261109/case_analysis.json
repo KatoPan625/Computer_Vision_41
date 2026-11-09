@@ -1,0 +1,2121 @@
+{
+  "split": "Evaluation",
+  "models_rerun": false,
+  "thresholds_changed": false,
+  "selection_is_posthoc_error_analysis": true,
+  "cases": [
+    {
+      "image_id": "Japan_000240",
+      "stratum": "Tuong_phan_cao",
+      "selection_rule": "Among A positive failures in each tier: largest FN+FP, then lowest F1, then lexical image ID.",
+      "width": 600,
+      "height": 600,
+      "source_image": "Du_lieu_thu_nghiem/Chia_tap_du_lieu/Evaluation/Tuong_phan_cao/Japan_000240.jpg",
+      "source_image_sha256": "7425cb1252a29c14bf4c648e12f49d2198953b3ecfc508ed7f6c091aac08d372",
+      "source_XML": "Du_lieu_thu_nghiem/Chia_tap_du_lieu/Evaluation/XML_tuong_ung/Tuong_phan_cao/Japan_000240.xml",
+      "source_XML_sha256": "a515033ab133c4d7d6a7175ac6f35a3897cbe8138cbebe7f712915fea7b0145f",
+      "GT_boxes": [
+        [
+          247,
+          353,
+          372,
+          375
+        ],
+        [
+          4,
+          327,
+          183,
+          498
+        ],
+        [
+          2,
+          547,
+          187,
+          594
+        ],
+        [
+          169,
+          461,
+          217,
+          568
+        ],
+        [
+          229,
+          285,
+          246,
+          319
+        ]
+      ],
+      "GT_labels": [
+        "D10",
+        "D20",
+        "D10",
+        "D00",
+        "D00"
+      ],
+      "model_stats": {
+        "A": {
+          "image_id": "Japan_000240",
+          "stratum": "Tuong_phan_cao",
+          "width": 600,
+          "height": 600,
+          "gt_count": 5,
+          "pred_count_all_scores": 100,
+          "pred_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confidence": 0.15
+        },
+        "B": {
+          "image_id": "Japan_000240",
+          "stratum": "Tuong_phan_cao",
+          "width": 600,
+          "height": 600,
+          "gt_count": 5,
+          "pred_count_all_scores": 100,
+          "pred_count": 6,
+          "tp": 1,
+          "fp": 5,
+          "fn": 4,
+          "precision": 0.16666666666666666,
+          "recall": 0.2,
+          "f1": 0.18181818181818182,
+          "confidence": 0.05
+        },
+        "C": {
+          "image_id": "Japan_000240",
+          "stratum": "Tuong_phan_cao",
+          "width": 600,
+          "height": 600,
+          "gt_count": 5,
+          "pred_count_all_scores": 100,
+          "pred_count": 1,
+          "tp": 0,
+          "fp": 1,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confidence": 0.1
+        },
+        "P": {
+          "image_id": "Japan_000240",
+          "stratum": "Tuong_phan_cao",
+          "width": 600,
+          "height": 600,
+          "gt_count": 5,
+          "pred_count_all_scores": 42,
+          "pred_count": 2,
+          "tp": 0,
+          "fp": 2,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confidence": 0.3
+        }
+      },
+      "per_GT_diagnostics": {
+        "A": [
+          {
+            "gt_index": 0,
+            "label": "D10",
+            "box_xyxy": [
+              247,
+              353,
+              372,
+              375
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 73,
+              "box_xyxy": [
+                71.60470581054688,
+                301.1826171875,
+                353.1568298339844,
+                549.3895263671875
+              ],
+              "class": "D10",
+              "score": 0.0027800535317510366,
+              "iou": 0.03322227022946654
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 53,
+              "box_xyxy": [
+                298.31072998046875,
+                346.34442138671875,
+                352.0861511230469,
+                508.1617736816406
+              ],
+              "class": "D00",
+              "score": 0.00375675898976624,
+              "iou": 0.11520981254322651
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 1,
+            "label": "D20",
+            "box_xyxy": [
+              4,
+              327,
+              183,
+              498
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 18,
+              "box_xyxy": [
+                0.8440732359886169,
+                272.30126953125,
+                207.92051696777344,
+                592.08349609375
+              ],
+              "class": "D20",
+              "score": 0.011116868816316128,
+              "iou": 0.46223637789981603
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 45,
+              "box_xyxy": [
+                38.67646408081055,
+                343.2187805175781,
+                170.62831115722656,
+                468.142578125
+              ],
+              "class": "D10",
+              "score": 0.004572214558720589,
+              "iou": 0.538531995102737
+            },
+            "interpretation": "best high-IoU candidate has a different class; no correct-class IoU>=.5 candidate"
+          },
+          {
+            "gt_index": 2,
+            "label": "D10",
+            "box_xyxy": [
+              2,
+              547,
+              187,
+              594
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 77,
+              "box_xyxy": [
+                0.0,
+                122.52570343017578,
+                206.54116821289062,
+                551.232666015625
+              ],
+              "class": "D10",
+              "score": 0.002635748591274023,
+              "iou": 0.0081180048472557
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 4,
+              "box_xyxy": [
+                2.500290632247925,
+                324.7643737792969,
+                128.99447631835938,
+                600.0
+              ],
+              "class": "D00",
+              "score": 0.04727143794298172,
+              "iou": 0.1582630323733815
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 3,
+            "label": "D00",
+            "box_xyxy": [
+              169,
+              461,
+              217,
+              568
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 16,
+              "box_xyxy": [
+                186.9460906982422,
+                400.3392028808594,
+                277.182861328125,
+                592.7136840820312
+              ],
+              "class": "D00",
+              "score": 0.011430660262703896,
+              "iou": 0.16679742856971927
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 16,
+              "box_xyxy": [
+                186.9460906982422,
+                400.3392028808594,
+                277.182861328125,
+                592.7136840820312
+              ],
+              "class": "D00",
+              "score": 0.011430660262703896,
+              "iou": 0.16679742856971927
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 4,
+            "label": "D00",
+            "box_xyxy": [
+              229,
+              285,
+              246,
+              319
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 51,
+              "box_xyxy": [
+                218.34059143066406,
+                286.7120361328125,
+                245.24378967285156,
+                326.8818054199219
+              ],
+              "class": "D00",
+              "score": 0.0038761382456868887,
+              "iou": 0.462415202921054
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 51,
+              "box_xyxy": [
+                218.34059143066406,
+                286.7120361328125,
+                245.24378967285156,
+                326.8818054199219
+              ],
+              "class": "D00",
+              "score": 0.0038761382456868887,
+              "iou": 0.462415202921054
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          }
+        ],
+        "B": [
+          {
+            "gt_index": 0,
+            "label": "D10",
+            "box_xyxy": [
+              247,
+              353,
+              372,
+              375
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 86,
+              "box_xyxy": [
+                366.59503173828125,
+                327.3596496582031,
+                461.3844909667969,
+                395.303466796875
+              ],
+              "class": "D10",
+              "score": 0.004379048477858305,
+              "iou": 0.01310808337774193
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 48,
+              "box_xyxy": [
+                348.8089904785156,
+                311.86474609375,
+                422.8294677734375,
+                373.8915100097656
+              ],
+              "class": "D00",
+              "score": 0.0073379031382501125,
+              "iou": 0.07065954301558089
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 1,
+            "label": "D20",
+            "box_xyxy": [
+              4,
+              327,
+              183,
+              498
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 0,
+              "box_xyxy": [
+                1.4372490644454956,
+                330.44281005859375,
+                197.1275634765625,
+                597.9140625
+              ],
+              "class": "D20",
+              "score": 0.16033175587654114,
+              "iou": 0.5663516798117295
+            },
+            "best_correct_class_above_cutoff": {
+              "prediction_index": 0,
+              "box_xyxy": [
+                1.4372490644454956,
+                330.44281005859375,
+                197.1275634765625,
+                597.9140625
+              ],
+              "class": "D20",
+              "score": 0.16033175587654114,
+              "iou": 0.5663516798117295
+            },
+            "best_any_class_all_scores": {
+              "prediction_index": 0,
+              "box_xyxy": [
+                1.4372490644454956,
+                330.44281005859375,
+                197.1275634765625,
+                597.9140625
+              ],
+              "class": "D20",
+              "score": 0.16033175587654114,
+              "iou": 0.5663516798117295
+            },
+            "interpretation": "correct-class IoU>=.5 candidate above cutoff; one-to-one matching still determines TP"
+          },
+          {
+            "gt_index": 2,
+            "label": "D10",
+            "box_xyxy": [
+              2,
+              547,
+              187,
+              594
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 55,
+              "box_xyxy": [
+                53.85686492919922,
+                560.5369873046875,
+                189.77499389648438,
+                586.2966918945312
+              ],
+              "class": "D10",
+              "score": 0.006527225486934185,
+              "iou": 0.39123190207366426
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 55,
+              "box_xyxy": [
+                53.85686492919922,
+                560.5369873046875,
+                189.77499389648438,
+                586.2966918945312
+              ],
+              "class": "D10",
+              "score": 0.006527225486934185,
+              "iou": 0.39123190207366426
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 3,
+            "label": "D00",
+            "box_xyxy": [
+              169,
+              461,
+              217,
+              568
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 2,
+              "box_xyxy": [
+                506.2906494140625,
+                1.2209986448287964,
+                600.0,
+                271.76708984375
+              ],
+              "class": "D00",
+              "score": 0.13888120651245117,
+              "iou": 0.0
+            },
+            "best_correct_class_above_cutoff": {
+              "prediction_index": 2,
+              "box_xyxy": [
+                506.2906494140625,
+                1.2209986448287964,
+                600.0,
+                271.76708984375
+              ],
+              "class": "D00",
+              "score": 0.13888120651245117,
+              "iou": 0.0
+            },
+            "best_any_class_all_scores": {
+              "prediction_index": 36,
+              "box_xyxy": [
+                93.60700225830078,
+                468.8116455078125,
+                226.97412109375,
+                498.16162109375
+              ],
+              "class": "D10",
+              "score": 0.010689853690564632,
+              "iou": 0.18436100435789735
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 4,
+            "label": "D00",
+            "box_xyxy": [
+              229,
+              285,
+              246,
+              319
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 2,
+              "box_xyxy": [
+                506.2906494140625,
+                1.2209986448287964,
+                600.0,
+                271.76708984375
+              ],
+              "class": "D00",
+              "score": 0.13888120651245117,
+              "iou": 0.0
+            },
+            "best_correct_class_above_cutoff": {
+              "prediction_index": 2,
+              "box_xyxy": [
+                506.2906494140625,
+                1.2209986448287964,
+                600.0,
+                271.76708984375
+              ],
+              "class": "D00",
+              "score": 0.13888120651245117,
+              "iou": 0.0
+            },
+            "best_any_class_all_scores": {
+              "prediction_index": 47,
+              "box_xyxy": [
+                118.70646667480469,
+                133.816162109375,
+                372.14044189453125,
+                315.27899169921875
+              ],
+              "class": "D20",
+              "score": 0.007821766659617424,
+              "iou": 0.01117740170151256
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          }
+        ],
+        "C": [
+          {
+            "gt_index": 0,
+            "label": "D10",
+            "box_xyxy": [
+              247,
+              353,
+              372,
+              375
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 69,
+              "box_xyxy": [
+                166.31552124023438,
+                347.45977783203125,
+                573.6082153320312,
+                494.1680603027344
+              ],
+              "class": "D10",
+              "score": 0.013417703099548817,
+              "iou": 0.0460226308471484
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 78,
+              "box_xyxy": [
+                234.6119384765625,
+                360.1585998535156,
+                488.0370178222656,
+                413.4810791015625
+              ],
+              "class": "D20",
+              "score": 0.012623164802789688,
+              "iou": 0.12875936345334643
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 1,
+            "label": "D20",
+            "box_xyxy": [
+              4,
+              327,
+              183,
+              498
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 3,
+              "box_xyxy": [
+                0.0,
+                364.1521911621094,
+                193.05825805664062,
+                598.2613525390625
+              ],
+              "class": "D20",
+              "score": 0.06303604692220688,
+              "iou": 0.46210545063740266
+            },
+            "best_correct_class_above_cutoff": {
+              "prediction_index": 0,
+              "box_xyxy": [
+                57.89271545410156,
+                254.5667266845703,
+                560.2001953125,
+                600.0
+              ],
+              "class": "D20",
+              "score": 0.13769309222698212,
+              "iou": 0.11707666645320772
+            },
+            "best_any_class_all_scores": {
+              "prediction_index": 56,
+              "box_xyxy": [
+                0.0,
+                364.3193664550781,
+                184.91685485839844,
+                596.4413452148438
+              ],
+              "class": "D10",
+              "score": 0.016793813556432724,
+              "iou": 0.4824027699113395
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 2,
+            "label": "D10",
+            "box_xyxy": [
+              2,
+              547,
+              187,
+              594
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 56,
+              "box_xyxy": [
+                0.0,
+                364.3193664550781,
+                184.91685485839844,
+                596.4413452148438
+              ],
+              "class": "D10",
+              "score": 0.016793813556432724,
+              "iou": 0.19983397391418842
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 96,
+              "box_xyxy": [
+                61.75768280029297,
+                548.4334716796875,
+                184.4793243408203,
+                576.3694458007812
+              ],
+              "class": "D20",
+              "score": 0.011011545546352863,
+              "iou": 0.39428966097461937
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 3,
+            "label": "D00",
+            "box_xyxy": [
+              169,
+              461,
+              217,
+              568
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 65,
+              "box_xyxy": [
+                48.66994857788086,
+                439.80401611328125,
+                188.00767517089844,
+                581.8811645507812
+              ],
+              "class": "D00",
+              "score": 0.014405661262571812,
+              "iou": 0.08881747683989924
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 73,
+              "box_xyxy": [
+                167.4272918701172,
+                433.38861083984375,
+                240.23377990722656,
+                586.2232055664062
+              ],
+              "class": "D20",
+              "score": 0.012874774634838104,
+              "iou": 0.46156541829381553
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 4,
+            "label": "D00",
+            "box_xyxy": [
+              229,
+              285,
+              246,
+              319
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 94,
+              "box_xyxy": [
+                179.3433074951172,
+                274.7896423339844,
+                428.09478759765625,
+                326.3833923339844
+              ],
+              "class": "D00",
+              "score": 0.011210771277546883,
+              "iou": 0.04503654540778441
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 86,
+              "box_xyxy": [
+                133.33758544921875,
+                297.3575134277344,
+                246.7394561767578,
+                328.2690734863281
+              ],
+              "class": "D20",
+              "score": 0.0121306786313653,
+              "iou": 0.09902345079817942
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          }
+        ],
+        "P": [
+          {
+            "gt_index": 0,
+            "label": "D10",
+            "box_xyxy": [
+              247,
+              353,
+              372,
+              375
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 17,
+              "box_xyxy": [
+                110.41361236572266,
+                550.7546997070312,
+                213.9393310546875,
+                582.5671997070312
+              ],
+              "class": "D10",
+              "score": 0.00810620840638876,
+              "iou": 0.0
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 20,
+              "box_xyxy": [
+                345.2389221191406,
+                302.7450866699219,
+                410.4813537597656,
+                376.5032653808594
+              ],
+              "class": "D00",
+              "score": 0.005463486071676016,
+              "iou": 0.08442683493999763
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 1,
+            "label": "D20",
+            "box_xyxy": [
+              4,
+              327,
+              183,
+              498
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 25,
+              "box_xyxy": [
+                0.0,
+                372.8926696777344,
+                193.4495391845703,
+                599.7058715820312
+              ],
+              "class": "D20",
+              "score": 0.003490462666377425,
+              "iou": 0.42989983634417583
+            },
+            "best_correct_class_above_cutoff": {
+              "prediction_index": 1,
+              "box_xyxy": [
+                0.0,
+                392.8075866699219,
+                398.1941833496094,
+                596.7689819335938
+              ],
+              "class": "D20",
+              "score": 0.3874059021472931,
+              "iou": 0.20247626388310278
+            },
+            "best_any_class_all_scores": {
+              "prediction_index": 37,
+              "box_xyxy": [
+                38.209617614746094,
+                301.1264343261719,
+                192.88827514648438,
+                600.0
+              ],
+              "class": "D00",
+              "score": 0.0011837437050417066,
+              "iou": 0.4754134527239671
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 2,
+            "label": "D10",
+            "box_xyxy": [
+              2,
+              547,
+              187,
+              594
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 17,
+              "box_xyxy": [
+                110.41361236572266,
+                550.7546997070312,
+                213.9393310546875,
+                582.5671997070312
+              ],
+              "class": "D10",
+              "score": 0.00810620840638876,
+              "iou": 0.2550672687890293
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 28,
+              "box_xyxy": [
+                53.424049377441406,
+                516.952392578125,
+                165.042724609375,
+                597.9660034179688
+              ],
+              "class": "D20",
+              "score": 0.0027394876815378666,
+              "iou": 0.419969978078886
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 3,
+            "label": "D00",
+            "box_xyxy": [
+              169,
+              461,
+              217,
+              568
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 32,
+              "box_xyxy": [
+                163.93008422851562,
+                509.1300964355469,
+                207.2744903564453,
+                589.9480590820312
+              ],
+              "class": "D00",
+              "score": 0.001622960902750492,
+              "iou": 0.35284830688314334
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 32,
+              "box_xyxy": [
+                163.93008422851562,
+                509.1300964355469,
+                207.2744903564453,
+                589.9480590820312
+              ],
+              "class": "D00",
+              "score": 0.001622960902750492,
+              "iou": 0.35284830688314334
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 4,
+            "label": "D00",
+            "box_xyxy": [
+              229,
+              285,
+              246,
+              319
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 27,
+              "box_xyxy": [
+                204.51002502441406,
+                259.9194030761719,
+                262.3733825683594,
+                333.8936767578125
+              ],
+              "class": "D00",
+              "score": 0.002826578915119171,
+              "iou": 0.1350341137855031
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 27,
+              "box_xyxy": [
+                204.51002502441406,
+                259.9194030761719,
+                262.3733825683594,
+                333.8936767578125
+              ],
+              "class": "D00",
+              "score": 0.002826578915119171,
+              "iou": 0.1350341137855031
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          }
+        ]
+      },
+      "visual_observation": "Ảnh có các nét nứt và ranh giới vá sẫm màu ở nửa trái/phía trước, vạch sơn trắng rõ bên phải và một GT D00 nhỏ ở xa. Cùng ảnh chứa mục tiêu có độ rõ và kích thước khác nhau, dù nhãn tầng chung là cao. P xuất hai khung D20, một khung lớn gộp nhiều phần mặt đường và một khung ở mép phải.",
+      "contrast_hypothesis": "Lỗi tồn tại cả ở tầng cao và ở vùng có đường nứt nhìn thấy, nên giả thuyết chỉ tương phản thấp quyết định thất bại không được ba ca này ủng hộ.",
+      "confounders": "Nhiều kiểu nứt cùng ảnh, ranh giới vá/kết cấu mặt đường, kích thước rất nhỏ ở xa và phối cảnh; nhãn tương phản là cấp ảnh thủ công, không đồng nghĩa mọi box đều có tương phản cao.",
+      "conclusion_limit": "Ca này giới hạn giải thích C đơn lẻ: lỗi còn liên quan định vị/lớp/scale. Không kết luận phương pháp nào giải quyết C từ một ca hoặc chỉnh cấu hình theo ảnh Evaluation.",
+      "case_id": "E1-High-03",
+      "observed_evidence": "A TP=0/FP=0/FN=5; không có box vượt cutoff 0.15. GT D20 có best IoU đúng lớp=0.462236 score=0.011117; ứng viên D10 sai lớp đạt IoU=0.538532 score=0.004572. GT D00 nhỏ ở xa có best IoU=0.462415 score=0.003876. P vẫn FN=5 và thêm FP=2; khung D20 lớn score=0.387406 chỉ có IoU=0.202476 với GT D20. B có TP=1/FP=5/FN=4.",
+      "assets": {
+        "raw": "cases/Japan_000240_raw.png",
+        "A": "cases/Japan_000240_A_overlay.png",
+        "B": "cases/Japan_000240_B_overlay.png",
+        "C": "cases/Japan_000240_C_overlay.png",
+        "P": "cases/Japan_000240_P_overlay.png"
+      }
+    },
+    {
+      "image_id": "Japan_000072",
+      "stratum": "Tuong_phan_thap",
+      "selection_rule": "Among A positive failures in each tier: largest FN+FP, then lowest F1, then lexical image ID.",
+      "width": 600,
+      "height": 600,
+      "source_image": "Du_lieu_thu_nghiem/Chia_tap_du_lieu/Evaluation/Tuong_phan_thap/Japan_000072.jpg",
+      "source_image_sha256": "cadba2205d7725ccd93e2fccce2c230f1e8f8899fa0f0ef4d0c1dbbef205cc01",
+      "source_XML": "Du_lieu_thu_nghiem/Chia_tap_du_lieu/Evaluation/XML_tuong_ung/Tuong_phan_thap/Japan_000072.xml",
+      "source_XML_sha256": "ccb91e6973228727df988a3a007e64d38d93062e7ea53fc7b591500dddcf3eac",
+      "GT_boxes": [
+        [
+          205,
+          530,
+          236,
+          581
+        ],
+        [
+          152,
+          491,
+          394,
+          519
+        ],
+        [
+          450,
+          523,
+          533,
+          564
+        ]
+      ],
+      "GT_labels": [
+        "D00",
+        "D10",
+        "D00"
+      ],
+      "model_stats": {
+        "A": {
+          "image_id": "Japan_000072",
+          "stratum": "Tuong_phan_thap",
+          "width": 600,
+          "height": 600,
+          "gt_count": 3,
+          "pred_count_all_scores": 72,
+          "pred_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confidence": 0.15
+        },
+        "B": {
+          "image_id": "Japan_000072",
+          "stratum": "Tuong_phan_thap",
+          "width": 600,
+          "height": 600,
+          "gt_count": 3,
+          "pred_count_all_scores": 100,
+          "pred_count": 2,
+          "tp": 0,
+          "fp": 2,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confidence": 0.05
+        },
+        "C": {
+          "image_id": "Japan_000072",
+          "stratum": "Tuong_phan_thap",
+          "width": 600,
+          "height": 600,
+          "gt_count": 3,
+          "pred_count_all_scores": 100,
+          "pred_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confidence": 0.1
+        },
+        "P": {
+          "image_id": "Japan_000072",
+          "stratum": "Tuong_phan_thap",
+          "width": 600,
+          "height": 600,
+          "gt_count": 3,
+          "pred_count_all_scores": 22,
+          "pred_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confidence": 0.3
+        }
+      },
+      "per_GT_diagnostics": {
+        "A": [
+          {
+            "gt_index": 0,
+            "label": "D00",
+            "box_xyxy": [
+              205,
+              530,
+              236,
+              581
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 12,
+              "box_xyxy": [
+                206.7256622314453,
+                509.16937255859375,
+                240.72894287109375,
+                579.5731811523438
+              ],
+              "class": "D00",
+              "score": 0.004774435888975859,
+              "iou": 0.5750287122414525
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 12,
+              "box_xyxy": [
+                206.7256622314453,
+                509.16937255859375,
+                240.72894287109375,
+                579.5731811523438
+              ],
+              "class": "D00",
+              "score": 0.004774435888975859,
+              "iou": 0.5750287122414525
+            },
+            "interpretation": "correct-class candidate reaches IoU>=.5 only below locked confidence cutoff"
+          },
+          {
+            "gt_index": 1,
+            "label": "D10",
+            "box_xyxy": [
+              152,
+              491,
+              394,
+              519
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 70,
+              "box_xyxy": [
+                2.7889249324798584,
+                366.7567443847656,
+                212.90823364257812,
+                597.2753295898438
+              ],
+              "class": "D10",
+              "score": 0.0010504107922315598,
+              "iou": 0.0318730508458902
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 67,
+              "box_xyxy": [
+                185.08937072753906,
+                480.9193420410156,
+                274.5787658691406,
+                586.2883911132812
+              ],
+              "class": "D20",
+              "score": 0.001069754478521645,
+              "iou": 0.18290191346718263
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 2,
+            "label": "D00",
+            "box_xyxy": [
+              450,
+              523,
+              533,
+              564
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 12,
+              "box_xyxy": [
+                206.7256622314453,
+                509.16937255859375,
+                240.72894287109375,
+                579.5731811523438
+              ],
+              "class": "D00",
+              "score": 0.004774435888975859,
+              "iou": 0.0
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 49,
+              "box_xyxy": [
+                418.41650390625,
+                502.7274169921875,
+                529.6742553710938,
+                571.377685546875
+              ],
+              "class": "D20",
+              "score": 0.0017550145275890827,
+              "iou": 0.4201888097751608
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          }
+        ],
+        "B": [
+          {
+            "gt_index": 0,
+            "label": "D00",
+            "box_xyxy": [
+              205,
+              530,
+              236,
+              581
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 0,
+              "box_xyxy": [
+                2.3861072063446045,
+                90.67908477783203,
+                175.6738739013672,
+                317.0302734375
+              ],
+              "class": "D00",
+              "score": 0.056450460106134415,
+              "iou": 0.0
+            },
+            "best_correct_class_above_cutoff": {
+              "prediction_index": 0,
+              "box_xyxy": [
+                2.3861072063446045,
+                90.67908477783203,
+                175.6738739013672,
+                317.0302734375
+              ],
+              "class": "D00",
+              "score": 0.056450460106134415,
+              "iou": 0.0
+            },
+            "best_any_class_all_scores": {
+              "prediction_index": 4,
+              "box_xyxy": [
+                197.53518676757812,
+                490.3562927246094,
+                539.8455810546875,
+                599.034912109375
+              ],
+              "class": "D20",
+              "score": 0.017849942669272423,
+              "iou": 0.04249791959868179
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 1,
+            "label": "D10",
+            "box_xyxy": [
+              152,
+              491,
+              394,
+              519
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 41,
+              "box_xyxy": [
+                23.83380699157715,
+                356.8478698730469,
+                363.4259338378906,
+                558.3117065429688
+              ],
+              "class": "D10",
+              "score": 0.0035098933149129152,
+              "iou": 0.08545963397514189
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 4,
+              "box_xyxy": [
+                197.53518676757812,
+                490.3562927246094,
+                539.8455810546875,
+                599.034912109375
+              ],
+              "class": "D20",
+              "score": 0.017849942669272423,
+              "iou": 0.14296963033359777
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 2,
+            "label": "D00",
+            "box_xyxy": [
+              450,
+              523,
+              533,
+              564
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 0,
+              "box_xyxy": [
+                2.3861072063446045,
+                90.67908477783203,
+                175.6738739013672,
+                317.0302734375
+              ],
+              "class": "D00",
+              "score": 0.056450460106134415,
+              "iou": 0.0
+            },
+            "best_correct_class_above_cutoff": {
+              "prediction_index": 0,
+              "box_xyxy": [
+                2.3861072063446045,
+                90.67908477783203,
+                175.6738739013672,
+                317.0302734375
+              ],
+              "class": "D00",
+              "score": 0.056450460106134415,
+              "iou": 0.0
+            },
+            "best_any_class_all_scores": {
+              "prediction_index": 9,
+              "box_xyxy": [
+                428.0649719238281,
+                522.3250122070312,
+                524.911376953125,
+                569.1712036132812
+              ],
+              "class": "D20",
+              "score": 0.01169789768755436,
+              "iou": 0.6308626091339061
+            },
+            "interpretation": "best high-IoU candidate has a different class; no correct-class IoU>=.5 candidate"
+          }
+        ],
+        "C": [
+          {
+            "gt_index": 0,
+            "label": "D00",
+            "box_xyxy": [
+              205,
+              530,
+              236,
+              581
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 44,
+              "box_xyxy": [
+                171.6431121826172,
+                428.2729797363281,
+                255.19850158691406,
+                590.5442504882812
+              ],
+              "class": "D00",
+              "score": 0.01568479835987091,
+              "iou": 0.11660462194760154
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 17,
+              "box_xyxy": [
+                203.2366485595703,
+                427.1082763671875,
+                285.8990478515625,
+                578.7911376953125
+              ],
+              "class": "D20",
+              "score": 0.02558419667184353,
+              "iou": 0.11997556829933463
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 1,
+            "label": "D10",
+            "box_xyxy": [
+              152,
+              491,
+              394,
+              519
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 73,
+              "box_xyxy": [
+                188.14495849609375,
+                476.556884765625,
+                580.6779174804688,
+                581.3014526367188
+              ],
+              "class": "D10",
+              "score": 0.011345927603542805,
+              "iou": 0.13682051888770091
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 56,
+              "box_xyxy": [
+                161.9187774658203,
+                501.1058349609375,
+                411.6405944824219,
+                554.4910278320312
+              ],
+              "class": "D20",
+              "score": 0.013463501818478107,
+              "iou": 0.2602956715011643
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 2,
+            "label": "D00",
+            "box_xyxy": [
+              450,
+              523,
+              533,
+              564
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 77,
+              "box_xyxy": [
+                405.1421813964844,
+                532.6048583984375,
+                527.9030151367188,
+                566.5730590820312
+              ],
+              "class": "D00",
+              "score": 0.010889805853366852,
+              "iou": 0.4770209282459864
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 68,
+              "box_xyxy": [
+                452.373046875,
+                522.501953125,
+                570.9139404296875,
+                561.77978515625
+              ],
+              "class": "D20",
+              "score": 0.011987482197582722,
+              "iou": 0.6339182036920793
+            },
+            "interpretation": "best high-IoU candidate has a different class; no correct-class IoU>=.5 candidate"
+          }
+        ],
+        "P": [
+          {
+            "gt_index": 0,
+            "label": "D00",
+            "box_xyxy": [
+              205,
+              530,
+              236,
+              581
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 20,
+              "box_xyxy": [
+                201.90069580078125,
+                358.52130126953125,
+                331.1067810058594,
+                600.0
+              ],
+              "class": "D00",
+              "score": 0.0011644164333119988,
+              "iou": 0.05067223673292321
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 20,
+              "box_xyxy": [
+                201.90069580078125,
+                358.52130126953125,
+                331.1067810058594,
+                600.0
+              ],
+              "class": "D00",
+              "score": 0.0011644164333119988,
+              "iou": 0.05067223673292321
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 1,
+            "label": "D10",
+            "box_xyxy": [
+              152,
+              491,
+              394,
+              519
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 14,
+              "box_xyxy": [
+                208.29226684570312,
+                375.59478759765625,
+                311.32916259765625,
+                411.49810791015625
+              ],
+              "class": "D10",
+              "score": 0.00186208076775074,
+              "iou": 0.0
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 18,
+              "box_xyxy": [
+                163.2786865234375,
+                363.824462890625,
+                371.5219421386719,
+                600.0
+              ],
+              "class": "D20",
+              "score": 0.001332746585831046,
+              "iou": 0.11632041663277681
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 2,
+            "label": "D00",
+            "box_xyxy": [
+              450,
+              523,
+              533,
+              564
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 11,
+              "box_xyxy": [
+                453.5030212402344,
+                393.07568359375,
+                547.11865234375,
+                594.4232788085938
+              ],
+              "class": "D00",
+              "score": 0.002840342465788126,
+              "iou": 0.17161018526971006
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 11,
+              "box_xyxy": [
+                453.5030212402344,
+                393.07568359375,
+                547.11865234375,
+                594.4232788085938
+              ],
+              "class": "D00",
+              "score": 0.002840342465788126,
+              "iou": 0.17161018526971006
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          }
+        ]
+      },
+      "visual_observation": "Ảnh trời nhiều mây, mặt đường ở phần dưới tối; các nét nứt trong khung nhãn mảnh và gần màu mặt đường. Bầu trời chiếm phần lớn ảnh, có vạch sơn sáng và nắp ca-pô ở mép dưới. Overlay B có hai khung đỏ trên vùng trời/dây điện, ngoài các GT mặt đường.",
+      "contrast_hypothesis": "Tương phản quan sát thấp và độ sáng mặt đường thấp có thể góp phần làm confidence thấp. Đây là giả thuyết phù hợp nhãn tầng thủ công, chưa có phép đo tương phản hay can thiệp kiểm soát.",
+      "confounders": "Độ sáng/ánh sáng thời tiết, nét nứt mảnh, phối cảnh và vùng mặt đường chỉ chiếm phần dưới ảnh; nền trời/dây điện gây FP ở B. Không đổi ROI hoặc ngưỡng sau khi xem ảnh.",
+      "conclusion_limit": "Ca này minh họa bỏ sót trên tầng thấp, không chứng minh tương phản là nguyên nhân duy nhất hoặc CLAHE/CA đã khắc phục C. Không hạ cutoff riêng cho ảnh.",
+      "case_id": "E1-Low-01",
+      "observed_evidence": "A và P đều TP=0/FP=0/FN=3. A có ứng viên D00 cho GT0 IoU=0.575029 nhưng score=0.004774, dưới cutoff 0.15. GT1 D10 chỉ đạt best IoU đúng lớp=0.031873, GT2 D00 best IoU đúng lớp=0; vì thế không thể quy cả ba FN chỉ cho cutoff. B vẫn FN=3 và thêm FP=2.",
+      "assets": {
+        "raw": "cases/Japan_000072_raw.png",
+        "A": "cases/Japan_000072_A_overlay.png",
+        "B": "cases/Japan_000072_B_overlay.png",
+        "C": "cases/Japan_000072_C_overlay.png",
+        "P": "cases/Japan_000072_P_overlay.png"
+      }
+    },
+    {
+      "image_id": "Japan_000100",
+      "stratum": "Tuong_phan_trung_binh",
+      "selection_rule": "Among A positive failures in each tier: largest FN+FP, then lowest F1, then lexical image ID.",
+      "width": 600,
+      "height": 600,
+      "source_image": "Du_lieu_thu_nghiem/Chia_tap_du_lieu/Evaluation/Tuong_phan_trung_binh/Japan_000100.jpg",
+      "source_image_sha256": "45a055655fffc56fced74fb63307bd4fdd3cb2f5abef10bf1a2c558b193dee69",
+      "source_XML": "Du_lieu_thu_nghiem/Chia_tap_du_lieu/Evaluation/XML_tuong_ung/Tuong_phan_trung_binh/Japan_000100.xml",
+      "source_XML_sha256": "6a20601506c516e6fed2a1a723c2210394c375a0c868a47b7c043ed3da205bd2",
+      "GT_boxes": [
+        [
+          327,
+          263,
+          363,
+          309
+        ],
+        [
+          2,
+          308,
+          129,
+          422
+        ],
+        [
+          386,
+          341,
+          590,
+          580
+        ]
+      ],
+      "GT_labels": [
+        "D00",
+        "D00",
+        "D10"
+      ],
+      "model_stats": {
+        "A": {
+          "image_id": "Japan_000100",
+          "stratum": "Tuong_phan_trung_binh",
+          "width": 600,
+          "height": 600,
+          "gt_count": 3,
+          "pred_count_all_scores": 100,
+          "pred_count": 1,
+          "tp": 0,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confidence": 0.15
+        },
+        "B": {
+          "image_id": "Japan_000100",
+          "stratum": "Tuong_phan_trung_binh",
+          "width": 600,
+          "height": 600,
+          "gt_count": 3,
+          "pred_count_all_scores": 100,
+          "pred_count": 16,
+          "tp": 1,
+          "fp": 15,
+          "fn": 2,
+          "precision": 0.0625,
+          "recall": 0.3333333333333333,
+          "f1": 0.10526315789473684,
+          "confidence": 0.05
+        },
+        "C": {
+          "image_id": "Japan_000100",
+          "stratum": "Tuong_phan_trung_binh",
+          "width": 600,
+          "height": 600,
+          "gt_count": 3,
+          "pred_count_all_scores": 100,
+          "pred_count": 1,
+          "tp": 0,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confidence": 0.1
+        },
+        "P": {
+          "image_id": "Japan_000100",
+          "stratum": "Tuong_phan_trung_binh",
+          "width": 600,
+          "height": 600,
+          "gt_count": 3,
+          "pred_count_all_scores": 33,
+          "pred_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confidence": 0.3
+        }
+      },
+      "per_GT_diagnostics": {
+        "A": [
+          {
+            "gt_index": 0,
+            "label": "D00",
+            "box_xyxy": [
+              327,
+              263,
+              363,
+              309
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 40,
+              "box_xyxy": [
+                319.0594787597656,
+                249.93077087402344,
+                377.4781494140625,
+                324.76287841796875
+              ],
+              "class": "D00",
+              "score": 0.006282676011323929,
+              "iou": 0.3788093461605176
+            },
+            "best_correct_class_above_cutoff": {
+              "prediction_index": 0,
+              "box_xyxy": [
+                220.05821228027344,
+                344.6999206542969,
+                328.9645080566406,
+                598.7744140625
+              ],
+              "class": "D00",
+              "score": 0.3472577631473541,
+              "iou": 0.0
+            },
+            "best_any_class_all_scores": {
+              "prediction_index": 40,
+              "box_xyxy": [
+                319.0594787597656,
+                249.93077087402344,
+                377.4781494140625,
+                324.76287841796875
+              ],
+              "class": "D00",
+              "score": 0.006282676011323929,
+              "iou": 0.3788093461605176
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 1,
+            "label": "D00",
+            "box_xyxy": [
+              2,
+              308,
+              129,
+              422
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 54,
+              "box_xyxy": [
+                16.377050399780273,
+                369.435791015625,
+                60.16775131225586,
+                433.9929504394531
+              ],
+              "class": "D00",
+              "score": 0.0041482290253043175,
+              "iou": 0.15342238108719755
+            },
+            "best_correct_class_above_cutoff": {
+              "prediction_index": 0,
+              "box_xyxy": [
+                220.05821228027344,
+                344.6999206542969,
+                328.9645080566406,
+                598.7744140625
+              ],
+              "class": "D00",
+              "score": 0.3472577631473541,
+              "iou": 0.0
+            },
+            "best_any_class_all_scores": {
+              "prediction_index": 93,
+              "box_xyxy": [
+                20.91210174560547,
+                322.9476318359375,
+                154.28131103515625,
+                405.3143005371094
+              ],
+              "class": "D20",
+              "score": 0.0025055145379155874,
+              "iou": 0.5376001652030356
+            },
+            "interpretation": "best high-IoU candidate has a different class; no correct-class IoU>=.5 candidate"
+          },
+          {
+            "gt_index": 2,
+            "label": "D10",
+            "box_xyxy": [
+              386,
+              341,
+              590,
+              580
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 92,
+              "box_xyxy": [
+                495.57354736328125,
+                452.8786315917969,
+                599.1697998046875,
+                600.0
+              ],
+              "class": "D10",
+              "score": 0.0025717264506965876,
+              "iou": 0.2308672468314478
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 27,
+              "box_xyxy": [
+                417.20562744140625,
+                270.9833068847656,
+                600.0,
+                598.0789184570312
+              ],
+              "class": "D00",
+              "score": 0.008966023102402687,
+              "iou": 0.6141001416993492
+            },
+            "interpretation": "best high-IoU candidate has a different class; no correct-class IoU>=.5 candidate"
+          }
+        ],
+        "B": [
+          {
+            "gt_index": 0,
+            "label": "D00",
+            "box_xyxy": [
+              327,
+              263,
+              363,
+              309
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 9,
+              "box_xyxy": [
+                320.3540954589844,
+                261.5744323730469,
+                374.412109375,
+                322.3755187988281
+              ],
+              "class": "D00",
+              "score": 0.12535232305526733,
+              "iou": 0.5038356656121645
+            },
+            "best_correct_class_above_cutoff": {
+              "prediction_index": 9,
+              "box_xyxy": [
+                320.3540954589844,
+                261.5744323730469,
+                374.412109375,
+                322.3755187988281
+              ],
+              "class": "D00",
+              "score": 0.12535232305526733,
+              "iou": 0.5038356656121645
+            },
+            "best_any_class_all_scores": {
+              "prediction_index": 9,
+              "box_xyxy": [
+                320.3540954589844,
+                261.5744323730469,
+                374.412109375,
+                322.3755187988281
+              ],
+              "class": "D00",
+              "score": 0.12535232305526733,
+              "iou": 0.5038356656121645
+            },
+            "interpretation": "correct-class IoU>=.5 candidate above cutoff; one-to-one matching still determines TP"
+          },
+          {
+            "gt_index": 1,
+            "label": "D00",
+            "box_xyxy": [
+              2,
+              308,
+              129,
+              422
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 18,
+              "box_xyxy": [
+                0.7883977293968201,
+                360.8865966796875,
+                101.77535247802734,
+                600.0
+              ],
+              "class": "D00",
+              "score": 0.040164873003959656,
+              "iou": 0.18745890518578007
+            },
+            "best_correct_class_above_cutoff": {
+              "prediction_index": 1,
+              "box_xyxy": [
+                1.6639994382858276,
+                350.51666259765625,
+                203.3376922607422,
+                600.0
+              ],
+              "class": "D00",
+              "score": 0.5428816080093384,
+              "iou": 0.16294664858255412
+            },
+            "best_any_class_all_scores": {
+              "prediction_index": 92,
+              "box_xyxy": [
+                0.0,
+                333.6134033203125,
+                126.25453186035156,
+                395.2288513183594
+              ],
+              "class": "D20",
+              "score": 0.004253649618476629,
+              "iou": 0.5243392629632722
+            },
+            "interpretation": "best high-IoU candidate has a different class; no correct-class IoU>=.5 candidate"
+          },
+          {
+            "gt_index": 2,
+            "label": "D10",
+            "box_xyxy": [
+              386,
+              341,
+              590,
+              580
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 48,
+              "box_xyxy": [
+                530.2387084960938,
+                344.802734375,
+                600.0,
+                512.0702514648438
+              ],
+              "class": "D10",
+              "score": 0.009234683588147163,
+              "iou": 0.19822299146397904
+            },
+            "best_correct_class_above_cutoff": {
+              "prediction_index": 14,
+              "box_xyxy": [
+                146.7265167236328,
+                0.14433859288692474,
+                251.4853973388672,
+                383.80865478515625
+              ],
+              "class": "D10",
+              "score": 0.06320829689502716,
+              "iou": 0.0
+            },
+            "best_any_class_all_scores": {
+              "prediction_index": 64,
+              "box_xyxy": [
+                401.7519836425781,
+                331.2529296875,
+                598.2802124023438,
+                600.0
+              ],
+              "class": "D00",
+              "score": 0.006577110383659601,
+              "iou": 0.7951642529759324
+            },
+            "interpretation": "best high-IoU candidate has a different class; no correct-class IoU>=.5 candidate"
+          }
+        ],
+        "C": [
+          {
+            "gt_index": 0,
+            "label": "D00",
+            "box_xyxy": [
+              327,
+              263,
+              363,
+              309
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 23,
+              "box_xyxy": [
+                267.3321533203125,
+                303.0426330566406,
+                376.2731628417969,
+                342.3363952636719
+              ],
+              "class": "D00",
+              "score": 0.034644193947315216,
+              "iou": 0.037479260860786796
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 26,
+              "box_xyxy": [
+                230.24867248535156,
+                296.6320495605469,
+                355.3612976074219,
+                333.19598388671875
+              ],
+              "class": "D20",
+              "score": 0.03161228448152542,
+              "iou": 0.059656589575186506
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 1,
+            "label": "D00",
+            "box_xyxy": [
+              2,
+              308,
+              129,
+              422
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 50,
+              "box_xyxy": [
+                13.822174072265625,
+                296.7166748046875,
+                194.0936737060547,
+                600.0
+              ],
+              "class": "D00",
+              "score": 0.02378510870039463,
+              "iou": 0.23438096946237183
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 50,
+              "box_xyxy": [
+                13.822174072265625,
+                296.7166748046875,
+                194.0936737060547,
+                600.0
+              ],
+              "class": "D00",
+              "score": 0.02378510870039463,
+              "iou": 0.23438096946237183
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 2,
+            "label": "D10",
+            "box_xyxy": [
+              386,
+              341,
+              590,
+              580
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 45,
+              "box_xyxy": [
+                267.767822265625,
+                284.9544677734375,
+                587.652099609375,
+                597.6219482421875
+              ],
+              "class": "D10",
+              "score": 0.024851161986589432,
+              "iou": 0.4791761999242145
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 14,
+              "box_xyxy": [
+                362.7330322265625,
+                369.1620178222656,
+                593.4967651367188,
+                597.6986083984375
+              ],
+              "class": "D20",
+              "score": 0.04938974231481552,
+              "iou": 0.735443499795664
+            },
+            "interpretation": "best high-IoU candidate has a different class; no correct-class IoU>=.5 candidate"
+          }
+        ],
+        "P": [
+          {
+            "gt_index": 0,
+            "label": "D00",
+            "box_xyxy": [
+              327,
+              263,
+              363,
+              309
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 3,
+              "box_xyxy": [
+                192.0603485107422,
+                363.1522521972656,
+                290.78662109375,
+                594.525146484375
+              ],
+              "class": "D00",
+              "score": 0.017584707587957382,
+              "iou": 0.0
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 30,
+              "box_xyxy": [
+                272.4421081542969,
+                248.43016052246094,
+                380.14508056640625,
+                328.37939453125
+              ],
+              "class": "D20",
+              "score": 0.0010489008855074644,
+              "iou": 0.1923172924313408
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 1,
+            "label": "D00",
+            "box_xyxy": [
+              2,
+              308,
+              129,
+              422
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 8,
+              "box_xyxy": [
+                65.13628387451172,
+                355.5860595703125,
+                176.815673828125,
+                597.8689575195312
+              ],
+              "class": "D00",
+              "score": 0.008325040340423584,
+              "iou": 0.11372812675363493
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 6,
+              "box_xyxy": [
+                0.0,
+                361.02215576171875,
+                245.36399841308594,
+                599.2645874023438
+              ],
+              "class": "D20",
+              "score": 0.01429536659270525,
+              "iou": 0.11879421084591647
+            },
+            "interpretation": "no correct-class IoU>=.5 candidate in saved score-floor predictions"
+          },
+          {
+            "gt_index": 2,
+            "label": "D10",
+            "box_xyxy": [
+              386,
+              341,
+              590,
+              580
+            ],
+            "best_correct_class_all_scores": {
+              "prediction_index": 10,
+              "box_xyxy": [
+                370.4634704589844,
+                342.11029052734375,
+                458.7324523925781,
+                373.7135925292969
+              ],
+              "class": "D10",
+              "score": 0.006170372013002634,
+              "iou": 0.04667462780041295
+            },
+            "best_correct_class_above_cutoff": null,
+            "best_any_class_all_scores": {
+              "prediction_index": 9,
+              "box_xyxy": [
+                315.5734558105469,
+                361.37115478515625,
+                561.8422241210938,
+                598.6268310546875
+              ],
+              "class": "D20",
+              "score": 0.007622609380632639,
+              "iou": 0.5592655443922102
+            },
+            "interpretation": "best high-IoU candidate has a different class; no correct-class IoU>=.5 candidate"
+          }
+        ]
+      },
+      "visual_observation": "Ảnh đường hẹp có mũi tên sơn trắng lớn phía trước, nhiều mảng vá và bóng công trình bên phải. Một nét nứt chéo ở nửa phải nhìn thấy bằng mắt; hai vùng D00 nhỏ hơn nằm gần lề trái và phía xa. Khung A đỏ D00 score 0.347258 ở phần giữa phía trước không khớp ba GT.",
+      "contrast_hypothesis": "Tầng trung bình vẫn có cấu trúc nền và chênh lệch sáng làm mục tiêu khó tách; chưa tách được tác động tương phản khỏi vạch sơn, mảng vá, bóng và kiểu nứt.",
+      "confounders": "Vạch mũi tên trắng, mảng vá, bóng, phối cảnh và khác loại nứt. B còn phát hiện nhầm vùng dây điện/cột và nhiều vùng nền; các box XML là vùng bao, không phải mask từng nét.",
+      "conclusion_limit": "Một TP của B đi kèm nhiều FP trong ca này không xác lập tác dụng nhân quả của CLAHE. Không suy XML/tầng sai từ dự đoán khác GT; giữ quy ước dữ liệu nhóm đã xác nhận.",
+      "case_id": "E1-Medium-02",
+      "observed_evidence": "A TP=0/FP=1/FN=3; FP D00 score=0.347258 có IoU=0 với mọi GT. GT D10 có ứng viên D00 IoU=0.614100 score=0.008966, còn best IoU đúng D10=0.230867: sai lớp/định vị cũng hiện diện. P TP=0/FP=0/FN=3. B nhận đúng một GT D00 (IoU=0.503836, score=0.125352) nhưng có FP=15 và FN=2.",
+      "assets": {
+        "raw": "cases/Japan_000100_raw.png",
+        "A": "cases/Japan_000100_A_overlay.png",
+        "B": "cases/Japan_000100_B_overlay.png",
+        "C": "cases/Japan_000100_C_overlay.png",
+        "P": "cases/Japan_000100_P_overlay.png"
+      }
+    }
+  ],
+  "visual_inspection": {
+    "raw_images": 3,
+    "saved_overlays": 12,
+    "all_inspected": true,
+    "legend": "Green: XML ground truth; red: prediction at locked model-specific cutoff.",
+    "image_editing": "Only decoded PNG exports and byte-identical saved overlay copies; source images/XML unchanged."
+  },
+  "diagnostic_note": "Best-IoU candidates are geometric diagnostics over saved score-floor predictions, not extra true positives. Official TP/FP/FN use score-ordered class-aware one-to-one matching at locked cutoffs."
+}

@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-09",
+  "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1U3eKPJvzB_JJO3hENR_-Q1INyRrexBu0mec9x0Op7AE/edit#gid=2026110202",
+  "range": "'Công việc'!A4:K37",
+  "headers": [
+    "Mã",
+    "Chủ trì",
+    "Công việc cần làm",
+    "Hạn chót",
+    "Trạng thái",
+    "Duyệt",
+    "Cảnh báo tự động",
+    "Sản phẩm / điều kiện hoàn thành",
+    "Chờ việc",
+    "Minh chứng / đường dẫn",
+    "Vướng mắc / bước tiếp"
+  ],
+  "tv4_rows": [
+    {
+      "row": 8,
+      "values": [
+        "M01",
+        "TV4",
+        "Chốt cách đánh giá và ghép nhãn",
+        "04/11/2026",
+        "Đã hoàn thành",
+        "FALSE",
+        "Chưa nghiệm thu",
+        "Metric phù hợp box/mask; quy tắc TP/FP/FN, dự đoán trùng và ảnh không có nhãn mục tiêu.",
+        "D01",
+        "D:\\Xử lý hình ảnh\\BT lon\\Computer_Vision_41\\TV4"
+      ]
+    },
+    {
+      "row": 12,
+      "values": [
+        "M02",
+        "TV4",
+        "Viết và kiểm tra bộ tính điểm",
+        "08/11/2026",
+        "Đã hoàn thành",
+        "FALSE",
+        "Chưa nghiệm thu",
+        "Metric dùng chung; kiểm tra bằng đáp án biết trước, trường hợp rỗng và dự đoán trùng.",
+        "M01",
+        "D:\\Xử lý hình ảnh\\BT lon\\Computer_Vision_41\\TV4\\tests\\test_shared_metrics.py"
+      ]
+    },
+    {
+      "row": 16,
+      "values": [
+        "M03",
+        "TV4",
+        "Tạo runner và mẫu bảng/biểu đồ",
+        "15/11/2026",
+        "Chưa bắt đầu",
+        "FALSE",
+        "Trong hạn",
+        "Chạy nhiều cấu hình; lưu CSV từng ảnh/tầng và hình để Đạt/TV5 tái dùng.",
+        "M02, B02"
+      ]
+    },
+    {
+      "row": 19,
+      "values": [
+        "M04",
+        "TV4",
+        "Chạy E2 và chọn tham số trên Development",
+        "19/11/2026",
+        "Chưa bắt đầu",
+        "FALSE",
+        "Trong hạn",
+        "≥3 giá trị cho ít nhất 1 tham số quan trọng của mỗi kỹ thuật chính; ảnh, chỉ số, ảnh trung gian và nhận xét.",
+        "P03, M03"
+      ]
+    },
+    {
+      "row": 28,
+      "values": [
+        "M05",
+        "TV4",
+        "Bàn giao thiết lập/E2 và slide",
+        "23/11/2026",
+        "Chưa bắt đầu",
+        "FALSE",
+        "Trong hạn",
+        "Phần viết, cấu hình chọn trên dev, CSV/hình, cách tính điểm và nội dung slide.",
+        "M04"
+      ]
+    },
+    {
+      "row": 35,
+      "values": [
+        "Q04",
+        "TV4",
+        "Diễn tập và trả lời Q&A",
+        "28/11/2026",
+        "Chưa bắt đầu",
+        "FALSE",
+        "Trong hạn",
+        "Trình bày cách đánh giá/E2; giải thích lựa chọn tham số và E1–E4.",
+        "D06"
+      ]
+    }
+  ],
+  "read_only": true
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "split": "Evaluation",
+  "classes": [
+    "D00",
+    "D10",
+    "D20"
+  ],
+  "backend": "pycocotools",
+  "version": "2.0.11",
+  "scope": "Replay the published 2026-11-09 E1 metrics using saved predictions and converted XML ground truth; no images, weights, model inference, training or parameter selection.",
+  "protocol_sha256": "1a465a43f975ecdf2faef9f6ddecc2aac7c72eecd334e07b40179f20307d4b71",
+  "models": [
+    {
+      "model_id": "A",
+      "confidence_threshold": 0.15
+    },
+    {
+      "model_id": "B",
+      "confidence_threshold": 0.05
+    },
+    {
+      "model_id": "C",
+      "confidence_threshold": 0.1
+    },
+    {
+      "model_id": "P",
+      "confidence_threshold": 0.3
+    }
+  ],
+  "files": {
+    "evaluation_samples.json": "ba91dfdcd531257090f3c4498256e93ea3dad083b564fa7e4b61c6c5fae7e722",
+    "predictions/A.json": "c26ae5afb4efd4b2f45206f129f3962fd6eb9faf8b141611d6d813235682c589",
+    "predictions/B.json": "fe83477f2608ef7a257fcf21dd6d5f5a1ac4563d7322bfdcef6e800c7307010e",
+    "predictions/C.json": "b9599127cf0f3b2172a5f88829a192e0170b5b9aaee8685ce16d54e3b05ee313",
+    "predictions/P.json": "ba5dadeb50eef66e94216d80be87c4b02a5a301c11ed00f77d76e1e199f377ed",
+    "e1_results.csv": "eb1e7d2b1bc54df47f96c3fb111a2a2dbdd38ff997a2a9b92ae0ca98673af57a",
+    "e1_by_class.csv": "4628f68e569db65e27da7ebee9fabac08d80c756977a3d8100257704cc9106de",
+    "e1_per_image.csv": "7b39a5af94c830a6bae945aa89549c4339167e490bfa7e97781ed7833f5733e0"
+  }
+}

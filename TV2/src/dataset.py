@@ -24,7 +24,7 @@ def load_samples(
 ) -> list[Sample]:
     """Read VOC boxes as 1-based inclusive and return 0-based half-open boxes.
 
-    The coordinate convention is an explicit baseline assumption. Objects outside
+    The coordinate convention is the project's confirmed VOC convention. Objects outside
     ``classes`` are ignored, including their bounding-box coordinates.
     """
     if split not in ("Development", "Evaluation"):

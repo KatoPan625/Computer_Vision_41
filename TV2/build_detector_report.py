@@ -18,6 +18,8 @@ from src.image_io import write_csv
 from src.dataset import load_samples
 from src.detector_data import CLASSES
 from src.box_utils import box_iou
+from src.detector_metrics import evaluate_detections
+from run_detectors import development_path, load_prediction_cache, validate_p_training_metadata, verify_cache_inputs
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -45,8 +47,100 @@ def matching_gt(sample, prediction, threshold):
     return used
 
 
-def build_report(output: Path, data_root: Path = PROJECT / "Du_lieu_thu_nghiem") -> list[dict]:
-    output, data_root = Path(output).resolve(), Path(data_root).resolve()
+def load_p_report(run_dir, samples, split_ids, remember):
+    """Verify saved P artifacts and recompute diagnostics; never construct/infer a model."""
+    run_dir = development_path(run_dir)
+    if not run_dir.is_relative_to(PROJECT / "results"):
+        raise ValueError("P report input must be under project/results")
+
+    def read_json(path):
+        return json.loads(remember(development_path(path)).read_text(encoding="utf-8"))
+
+    metadata = read_json(run_dir / "run_config.json")
+    if not isinstance(metadata, dict):
+        raise ValueError("P run metadata must be an object")
+    config = metadata.get("config")
+    if (not isinstance(config, dict) or config.get("status") != "development_only"
+            or config.get("classes") != list(CLASSES) or config.get("device") != "cpu"
+            or config.get("inference") != {"score_floor": .001, "nms_iou": .5, "max_detections": 100}
+            or not isinstance(config.get("metrics"), dict)
+            or config.get("metrics", {}).get("iou_threshold") != .5
+            or config.get("metrics", {}).get("max_dets") != 100):
+        raise ValueError("P cache config differs from the shared Development protocol")
+    checkpoint = development_path(metadata["checkpoint"])
+    if not checkpoint.is_relative_to(PROJECT):
+        raise ValueError("P checkpoint must remain inside the project")
+    remember(checkpoint)
+    remember(run_dir / "predictions.json")
+    source = argparse.Namespace(model="P", predictions=run_dir / "predictions.json",
+                                provenance=run_dir / "run_config.json")
+    predictions, provenance = load_prediction_cache(source, config, samples, {"split_ids": split_ids})
+    import torch
+    payload = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    method = metadata.get("method", {})
+    if not isinstance(method, dict):
+        raise ValueError("P method metadata must be an object")
+    settings = method.get("config")
+    if (not isinstance(payload, dict) or payload.get("format") != "tv3-yolov8s-ca-p3-v1" or payload.get("status") != "trained"
+            or payload.get("classes") != list(CLASSES)
+            or not isinstance(settings, dict)
+            or json.loads(json.dumps(payload.get("config"))) != settings
+            or not all(settings.get(key) is True for key in ("enable_c_block", "enable_clahe", "enable_ca"))):
+        raise ValueError("P checkpoint status/classes/config do not describe the full trained P")
+    validate_p_training_metadata(payload.get("training_metadata"), split_ids)
+    for name in ("detector.py", "preprocessing.py", "attention.py", "clahe.py"):
+        path = remember(PROJECT / "TV3/src/proposed_method" / name)
+        if digest(path) != method.get("source_sha256", {}).get(name):
+            raise ValueError(f"P inference source differs from saved run: {name}")
+    training_dir = checkpoint.parent
+    training = read_json(training_dir / "training_config.json")
+    result = read_json(training_dir / "training_result.json")
+    history = [json.loads(line) for line in remember(training_dir / "history.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    epochs = training["train_options"]["epochs"]
+    if (training.get("split") != "Development" or training.get("split_ids") != split_ids
+            or training.get("p_config") != settings or result.get("status") != "trained_development"
+            or result.get("source_inputs_unchanged") is not True
+            or result.get("best_sha256") != provenance["checkpoint_sha256"]
+            or result.get("epochs_completed") != epochs or len(history) != epochs
+            or [row["epoch"] for row in history] != list(range(1, epochs + 1))):
+        raise ValueError("P training history/config/checkpoint provenance disagree")
+    best = min(history, key=lambda row: (-float(row["validation_ap50_diagnostic"]), row["epoch"]))
+    if (best["epoch"] != result["best_epoch"]
+            or not isclose(best["validation_ap50_diagnostic"], result["best_validation_ap50_diagnostic"], abs_tol=1e-12)):
+        raise ValueError("P history does not select the recorded best epoch")
+    metrics, fixed = {}, {}
+    partitions = {"all_development": {sample.image_id for sample in samples},
+                  "inner_train": set(split_ids["train_ids"]), "inner_validation": set(split_ids["val_ids"])}
+    for partition, ids in partitions.items():
+        selected = [sample for sample in samples if sample.image_id in ids]
+        records = [row for row in predictions if row["image_id"] in ids]
+        saved = read_json(run_dir / partition / "metrics.json")
+        if saved != evaluate_detections(selected, records, **config["metrics"]):
+            raise ValueError(f"P saved metrics differ from the prediction cache: {partition}")
+        metrics[partition] = saved
+        fixed[partition] = evaluate_detections(selected, records, **(config["metrics"] | {"confidence_threshold": .25}))
+    validation = metrics["inner_validation"]
+    if not isclose(validation["overall"]["map50"], result["best_validation_ap50_diagnostic"], abs_tol=1e-12):
+        raise ValueError("P validation metrics differ from the selected training epoch")
+    verify_cache_inputs(source, provenance)
+    overall, fixed_overall = validation["overall"], fixed["inner_validation"]["overall"]
+    summary = {"model": "P", "architecture": training["architecture"], "preprocess": "CLAHE LAB/L + CA",
+               "configured_epochs": epochs, "best_epoch": result["best_epoch"],
+               "train_images": len(split_ids["train_ids"]), "validation_images": len(split_ids["val_ids"]),
+               "confidence_threshold": config["metrics"]["confidence_threshold"],
+               **{key: overall[key] for key in ("map50", "map50_95", "tp", "fp", "fn", "precision", "recall", "f1", "fp_on_negative_images")},
+               **{f"fixed_{key}": fixed_overall[key] for key in ("tp", "fp", "fn", "f1")},
+               "all_development_map50_includes_train": metrics["all_development"]["overall"]["map50"],
+               "checkpoint_sha256": provenance["checkpoint_sha256"], "predictions_sha256": provenance["prediction_sha256"],
+               "confidence_status": config.get("p_confidence_status", "not_recorded")}
+    return {"summary": summary, "metrics": metrics, "fixed": fixed, "config": metadata,
+            "predictions": predictions, "directory": run_dir,
+            "history": [{"epoch": row["epoch"], "val_map50": row["validation_ap50_diagnostic"]} for row in history]}
+
+
+def build_report(output: Path, data_root: Path = PROJECT / "Du_lieu_thu_nghiem", p_run: Path | None = None) -> list[dict]:
+    output, data_root = development_path(output), development_path(data_root)
+    p_run = development_path(p_run) if p_run is not None else None
     if not output.is_relative_to(PROJECT / "results") or output.is_relative_to(data_root):
         raise ValueError("Report output must be a new directory under project/results, outside source data")
     if output.exists():
@@ -54,6 +148,7 @@ def build_report(output: Path, data_root: Path = PROJECT / "Du_lieu_thu_nghiem")
     tracked = {}
 
     def remember(path):
+        path = development_path(path)
         tracked[path] = digest(path)
         return path
 
@@ -144,6 +239,21 @@ def build_report(output: Path, data_root: Path = PROJECT / "Du_lieu_thu_nghiem")
         assert [CLASSES.index(label) for label in sample.labels] == record["class_ids"]
         assert digest(remember(sample.image_path)) == record["image_sha256"]
         assert digest(remember(sample.annotation_path)) == record["annotation_sha256"]
+    if p_run is not None:
+        if prepared["split_ids"] != inputs["A"]["config"]["inner_split"]:
+            raise ValueError("Baseline/derived inner split differs")
+        proposed = load_p_report(p_run, list(samples.values()), prepared["split_ids"], remember)
+        for summary in summaries:
+            summary["confidence_status"] = "baseline_Development_selected"
+        summaries.append(proposed["summary"])
+        curves["P"] = proposed["history"]
+        for left, right in zip(proposed["fixed"]["inner_validation"]["by_stratum"] + [proposed["fixed"]["inner_validation"]["overall"]],
+                               proposed["metrics"]["inner_validation"]["by_stratum"] + [proposed["metrics"]["inner_validation"]["overall"]]):
+            comparison.append({"model": "P", **right, "confidence_threshold": proposed["summary"]["confidence_threshold"],
+                               "fixed_confidence_threshold": .25,
+                               **{f"fixed_{key}": left[key] for key in ("tp", "fp", "fn", "precision", "recall", "f1", "fp_on_negative_images")}})
+        class_rows.extend({"model": "P", **row} for row in proposed["metrics"]["inner_validation"]["by_class"])
+        inputs["P"] = proposed | {"metrics": proposed["metrics"]["inner_validation"]}
     predictions = {p["image_id"]: p for p in inputs["A"]["predictions"]}
     a_threshold = inputs["A"]["config"]["config"]["metrics"]["confidence_threshold"]
     per_image = {row["image_id"]: row for row in inputs["A"]["metrics"]["per_image"]}
@@ -184,13 +294,15 @@ def build_report(output: Path, data_root: Path = PROJECT / "Du_lieu_thu_nghiem")
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11})
     figure, axis = plt.subplots(figsize=(10, 5), layout="constrained")
     x = np.arange(len(TIERS))
-    for index, model in enumerate(("A", "B", "C")):
+    models = tuple(inputs)
+    width = .72 / len(models)
+    for index, model in enumerate(models):
         selected = {row["stratum"]: row for row in comparison if row["model"] == model}
         values = [selected[tier]["map50"] for tier in TIERS]
-        axis.bar(x + (index - 1) * 0.24, values, 0.24, label=model)
+        axis.bar(x + (index - (len(models)-1)/2) * width, values, width, label=model)
     axis.set_xticks(x, ["Low (6)", "Medium (6)", "High (6)", "ALL (18)"])
     axis.set(ylabel="COCO AP50 (0-1)", ylim=(0, 1), title="Inner-validation tuning results; not official E1")
-    axis.legend(title="Baseline")
+    axis.legend(title="Baseline" if p_run is None else "Model (P candidate)")
     axis.grid(axis="y", alpha=0.2)
     figure.savefig(output / "validation_ap50.png", dpi=200)
     plt.close(figure)
@@ -219,6 +331,14 @@ def build_report(output: Path, data_root: Path = PROJECT / "Du_lieu_thu_nghiem")
              "Các lần fixed/calibrated giữ nguyên hash checkpoint, hash dự đoán và AP; chỉ ngưỡng tính P/R/F1 thay đổi.", "",
              "| Mô hình | Epoch tốt nhất/ngân sách | AP50 | AP50–95 | Confidence | TP/FP/FN | P | R | F1 | F1 conf=0,25 | FP ảnh âm |",
              "|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|"]
+    if p_run is not None:
+        lines[0] = "# Kết quả A/B/C/P — Development, chưa phải E1 chính thức"
+        lines[2] = ("Báo cáo tổng hợp cache A/B/C và P đã fine-tune trên45 ảnh, chọn checkpoint trên18 inner-validation. "
+                    "Các ảnh đó còn dùng chọn confidence nên đây là tuning diagnostics, không phải E1. Không inference/train hoặc mở Evaluation trong lượt tổng hợp.")
+        lines[6] += " P: YOLOv8-s + CLAHE NumPy LAB/L + Coordinate Attention tại P3; checkpoint được train với OpenCV CLAHE lịch sử. "
+        lines.insert(7, "P confidence status: **" + proposed["summary"]["confidence_status"] +
+                     "**. Bảng P là đề xuất chờ Tiến/nhóm xác nhận, chưa khóa phiên bản cuối. "
+                     "Bộ báo cáo kiểm header/hash/cache/history và tính lại metric; không tự chứng minh toàn bộ lịch sử train hoặc chạy lại kiến trúc P.")
     for row in summaries:
         lines.append(f"| {row['model']} | {row['best_epoch']}/{row['configured_epochs']} | {row['map50']:.6f} | {row['map50_95']:.6f} | "
                      f"{row['confidence_threshold']:.2f} | {row['tp']}/{row['fp']}/{row['fn']} | {row['precision']:.6f} | {row['recall']:.6f} | "
@@ -227,12 +347,13 @@ def build_report(output: Path, data_root: Path = PROJECT / "Du_lieu_thu_nghiem")
               "Không lấy trung bình AP từng ảnh/tầng làm AP tổng. Các kết quả 63 ảnh nằm trong thư mục all_development bao gồm 45 ảnh train; không dùng làm độ tổng quát hóa.",
               "", "![AP50 theo tầng](validation_ap50.png)", "", "![Đường chọn checkpoint](training_curves.png)", "",
               "## Theo tầng và lớp", "",
-              "| Tầng | N | GT | D00/D10/D20 | AP50 A | AP50 B | AP50 C |", "|---|---:|---:|---|---:|---:|---:|"]
+              "| Tầng | N | GT | D00/D10/D20 | " + " | ".join("AP50 " + model for model in models) + " |",
+              "|---|---:|---:|---|" + "---:|" * len(models)]
     for tier in TIERS:
         rows = {row["model"]: row for row in comparison if row["stratum"] == tier}
         counts = [next(r["gt_count"] for r in class_rows if r["model"] == "A" and r["stratum"] == tier and r["label"] == label) for label in CLASSES]
         lines.append(f"| {tier} | {rows['A']['images']} | {rows['A']['gt_count']} | {'/'.join(map(str, counts))} | "
-                     f"{rows['A']['map50']:.6f} | {rows['B']['map50']:.6f} | {rows['C']['map50']:.6f} |")
+                     + " | ".join(f"{rows[model]['map50']:.6f}" for model in models) + " |")
     lines += ["", "Tầng thấp chỉ có D10 trong validation, tầng cao không có D10; vì thế AP từng tầng có thành phần lớp khác nhau. "
               "Không diễn giải khác biệt AP là riêng tác động của tương phản. Xem validation_by_class.csv: ô trống nghĩa là N/A do không có GT, không phải AP=0.",
               "", "## Ba ca thất bại A trên validation nội bộ", "",
@@ -266,6 +387,18 @@ def build_report(output: Path, data_root: Path = PROJECT / "Du_lieu_thu_nghiem")
               "& '.\\.venv\\Scripts\\python.exe' TV2\\build_detector_report.py --output results\\detector_summary\\report_recheck_01", "```", "",
               "Lệnh chỉ đọc artifact Development đã lưu, kiểm tra hash/chọn checkpoint và tạo CSV/PNG/Markdown trong output mới; không nạp model, train hoặc đọc Evaluation. "
               "Để tái lập dự đoán/huấn luyện, dùng lệnh detector đã ghi trong tài liệu TV2 và các run_config/training_config tương ứng."]
+    if p_run is not None:
+        lines = [line.replace("Chưa khảo sát đầy đủ tham số CLAHE và chưa triển khai P/Coordinate Attention.",
+                              "P đã nhận và kiểm tích hợp; khảo sát E2 và khóa cuối thuộc phối hợp nhóm.")
+                     .replace("tích hợp P do Khôi bàn giao, thống nhất protocol cuối", "nghiệm thu P/cutoff đề xuất và thống nhất protocol cuối")
+                     .replace("trong ba cấu hình đã đo", "trong các cấu hình đã đo") for line in lines]
+        lines.insert(lines.index("## Nhận xét và giới hạn") + 1,
+                     "P chưa vượt A theo AP50 trong lượt này; P dùng scale s và freeze0 khác baseline n/freeze10 nên A–P không phải ablation CLAHE/CA. "
+                     "Ở cutoff đề xuất, phải đọc số FN/FP tầng thấp cùng AP; AP vẫn dùng các score dưới cutoff. Ba ca lỗi ở trên tiếp tục là A Development, không phải ca E1 hoặc phân tích P thay thế.")
+        for index, line in enumerate(lines):
+            if line.startswith("& '.\\.venv"):
+                quoted = p_run.relative_to(PROJECT).as_posix().replace("'", "''")
+                lines[index] = line + f" --p-run '{quoted}'"
     (output / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     after = {path: digest(path) for path in tracked}
     assert after == tracked, "A source artifact changed during report generation"
@@ -280,9 +413,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--data-root", type=Path, default=PROJECT / "Du_lieu_thu_nghiem")
+    parser.add_argument("--p-run", type=Path, help="Optional completed P Development run; proposal status is preserved")
     args = parser.parse_args()
     try:
-        summaries = build_report(args.output, args.data_root)
+        summaries = build_report(args.output, args.data_root, args.p_run)
     except (OSError, ValueError, AssertionError) as error:
         parser.exit(1, f"Error: {error}\n")
     print(json.dumps(summaries, ensure_ascii=False, indent=2))

@@ -1,10 +1,13 @@
 # Khảo sát baseline detector trên Development — chưa phải E1 chính thức
 
-Đã huấn luyện và chạy ba baseline theo xác nhận nhóm: **A=YOLOv8-n ảnh gốc**, **B=YOLOv8-n+CLAHE**, **C=Faster R-CNN ResNet-50-FPN**. Các số bên dưới là kết quả thật trên **18 ảnh validation nội bộ**, không phải 27 ảnh Evaluation. A được giữ làm baseline E1 chính; B/C là các mốc bổ sung. Chưa triển khai P/Coordinate Attention hoặc chạy Evaluation, nên chưa nghiệm thu toàn bộ TV2.
+> Cập nhật sau E1 ngày 09/11: đã chấm xong 27 ảnh theo quyền của An, có audit, 3 ca lỗi và Word/slide mới. Xem [trạng thái hiện hành](TV2_E1_RESULTS_2026-11-09.md). Phần Development và các trạng thái chờ E1 bên dưới giữ để giải thích luồng trước lượt chấm; không thay kết quả E1 hiện tại.
+
+Đã huấn luyện và chạy ba baseline theo xác nhận nhóm: **A=YOLOv8-n ảnh gốc**, **B=YOLOv8-n+CLAHE**, **C=Faster R-CNN ResNet-50-FPN**. Các số bên dưới là kết quả thật trên **18 ảnh validation nội bộ**, không phải 27 ảnh Evaluation. A được giữ làm baseline E1 chính; B/C là các mốc bổ sung. Đã nhận và kiểm bundle P trained: hai lượt đủ63ảnh khớp raw predictions; số P ở phần bổ sung dưới đây. An chuyển lại quyết định dùng runner An/checkpoint P và xác nhận tầng/XML trong [biên bản nhóm 09/11](TEAM_CONFIRMATIONS_2026-11-09.md). Evaluation chưa chạy và TV2 chưa nghiệm thu toàn bộ. Lịch sử kiểm chứng ở [biên bản nhận P](P_HANDOFF_RECEIPT_2026-11-08.md) và [chuẩn bị E1](TV2_PRE_E1_2026-11-09.md).
 
 ## Dữ liệu, huấn luyện và chọn checkpoint
 
 - Giữ nguyên 63 Development và 27 Evaluation của nhóm. Chỉ bên trong Development tạo manifest 45 ảnh train/18 ảnh validation, seed 42, mỗi tầng validation 6 ảnh; không sửa XML hoặc phân tầng gốc.
+- Đạt xác nhận ba tầng được chia thủ công theo độ sáng/màu và độ rõ ranh giới vết nứt: thấp gần màu nền/khó nhận biết, trung bình nhìn thấy nhưng chưa nổi bật, cao nổi bật rõ. Mỗi tầng 30 ảnh trong bộ 90 ảnh; chưa có ngưỡng tương phản định lượng, nên phân tích theo tầng có yếu tố chủ quan. XML dùng VOC 1-based inclusive, đổi một lần bằng `(xmin-1,ymin-1,xmax,ymax)` sang half-open.
 - Validation có 16 GT, 10 ảnh dương và 8 ảnh âm. Theo thấp/trung/cao: GT=3/9/4, dương=2/5/3, âm=4/1/3.
 - Khởi tạo từ weights COCO rồi fine-tune ba lớp D00/D10/D20. A/B chạy 20 epoch, AdamW lr0=0,001, freeze 10, ảnh 640, batch 4; C chạy 8 epoch, SGD lr=0,005, backbone đóng băng, batch 2, resize min640/max1024. Cùng CPU, 4 thread, không augmentation đã cấu hình.
 - B dùng CLAHE LAB, kênh L, clip limit 2, tile grid 8×8 trong cả train và inference. A/B cùng khởi tạo và chính sách huấn luyện tương ứng; không nhận CLAHE baseline là toàn bộ phương pháp P.
@@ -37,6 +40,12 @@ Tầng thấp chỉ có D10; tầng cao không có D10. AP lớp không có GT l
 
 ![Đường chọn checkpoint](../reports/tv2_development/training_curves.png)
 
+## Bổ sung P sau nhận bàn giao08/11
+
+P20epoch/epoch20 đã strict-load và chấm bằng cùng backend trên18validation: AP50=.23004002527912368, AP50–95=.07376989978633122. Tại cutoff .30: P=.6, R=.1875, F1=.2857142857142857, TP3/FP2/FN13. TV2 giữ .30 khi áp dụng quyết định dùng runner An ngày 09/11; các file kết quả cũ còn nhãn đề xuất được giữ nguyên tại thời điểm tạo. Tầng thấp TP0/FP0/FN3, AP50=.112211; D00 AP50=0. P chưa vượt A ở metric chính trong lượt này; khác scale n/s và cách train nên không tách riêng hiệu ứng CLAHE/CA.
+
+Checkpoint được train bằng OpenCV CLAHE; inference hiện dùng NumPy CLAHE. Kiểm lại63ảnh tại clip2/grid8 cho pixel khớp tuyệt đối và hai lượt inference khớp. Các bảng/PNG A/B/C phía trên giữ nguyên từ bản baseline; nguồn P đầy đủ ở `results/tv2_p_handoff_20261108/`, xem [biên bản](P_HANDOFF_RECEIPT_2026-11-08.md).
+
 ## Ba ca thất bại A trên validation nội bộ
 
 Các GT được đọc từ XML gốc. Phân tích là chẩn đoán Development; không thay ít nhất ba ca Evaluation thật của E1. [case_diagnostics.csv](../reports/tv2_development/case_diagnostics.csv) lưu best IoU đúng lớp trên mọi score, score tương ứng, kết quả sau confidence và trạng thái ghép 0,25/0,15.
@@ -59,7 +68,7 @@ Không tiếp tục hạ confidence riêng cho ba ca để làm đẹp số. Đ�
 
 A cao nhất về AP50 trong ba cấu hình; C cao hơn A về AP50–95, nên không nói A thắng mọi metric. B thấp hơn A với cấu hình CLAHE đã thử, không chứng minh mọi CLAHE đều vô ích. A/B20 epoch còn C8 epoch, optimizer và kiến trúc khác: không kết luận mô hình nào tối ưu toàn cục hoặc thắng trong ngân sách công bằng. Chỉ một seed và18 ảnh tuning làm kết quả nhạy với mẫu/checkpoint/ngưỡng.
 
-Độ tin cậy cao đối với số liệu/prediction đã lưu và truy vết ngưỡng/lớp/tọa độ; chưa đủ bằng chứng quy riêng cho tương phản thấp. Chưa có P, kết quả E3 hay điểm Evaluation để khẳng định giải pháp đã xử lý C.
+Độ tin cậy cao đối với số liệu/prediction đã lưu và truy vết ngưỡng/lớp/tọa độ; chưa đủ bằng chứng quy riêng cho tương phản thấp. P đã có kết quả Development nhưng chưa có E3/E1 độc lập để khẳng định giải pháp đã xử lý C.
 
 ## Artifact và tái lập
 
@@ -73,4 +82,4 @@ Set-Location 'D:\Projects\XLAVTGMT\Computer_Vision_41'
 
 Lệnh tổng hợp chỉ đọc artifact/GT Development, xác nhận đủ18/63 bản ghi, split45/18, checkpoint tốt nhất, hash predictions và AP fixed/calibrated; xuất CSV, PNG và Markdown trong output mới. Không nạp model hay chạy inference, không đọc Evaluation. Lệnh chạy lại detector/huấn luyện theo tài liệu và config thực tế của TV2; báo cáo này không tự thay bước chạy mô hình.
 
-Phần còn thiếu để hoàn thành toàn bộ TV2: nhận/tích hợp P của Khôi, thống nhất protocol cuối và tiêu chí phân tầng với Tiến/Đạt, An cho chạy Evaluation, E1 chính thức và diễn tập. Không đánh dấu TV2 đã nghiệm thu từ báo cáo Development này.
+Phần còn thiếu để hoàn thành toàn bộ TV2: ghi nghiệm thu B04/M03 riêng, kiểm executor E1 bằng dữ liệu tổng hợp, khóa source/config/weights tương ứng rồi An cho phép mở Evaluation, chạy E1 chính thức và diễn tập. Quyết định dùng runner/checkpoint không tự xác nhận E2/P04 hoàn thành. Không đánh dấu TV2 đã nghiệm thu từ báo cáo Development này.

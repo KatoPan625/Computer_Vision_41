@@ -1,0 +1,552 @@
+[
+  {
+    "image_id": "Japan_000015",
+    "stratum": "Tuong_phan_cao",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        35,
+        171,
+        576,
+        519
+      ],
+      [
+        328,
+        155,
+        467,
+        243
+      ]
+    ],
+    "labels": [
+      "D20",
+      "D20"
+    ]
+  },
+  {
+    "image_id": "Japan_000029",
+    "stratum": "Tuong_phan_cao",
+    "width": 600,
+    "height": 600,
+    "boxes": [],
+    "labels": []
+  },
+  {
+    "image_id": "Japan_000240",
+    "stratum": "Tuong_phan_cao",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        247,
+        353,
+        372,
+        375
+      ],
+      [
+        4,
+        327,
+        183,
+        498
+      ],
+      [
+        2,
+        547,
+        187,
+        594
+      ],
+      [
+        169,
+        461,
+        217,
+        568
+      ],
+      [
+        229,
+        285,
+        246,
+        319
+      ]
+    ],
+    "labels": [
+      "D10",
+      "D20",
+      "D10",
+      "D00",
+      "D00"
+    ]
+  },
+  {
+    "image_id": "Japan_005733",
+    "stratum": "Tuong_phan_cao",
+    "width": 540,
+    "height": 540,
+    "boxes": [
+      [
+        228,
+        85,
+        540,
+        224
+      ],
+      [
+        0,
+        338,
+        540,
+        540
+      ]
+    ],
+    "labels": [
+      "D20",
+      "D20"
+    ]
+  },
+  {
+    "image_id": "Japan_012480",
+    "stratum": "Tuong_phan_cao",
+    "width": 600,
+    "height": 600,
+    "boxes": [],
+    "labels": []
+  },
+  {
+    "image_id": "Japan_012490",
+    "stratum": "Tuong_phan_cao",
+    "width": 600,
+    "height": 600,
+    "boxes": [],
+    "labels": []
+  },
+  {
+    "image_id": "Japan_012507",
+    "stratum": "Tuong_phan_cao",
+    "width": 600,
+    "height": 600,
+    "boxes": [],
+    "labels": []
+  },
+  {
+    "image_id": "Japan_012787",
+    "stratum": "Tuong_phan_cao",
+    "width": 600,
+    "height": 600,
+    "boxes": [],
+    "labels": []
+  },
+  {
+    "image_id": "Japan_012882",
+    "stratum": "Tuong_phan_cao",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        7,
+        59,
+        582,
+        455
+      ]
+    ],
+    "labels": [
+      "D20"
+    ]
+  },
+  {
+    "image_id": "Japan_000001",
+    "stratum": "Tuong_phan_thap",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        138,
+        414,
+        598,
+        461
+      ],
+      [
+        31,
+        427,
+        137,
+        449
+      ]
+    ],
+    "labels": [
+      "D10",
+      "D10"
+    ]
+  },
+  {
+    "image_id": "Japan_000026",
+    "stratum": "Tuong_phan_thap",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        314,
+        425,
+        335,
+        489
+      ],
+      [
+        282,
+        360,
+        300,
+        396
+      ]
+    ],
+    "labels": [
+      "D00",
+      "D00"
+    ]
+  },
+  {
+    "image_id": "Japan_000028",
+    "stratum": "Tuong_phan_thap",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        238,
+        494,
+        278,
+        600
+      ]
+    ],
+    "labels": [
+      "D00"
+    ]
+  },
+  {
+    "image_id": "Japan_000072",
+    "stratum": "Tuong_phan_thap",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        205,
+        530,
+        236,
+        581
+      ],
+      [
+        152,
+        491,
+        394,
+        519
+      ],
+      [
+        450,
+        523,
+        533,
+        564
+      ]
+    ],
+    "labels": [
+      "D00",
+      "D10",
+      "D00"
+    ]
+  },
+  {
+    "image_id": "Japan_000073",
+    "stratum": "Tuong_phan_thap",
+    "width": 600,
+    "height": 600,
+    "boxes": [],
+    "labels": []
+  },
+  {
+    "image_id": "Japan_000105",
+    "stratum": "Tuong_phan_thap",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        465,
+        449,
+        540,
+        479
+      ],
+      [
+        176,
+        448,
+        222,
+        570
+      ],
+      [
+        127,
+        545,
+        161,
+        599
+      ]
+    ],
+    "labels": [
+      "D10",
+      "D00",
+      "D00"
+    ]
+  },
+  {
+    "image_id": "Japan_000113",
+    "stratum": "Tuong_phan_thap",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        333,
+        494,
+        425,
+        569
+      ],
+      [
+        191,
+        549,
+        227,
+        588
+      ]
+    ],
+    "labels": [
+      "D00",
+      "D00"
+    ]
+  },
+  {
+    "image_id": "Japan_000114",
+    "stratum": "Tuong_phan_thap",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        44,
+        436,
+        205,
+        458
+      ],
+      [
+        158,
+        422,
+        335,
+        451
+      ],
+      [
+        4,
+        477,
+        88,
+        533
+      ]
+    ],
+    "labels": [
+      "D10",
+      "D10",
+      "D10"
+    ]
+  },
+  {
+    "image_id": "Japan_000225",
+    "stratum": "Tuong_phan_thap",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        378,
+        347,
+        461,
+        365
+      ]
+    ],
+    "labels": [
+      "D10"
+    ]
+  },
+  {
+    "image_id": "Japan_000004",
+    "stratum": "Tuong_phan_trung_binh",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        12,
+        363,
+        600,
+        597
+      ]
+    ],
+    "labels": [
+      "D20"
+    ]
+  },
+  {
+    "image_id": "Japan_000037",
+    "stratum": "Tuong_phan_trung_binh",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        97,
+        355,
+        600,
+        600
+      ],
+      [
+        22,
+        509,
+        114,
+        531
+      ]
+    ],
+    "labels": [
+      "D20",
+      "D10"
+    ]
+  },
+  {
+    "image_id": "Japan_000074",
+    "stratum": "Tuong_phan_trung_binh",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        486,
+        393,
+        600,
+        488
+      ],
+      [
+        142,
+        493,
+        440,
+        600
+      ]
+    ],
+    "labels": [
+      "D00",
+      "D20"
+    ]
+  },
+  {
+    "image_id": "Japan_000077",
+    "stratum": "Tuong_phan_trung_binh",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        360,
+        393,
+        381,
+        449
+      ],
+      [
+        408,
+        491,
+        441,
+        541
+      ],
+      [
+        420,
+        389,
+        595,
+        528
+      ]
+    ],
+    "labels": [
+      "D00",
+      "D00",
+      "D00"
+    ]
+  },
+  {
+    "image_id": "Japan_000089",
+    "stratum": "Tuong_phan_trung_binh",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        220,
+        416,
+        278,
+        583
+      ],
+      [
+        383,
+        557,
+        511,
+        585
+      ]
+    ],
+    "labels": [
+      "D20",
+      "D10"
+    ]
+  },
+  {
+    "image_id": "Japan_000100",
+    "stratum": "Tuong_phan_trung_binh",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        327,
+        263,
+        363,
+        309
+      ],
+      [
+        2,
+        308,
+        129,
+        422
+      ],
+      [
+        386,
+        341,
+        590,
+        580
+      ]
+    ],
+    "labels": [
+      "D00",
+      "D00",
+      "D10"
+    ]
+  },
+  {
+    "image_id": "Japan_000115",
+    "stratum": "Tuong_phan_trung_binh",
+    "width": 600,
+    "height": 600,
+    "boxes": [],
+    "labels": []
+  },
+  {
+    "image_id": "Japan_000220",
+    "stratum": "Tuong_phan_trung_binh",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        325,
+        410,
+        463,
+        595
+      ]
+    ],
+    "labels": [
+      "D00"
+    ]
+  },
+  {
+    "image_id": "Japan_000228",
+    "stratum": "Tuong_phan_trung_binh",
+    "width": 600,
+    "height": 600,
+    "boxes": [
+      [
+        10,
+        390,
+        566,
+        593
+      ]
+    ],
+    "labels": [
+      "D20"
+    ]
+  }
+]

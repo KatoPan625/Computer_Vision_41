@@ -56,6 +56,6 @@ Nếu `--ff-only` báo không thể cập nhật, dừng và xem lịch sử/xun
 
 ## Quy ước thực nghiệm
 
-Giữ split gốc63/27 và tầng; không sửa XML gốc. TV2 giữ bản dẫn xuất45train/18validation của Development. Thống nhất evaluator/config với Tiến trước so sánh; lưu output mới, không ghi đè kết quả cũ. Chưa có quyền mở Evaluation trong luồng hiện tại.
+Giữ split gốc 63/27 và tầng; không sửa XML gốc. TV2 giữ bản dẫn xuất 45 train/18 validation của Development. Nhóm đã chọn runner An; E1 A/B/C/P được An cho phép mở Evaluation và đã chạy ngày 09/11/2026 với cấu hình khóa trước khi chấm. Tập này đã được xem; thí nghiệm sau phải công bố việc đó, thống nhất protocol/mốc chạy mới và lưu output mới, không ghi đè hoặc chọn lại ngưỡng theo điểm Evaluation. Chấm lại predictions đã lưu không phải một lượt đánh giá độc lập mới.
 
 Source TV2 ở `TV2/`, nhưng các lệnh thực nghiệm trong hướng dẫn TV2 chạy từ repo root để dùng đúng `results/`, `weights/` và dữ liệu chung. Mỗi phần cần ghi thư mục làm việc rõ ràng để các bạn chạy lại được.
