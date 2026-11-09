@@ -10,7 +10,7 @@ Phần phụ trách của **Tiến** trong đề tài "Phát hiện vết nứt 
 | :--- | :--- | :--- | :---: |
 | **Thực hiện 1** | **Chốt cách đánh giá và ghép nhãn** | Metric phù hợp Box vs Mask; quy tắc phân loại TP/FP/FN; cơ chế trừng phạt dự đoán trùng lặp (Duplicate Detection); quy định bắt buộc giữ 100% ảnh không có mục tiêu (Zero-target / Negative image). | **HOÀN THÀNH** |
 | **Thực hiện 2** | **Viết và kiểm tra bộ tính điểm** | Cung cấp module metric dùng chung (`TV4/src/metrics.py`); kiểm tra toàn diện bằng đáp án biết trước (tính tay chuẩn xác AP $R_{101}$), trường hợp rỗng (dataset rỗng, prediction rỗng, negative images, missing class) và dự đoán trùng. | **HOÀN THÀNH** |
-| **Thực hiện 3** | Thí nghiệm E2 (Khảo sát tham số) | Khảo sát các tham số trọng yếu của P kèm phân tích ảnh trung gian. | Kế tiếp |
+| **Thực hiện 3** | **Tạo runner và mẫu bảng/biểu đồ** | Runner đa cấu hình (`TV4/src/runner.py`) chạy batch nhiều model; tự động xuất CSV phân tầng (`comparison_summary.csv`, `summary_by_stratum.csv`), CSV từng ảnh (`per_image.csv`), và sinh biểu đồ cột/ảnh lỗi overlay (`figures/`, `cases/`) để Đạt (TV1) và TV5 tái dùng. | **HOÀN THÀNH** |
 
 ---
 
@@ -21,63 +21,79 @@ TV4/
 ├── README.md                                   # Tài liệu hướng dẫn phân hệ TV4
 ├── docs/
 │   ├── evaluation_and_matching_protocol.md     # Văn bản đặc tả chuẩn hóa giao thức đánh giá & ghép nhãn
-│   └── shared_metrics_specification.md         # Đặc tả kỹ thuật bộ tính điểm dùng chung & ca kiểm thử
+│   ├── shared_metrics_specification.md         # Đặc tả kỹ thuật bộ tính điểm dùng chung & ca kiểm thử
+│   └── runner_and_visualization_guide.md       # Hướng dẫn sử dụng runner đa cấu hình và khai thác đồ thị/bảng
 ├── src/
-│   ├── __init__.py                             # Export giao diện dùng chung
+│   ├── __init__.py                             # Export toàn bộ giao diện runner, evaluator, visualizer
 │   ├── matcher.py                              # Thuật toán greedy 1-1, phân loại TP/FP/FN, xử lý duplicate & negative images
 │   ├── evaluator.py                            # TV4Evaluator cốt lõi hỗ trợ phân tầng (mAP50, mAP50-95, P/R/F1, per-class, per-image)
-│   └── metrics.py                              # Entrypoint evaluate_detections(...) & xuất báo cáo CSV/JSON
+│   ├── metrics.py                              # Entrypoint evaluate_detections(...) & xuất báo cáo CSV/JSON
+│   ├── visualizer.py                           # Vẽ biểu đồ cột mAP/F1 phân tầng và ảnh overlay chẩn đoán lỗi
+│   └── runner.py                               # UnifiedRunner đa cấu hình, calibration tự động, khảo sát E2
 └── tests/
     ├── __init__.py
     ├── test_matching_rules.py                  # Unit tests kiểm chứng 9 quy tắc ghép nhãn
-    └── test_shared_metrics.py                  # Unit tests kiểm chứng 12 ca bộ tính điểm dùng chung (đáp án biết trước, rỗng, trùng)
+    ├── test_shared_metrics.py                  # Unit tests kiểm chứng 12 ca bộ tính điểm dùng chung
+    └── test_runner_and_visualizer.py           # Unit tests kiểm chứng runner đa cấu hình, CSVs và sinh đồ thị
 ```
 
 ---
 
-## 3. Bộ Tính Điểm Dùng Chung (`TV4/src/metrics.py`)
+## 3. Cách Sử Dụng Runner Đa Cấu Hình (`TV4/src/runner.py`)
 
-### 3.1. Giao diện chuẩn cho toàn repo
+### 3.1. Gọi qua Python script (Khuyến nghị cho Đạt E3 và TV5 E4)
 
 ```python
-from TV4.src.metrics import evaluate_detections, export_evaluation_csvs
+from TV4.src.runner import UnifiedRunner, load_dataset_samples
 
-results = evaluate_detections(
-    samples=samples,                  # Danh sách Sample hoặc dict
-    predictions=predictions,          # Danh sách dict có image_id, boxes, class_ids, scores
-    confidence_threshold=0.25,        # Điểm cắt confidence cho P/R/F1
-    iou_threshold=0.5,                # Ngưỡng IoU matching
-    max_dets=100                      # Cap detections cho COCO AP
-)
+# Nạp 63 mẫu Development
+samples = load_dataset_samples("Du_lieu_thu_nghiem", split="Development")
 
-# Xuất báo cáo bảng biểu phục vụ báo cáo E1/E2
-export_evaluation_csvs(results, output_directory="results/evaluation_run01")
+# Định nghĩa các cấu hình thí nghiệm so sánh song song
+configs = [
+    {"config_id": "Baseline_A_Raw", "predictions": "results/baseline_A/predictions.json", "confidence_threshold": 0.15},
+    {"config_id": "Baseline_B_CLAHE", "predictions": "results/baseline_B/predictions.json", "confidence_threshold": 0.05},
+    {"config_id": "Proposed_P_Full", "predictions": "results/proposed_P/predictions.json", "confidence_threshold": "auto"},
+    {"config_id": "P_Ablation_NoCLAHE", "predictions": "results/e3/no_clahe.json", "confidence_threshold": 0.20},
+]
+
+runner = UnifiedRunner("Du_lieu_thu_nghiem", "results/benchmark_runs")
+res = runner.run_multi_configuration(samples, configs, generate_plots=True, export_overlays=True)
+
+# Toàn bộ bảng tổng hợp so sánh được lưu tại: results/benchmark_runs/comparison_summary.csv
 ```
 
-### 3.2. Cấu trúc kết quả đầu ra
-* **`overall`**: Thống kê toàn diện (images, pos/neg images, gt_count, pred_count, tp, fp, fn, precision, recall, f1, fp_on_negative_images, map50, map50_95).
-* **`by_stratum`**: Thống kê riêng cho từng tầng độ tương phản: `Tuong_phan_thap`, `Tuong_phan_trung_binh`, `Tuong_phan_cao`.
-* **`by_class`**: Thống kê AP50 và AP50-95 chi tiết cho 3 lớp `D00`, `D10`, `D20` trong từng tầng.
-* **`per_image`**: Dữ liệu chẩn đoán chi tiết từng ảnh (phục vụ trích xuất ca lỗi cho E1 và vẽ biểu đồ sai số).
+### 3.2. Gọi qua dòng lệnh (CLI)
+
+```powershell
+python -m TV4.src.runner --data-root Du_lieu_thu_nghiem --batch-config configs/batch_models.json --output results/batch_output
+```
 
 ---
 
-## 4. Kiểm Thử Nghiệm Thu (Unit & Regression Tests)
+## 4. Danh Mục Dữ Liệu và Hình Ảnh Sinh Ra Cho TV1/TV5 Tái Dùng
 
-Bộ kiểm thử của TV4 gồm **21 tests** tự động kiểm chứng 100% các tiêu chí khắt khe:
+Thư mục kết quả tự động chứa đầy đủ tài nguyên cho báo cáo và slide:
 
-1. **Đáp án biết trước (Known Ground Truth):**
-   * Detector hoàn hảo: đạt đúng $TP=N, FP=0, FN=0, P=1.0, R=1.0, F1=1.0, mAP50=1.0, mAP50\text{-}95=1.0$.
-   * Tích phân đường cong PR giải tích: trùng khớp chính xác trị số tính tay $\text{AP} = 0.8349835$ trên chuẩn 101 điểm nội suy COCO $R_{101}$.
-   * Đúng hộp sai lớp: nhận diện chính xác $TP=0, FP=1, FN=1, \text{AP}=0.0$.
-2. **Các trường hợp rỗng (Empty Cases):**
-   * Dữ liệu rỗng: trả về an toàn $images=0, mAP50=\text{None}$, không gây crash.
-   * Dự đoán rỗng (mô hình không tìm thấy vết nứt): $TP=0, FP=0, FN=N_{GT}, \text{Recall}=0.0, \text{AP}=0.0$, không lỗi index.
-   * Ảnh sạch không có mục tiêu (Zero-target): nhận diện đúng ảnh sạch ($TP=0, FP=0, FN=0$), ảnh có báo động giả đếm chính xác vào `fp_on_negative_images`.
-   * Lớp khuyết thiếu: lớp vắng mặt trả về `None`, không làm pha loãng mẫu số khi tính mean mAP.
-3. **Dự đoán trùng lặp (Duplicate Predictions):**
-   * Đa dự đoán đè lên cùng 1 GT: box có điểm cao nhất ăn TP, các box còn lại bị phạt FP với lý do rõ ràng `Duplicate detection`.
-   * Dự đoán dưới ngưỡng confidence: lọc sạch trước khi tính P/R/F1.
+1. **`comparison_summary.csv`**: Bảng so sánh tổng hợp các cấu hình qua 3 tầng tương phản (Thấp, Trung bình, Cao) và Toàn tập (chứa mAP50, mAP50-95, P, R, F1, TP, FP, FN, FP trên ảnh âm). Đạt (TV1) dùng để làm **Bảng 1 & Bảng 2** trong báo cáo Word.
+2. **`comparison_by_class.csv`**: Bảng so sánh hiệu năng theo 3 lớp nứt: D00, D10, D20.
+3. **`figures/stratified_map50_comparison.png`**: Biểu đồ cột nhóm so sánh mAP@0.5 giữa các cấu hình qua từng tầng độ tương phản (chuẩn xuất bản khoa học, có nhãn số rõ ràng).
+4. **`figures/stratified_f1_comparison.png`**: Biểu đồ cột nhóm so sánh F1-Score qua các tầng.
+5. **`<config_id>/per_image.csv`**: Số liệu chi tiết từng ảnh (63 dòng) để lọc ra các ca cải thiện / ca lỗi nặng nhất.
+6. **`<config_id>/cases/<stratum>/<image_id>_overlay.png`**: Ảnh minh họa trực quan vẽ bounding box có mã màu chẩn đoán:
+   * **Xanh lá cây (Green):** Ground Truth (`GT:Dxx`).
+   * **Xanh dương (Blue):** True Positive (`TP:Dxx score`).
+   * **Đỏ (Red):** False Positive (`FP:Dxx score`).  
+   Dùng trực tiếp làm hình minh họa "3 ca thất bại tiêu biểu" cho Thí nghiệm E1 và E2.
+
+---
+
+## 5. Kiểm Thử Hệ Thống Phân Hệ TV4
+
+Toàn bộ hệ thống được bảo chứng bằng bộ **25 unit tests** tự động:
+* `test_matching_rules.py` (9 tests): Kiểm chứng 100% quy tắc matching 1-1, duplicate, negative images, out-of-scope labels.
+* `test_shared_metrics.py` (12 tests): Kiểm chứng tính toán giải tích chuẩn xác 101 điểm PR curve, trường hợp rỗng và tính toàn vẹn dữ liệu.
+* `test_runner_and_visualizer.py` (4 tests): Kiểm chứng chạy đa cấu hình, xuất CSVs, sinh biểu đồ cột và ảnh overlay chẩn đoán.
 
 ### Lệnh chạy kiểm thử:
 
@@ -85,4 +101,4 @@ Bộ kiểm thử của TV4 gồm **21 tests** tự động kiểm chứng 100% 
 python -m unittest discover -s TV4/tests -v
 ```
 
-Kết quả: **21/21 tests PASS 100%**.
+Kết quả: **25/25 tests PASS 100%**.
