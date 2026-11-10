@@ -85,9 +85,11 @@ Các snapshot04/11 cũng là mốc lịch sử sau những sửa đổi05–06/1
 
 ## Phần còn lại sau E1
 
+Tiến đã bổ sung M03 trong PR #4 sau bản review trước. [Review tích hợp M03](TV4_M03_REVIEW_2026-11-09.md) ghi 25 test đạt và ba lỗi tái hiện bằng dữ liệu tổng hợp; giữ cutoff P=0.30, chưa dùng auto-calibration hoặc khảo sát CLAHE của runner mới cho kết quả chính thức.
+
 1. An đọc, diễn tập Q02 và ghép phần TV2 vào báo cáo nhóm. Các file không tự xác nhận đã diễn tập hoặc nghiệm thu.
 2. Nhóm ghi nghiệm thu B04/M03 và trạng thái E2/P04 theo chủ nhiệm; E1 đã có nên không tiếp tục chờ quyền mở Evaluation.
 3. Đạt triển khai runner E3 bằng API đã kiểm. Giữ cùng checkpoint, dữ liệu và ngưỡng khi thống nhất thiết kế; [gói E3](../deliverables/TV2_to_Dat_E3_20261109/README.md) có 27 ID/hash và thông số đề nghị.
 4. Bổ sung hồ sơ nguồn/giấy phép hoặc quy tắc dữ liệu chung khi nhóm có; phản hồi Đạt đã xác nhận tầng thủ công và quy ước XML. Không sửa dữ liệu theo điểm mô hình.
 
-Môi trường hiện dùng `.venv` Python 3.13.15 kế thừa system-site-packages; chưa kiểm cài sạch hoặc huấn luyện tái lập lần hai. P chưa vượt A/B ở E1; báo cáo giữ kết quả yếu và phân tích trung thực. Source/weights/split E1 đã khóa; thí nghiệm cải tiến sau khi Evaluation đã mở cần công bố việc này và thiết kế đánh giá phù hợp.
+Môi trường detector hiện dùng `.venv` Python 3.13.15 kế thừa system-site-packages. Bổ sung ngày 09/11: [phần replay tối thiểu đã cài sạch và kiểm đạt](TV2_REPLAY_CLEAN_ENV_2026-11-09.md) trong venv riêng không dùng thư viện toàn máy; 6/6 test replay đạt, ba CSV E1 khớp trên bản xuất Git không có ảnh/weights. Chưa kiểm cài sạch detector đầy đủ hoặc huấn luyện tái lập lần hai. P chưa vượt A/B ở E1; báo cáo giữ kết quả yếu và phân tích trung thực. Source/weights/split E1 đã khóa; thí nghiệm cải tiến sau khi Evaluation đã mở cần công bố việc này và thiết kế đánh giá phù hợp.

@@ -54,7 +54,7 @@ Push-Location TV2
 Pop-Location
 ```
 
-Test dùng fixture, không cần bộ ảnh/weights thật. Mốc trước E1 có 104 test đạt; thêm 6 test replay, tổng **110/110 test TV2 đạt** trong bản bàn giao này. Máy khác vẫn cần kiểm môi trường của mình; chưa có kiểm chứng cài sạch trên mọi máy.
+Test dùng fixture, không cần bộ ảnh/weights thật. Mốc trước E1 có 104 test đạt; thêm 6 test replay, tổng **110/110 test TV2 đạt** trong bản bàn giao này. Bổ sung ngày 09/11: đã cài mới bộ thư viện replay tối thiểu trong venv không dùng system-site-packages, chạy 6/6 test replay và tính lại ba CSV E1 khớp trên bản xuất Git không có ảnh/weights. Xem [biên bản kiểm môi trường sạch](TV2_REPLAY_CLEAN_ENV_2026-11-09.md). Chưa kiểm cài sạch bộ detector đầy đủ hoặc mọi máy thành viên.
 
 Khi cần chạy `build_detector_report.py` để tổng hợp lại báo cáo Development từ các artifact thực nghiệm đầy đủ, cài thêm bộ phụ thuộc báo cáo:
 
@@ -63,6 +63,26 @@ Khi cần chạy `build_detector_report.py` để tổng hợp lại báo cáo D
 ```
 
 Bộ này bổ sung Matplotlib đã pin; không thay các file requirements dùng trong mốc khóa E1. Việc dựng lại báo cáo Development còn cần training logs/cache/checkpoint riêng, không chỉ các CSV E1 trong Git.
+
+<a id="loi-thieu-torch-khi-chay-test"></a>
+
+## Lỗi thiếu torch khi chạy test
+
+Nếu log báo `ModuleNotFoundError: No module named 'torch'`, interpreter đang chạy test chưa có PyTorch. Cài bộ dependency detector vào cùng môi trường rồi dùng chính executable đó để chạy. Bộ tối thiểu `requirements.txt` cùng pycocotools dùng cho replay, không đủ chạy toàn bộ test. Không sửa test thành skip để che lỗi cài đặt.
+
+Khi terminal đang ở trong `TV2`, có thể dùng các lệnh sau trong CMD hoặc PowerShell:
+
+```text
+cd ..
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r TV2\requirements-detectors.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -c "import sys, torch, torchvision; print(sys.executable); print(torch.__version__, torchvision.__version__)"
+cd TV2
+..\.venv\Scripts\python.exe -B -m unittest discover -s tests -q
+```
+
+Lệnh cuối dùng unittest có sẵn trong Python, không cần cài pytest. Hai cách chạy pytest/unittest đều cần đúng môi trường và đủ dependency. Nếu pip cài lỗi, giữ toàn bộ log cài đặt để xử lý; chưa đổi các phiên bản đã pin hoặc file khóa E1. Kiểm trên máy An ngày 10/11 tái hiện được lỗi thiếu torch trong venv replay tối thiểu; 11/11 test baseline đạt trong môi trường detector hiện có. Kết quả này chưa chứng minh môi trường máy nhận đã cài thành công.
 
 ## Những file nhận riêng khi chạy mô hình
 

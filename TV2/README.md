@@ -34,6 +34,8 @@ Pop-Location
 
 Test dùng fixture, không cần tải dataset hoặc checkpoint thật. Môi trường trên máy An hiện kế thừa system-site-packages; chưa kiểm chứng cài sạch trên máy khác. Việc chạy test từ bản source tách biệt không thay kiểm tra cài sạch.
 
+**Nếu gặp `ModuleNotFoundError: No module named 'torch'` khi thu thập test:** Python đang chạy test chưa có dependency detector. `requirements.txt` chỉ đủ cho luồng dữ liệu/replay; toàn bộ test cần `requirements-detectors.txt`. Cài và chạy test bằng cùng executable `.venv\Scripts\python.exe` như lệnh trên, thay vì cài bằng một `pip` rồi chạy bằng `python` của môi trường khác. Không bỏ qua các test YOLO/Faster R-CNN. Xem [cách xử lý khi đang ở trong TV2](docs/GITHUB_HANDOFF.md#loi-thieu-torch-khi-chay-test).
+
 ## Xem sản phẩm ngay trên GitHub
 
 - [Báo cáo Development, CSV, biểu đồ và ba ca lỗi](reports/tv2_development/report.md)
