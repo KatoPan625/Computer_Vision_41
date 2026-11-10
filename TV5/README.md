@@ -29,7 +29,7 @@ TV5/
 
 | Mã việc | Nhiệm vụ | Hạn chót | Trạng thái | Minh chứng / Tài liệu |
 | :---: | :--- | :---: | :---: | :--- |
-| **R01** | Đọc và phân tích $\ge 3$ công trình liên quan | **08/11/2026** | **Đã hoàn thành** | [`docs/related_work/R01_related_work.md`](docs/related_work/R01_related_work.md) & file Word [`deliverables/TV5_R01_Cong_Trinh_Lien_Quan.docx`](deliverables/TV5_R01_Cong_Trinh_Lien_Quan.docx) (4 công trình IEEE/CVPR, phân tích cơ chế, giới hạn, phần kế thừa/làm khác). |
+| **R01** | Đọc và phân tích $\ge 3$ công trình liên quan | **08/11/2026** | **Đã hoàn thành** | [`docs/related_work/R01_related_work.md`](docs/related_work/R01_related_work.md) (4 công trình IEEE/CVPR, phân tích cơ chế, giới hạn, kế thừa/làm khác; file Word docx đã bàn giao trực tiếp qua Zalo cho TV1). |
 | **R02** | Thiết kế E4 và tiêu chí thất bại / điểm gãy | **15/11/2026** | **Đã hoàn thành trước hạn** | [`docs/e4_failure_stress/R02_e4_design.md`](docs/e4_failure_stress/R02_e4_design.md) (Chuẩn hóa công thức nén $L_\alpha$, phê duyệt đề xuất P01 của Khôi, xác lập tiêu chí $M(\alpha^*) < 0.5 M(1)$). |
 | **R03** | Chạy E4 và đối chiếu điểm gãy | 23/11/2026 | Sẵn sàng triển khai | Code sinh stress test sẵn sàng tại [`scripts/stress_contrast.py`](scripts/stress_contrast.py), chờ runner M03 từ Tiến và model P từ Khôi. |
 | **R04** | Hoàn thiện tổng quan và nguồn IEEE ($\ge 5$ nguồn) | 23/11/2026 | Đã có dự thảo | Đã tổng hợp 6 nguồn chuẩn IEEE có DOI tại Mục 4 của `R01_related_work.md`. |
