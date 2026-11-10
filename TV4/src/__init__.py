@@ -16,6 +16,16 @@ from .metrics import (
     evaluate_detections,
     export_evaluation_csvs,
 )
+from .visualizer import (
+    draw_detection_overlay,
+    export_case_visualizations,
+    plot_stratified_comparison,
+)
+from .runner import (
+    UnifiedRunner,
+    calibrate_confidence_threshold,
+    load_dataset_samples,
+)
 
 __all__ = [
     "CLASSES",
@@ -28,4 +38,10 @@ __all__ = [
     "evaluate_dataset",
     "evaluate_detections",
     "export_evaluation_csvs",
+    "draw_detection_overlay",
+    "export_case_visualizations",
+    "plot_stratified_comparison",
+    "UnifiedRunner",
+    "calibrate_confidence_threshold",
+    "load_dataset_samples",
 ]
