@@ -19,3 +19,4 @@ deliverables/**/document_sources.json
 *.pt
 *.pth
 *.onnx
+TV5/deliverables/*.docx
