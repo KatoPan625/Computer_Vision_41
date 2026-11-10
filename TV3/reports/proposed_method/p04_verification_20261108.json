@@ -1,0 +1,69 @@
+{
+  "scope": "P04 independent support; final scientific freeze BLOCKED",
+  "source": "Google Sheets Công việc A15:K20 live read 2026-11-08; user confirms external protocols absent",
+  "tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 TV3/.venv/bin/python -B -m pytest TV3/tests -q -p no:cacheprovider",
+    "passed": 100,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 19.86,
+    "log": "TV3/results/p04_support/20261108T065500+0700/tests.log"
+  },
+  "tdd": {
+    "launcher_red_cases": 7,
+    "launcher_green_passed": 11,
+    "handoff_red_cases": 4,
+    "handoff_green_passed": 4
+  },
+  "pip_check": "PASS; no broken requirements",
+  "candidate": {
+    "path": "TV3/results/p04_support/20261108T065500+0700/candidate",
+    "sha256": "b12e070158de031c724b57e7fb2ea7468275b60104522f391e2c470afacada5e",
+    "create_exit_code": 0,
+    "verify_exit_code": 0,
+    "integrity": "PASS",
+    "scientific_freeze": false,
+    "p04_complete": false
+  },
+  "checkpoint_sha256": {
+    "best.pt": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+    "last.pt": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e"
+  },
+  "p01_sha256": "29a9ba3aa80a88a88c00c0a90c84c02133024edb53ede6d86931d077fa2fd6fc",
+  "p01_preregistration_sha256": "3bb333040e5cee4e9316f424fe8b31d59af90f52ff4a31b7a3fa48f56af29b1a",
+  "outside_tv3_tracked_files_checked": 80,
+  "outside_tv3_tracked_changed": [],
+  "preexisting_audited_tv3_files_changed": [
+    "TV3/scripts/proposed_method/finetune_p.py",
+    "TV3/tests/proposed_method/test_finetune_p.py"
+  ],
+  "git_head_unchanged": "30b87f7c939afabf57e341fc8b834ae5754e310b",
+  "core_source_changed": false,
+  "official_e1_e4_executed": false,
+  "evaluation_content_read": false,
+  "sheet_written": false,
+  "commit_push_merge": false,
+  "blockers": [
+    "P03 acceptance not recorded",
+    "M03/M04 not started; no selected config/evaluator acceptance/P confidence",
+    "Đạt E3 protocol pending",
+    "Huy R01/R02/controlled-C/failure rule pending",
+    "An B04 acceptance/cache63 pending"
+  ],
+  "files_changed_this_task": [
+    "TV3/README.md",
+    "TV3/scripts/proposed_method/finetune_p.py",
+    "TV3/tests/proposed_method/test_finetune_p.py"
+  ],
+  "files_created_this_task": [
+    "TV3/configs/p04_variants.json",
+    "TV3/configs/p04_integration_contract.json",
+    "TV3/scripts/proposed_method/p04_handoff.py",
+    "TV3/tests/proposed_method/test_p04_handoff.py",
+    "TV3/docs/proposed_method/P04_plan.md",
+    "TV3/docs/proposed_method/P04_handoff.md",
+    "TV3/reports/proposed_method/p04_sheet_snapshot_20261108.json",
+    "TV3/reports/proposed_method/P04_support_20261108.md",
+    "TV3/reports/proposed_method/p04_verification_20261108.json"
+  ]
+}

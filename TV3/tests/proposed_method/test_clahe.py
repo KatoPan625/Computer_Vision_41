@@ -111,11 +111,133 @@ def _opencv_preprocess(image, config):
     return cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
 
 
-def _difference(first, second):
+def _difference(first, second, *, context='Array comparison'):
     """Thống kê từng phần tử; BGR dùng mẫu số H*W*3, L dùng H*W."""
-    diff = np.abs(np.asarray(first, np.float64) - np.asarray(second, np.float64))
+    first, second = np.asarray(first), np.asarray(second)
+    assert first.shape == second.shape, f'{context}: shape mismatch: {first.shape} != {second.shape}'
+    assert first.dtype == second.dtype, f'{context}: dtype mismatch: {first.dtype} != {second.dtype}'
+    diff = np.abs(first.astype(np.float64) - second.astype(np.float64))
     return {'max_abs': float(diff.max(initial=0)), 'mean_abs': float(diff.mean()) if diff.size else 0.,
             'different_fraction': float(np.count_nonzero(diff) / diff.size) if diff.size else 0.}
+
+
+def _assert_zero_difference(difference, context):
+    assert difference is not None, f'{context}: missing difference statistics'
+    for statistic in ('max_abs', 'mean_abs', 'different_fraction'):
+        assert difference[statistic] == 0., (
+            f'{context}: expected {statistic}=0 for bit-exact equivalence; got {difference[statistic]}')
+
+
+def _assert_comparison_equivalent(comparison):
+    """Bắt sai khác trước khi xuất báo cáo/preview; dùng chung cho fixture và integration."""
+    for clip, record in comparison['clips'].items():
+        for row in record['per_image']:
+            for channel in ('l', 'bgr'):
+                _assert_zero_difference(row[channel], f"CLAHE clip={clip} image={row['image_id']} {channel}")
+        assert record['all_l_and_bgr_bit_exact'] is True, (
+            f'CLAHE clip={clip}: all_l_and_bgr_bit_exact must be True')
+    for row in comparison['checkpoint']['predictions']:
+        context = f"Checkpoint image={row['image_id']}"
+        assert row['box_counts'][0] == row['box_counts'][1], (
+            f"{context}: box_counts differ: {row['box_counts']}")
+        assert row['classes_exact'] is True, f'{context}: classes_exact must be True'
+        for component in ('boxes', 'scores'):
+            _assert_zero_difference(row[component], f'{context} {component}')
+        for name, difference in row['features'].items():
+            _assert_zero_difference(difference, f'{context} feature={name}')
+        assert row['predictions_exact'] is True, f'{context}: predictions_exact must be True'
+
+
+@pytest.fixture
+def compatibility_report():
+    """Báo cáo tổng hợp giả, không đọc dataset/checkpoint hoặc artifact lịch sử."""
+    def zero():
+        return {'max_abs': 0., 'mean_abs': 0., 'different_fraction': 0.}
+
+    return {
+        'clips': {'2.0': {
+            'per_image': [{'image_id': 'synthetic_image', 'shape': [2, 2, 3],
+                           'l': zero(), 'bgr': zero()}],
+            'all_l_and_bgr_bit_exact': True,
+            'median_ms_per_image': {'opencv': 0., 'numpy': 0.},
+            'timing_samples_ms_per_image': {'opencv': [0.], 'numpy': [0.]},
+        }},
+        'checkpoint': {
+            'sha256': 'synthetic-fixture-no-checkpoint',
+            'training_preprocessing': 'OpenCV CLAHE',
+            'architecture': 'YOLOv8-s + CA(P3)', 'weights_unchanged': True,
+            'predictions': [{
+                'image_id': 'synthetic_image', 'box_counts': [1, 1],
+                'predictions_exact': True, 'classes_exact': True,
+                'boxes': zero(), 'scores': zero(),
+                'features': {name: zero() for name in (
+                    'input_tensor', 'p3_before_ca', 'p3_after_ca', 'p4', 'p5', 'gate_h', 'gate_w')},
+            }],
+            'four_toggles_checked': True,
+        },
+    }
+
+
+def test_compatibility_accepts_an_exact_synthetic_report(compatibility_report):
+    _assert_comparison_equivalent(compatibility_report)
+
+
+@pytest.mark.parametrize('flag', ['all_l_and_bgr_bit_exact', 'predictions_exact', 'classes_exact'])
+def test_compatibility_rejects_false_equivalence_flags(compatibility_report, flag):
+    record = (compatibility_report['clips']['2.0'] if flag == 'all_l_and_bgr_bit_exact'
+              else compatibility_report['checkpoint']['predictions'][0])
+    record[flag] = False
+    with pytest.raises(AssertionError, match=flag):
+        _assert_comparison_equivalent(compatibility_report)
+
+
+@pytest.mark.parametrize('component', [
+    'l', 'bgr', 'boxes', 'scores', 'input_tensor', 'p3_before_ca', 'p3_after_ca',
+    'p4', 'p5', 'gate_h', 'gate_w',
+])
+@pytest.mark.parametrize('statistic', ['max_abs', 'mean_abs', 'different_fraction'])
+def test_compatibility_rejects_each_nonzero_difference(compatibility_report, component, statistic):
+    prediction = compatibility_report['checkpoint']['predictions'][0]
+    if component in ('l', 'bgr'):
+        difference = compatibility_report['clips']['2.0']['per_image'][0][component]
+    elif component in ('boxes', 'scores'):
+        difference = prediction[component]
+    else:
+        difference = prediction['features'][component]
+    difference[statistic] = 1.
+    with pytest.raises(AssertionError, match=rf'synthetic_image.*{component}.*{statistic}'):
+        _assert_comparison_equivalent(compatibility_report)
+
+
+def test_compatibility_rejects_different_detection_counts(compatibility_report):
+    compatibility_report['checkpoint']['predictions'][0]['box_counts'] = [1, 2]
+    with pytest.raises(AssertionError, match='synthetic_image.*box_counts'):
+        _assert_comparison_equivalent(compatibility_report)
+
+
+@pytest.mark.parametrize('component', ['boxes', 'scores'])
+def test_compatibility_rejects_unavailable_prediction_differences(compatibility_report, component):
+    compatibility_report['checkpoint']['predictions'][0][component] = None
+    with pytest.raises(AssertionError, match=rf'synthetic_image.*{component}'):
+        _assert_comparison_equivalent(compatibility_report)
+
+
+@pytest.mark.parametrize('value', [float('nan'), float('inf'), -float('inf')])
+def test_compatibility_rejects_nonfinite_feature_differences(compatibility_report, value):
+    compatibility_report['checkpoint']['predictions'][0]['features']['p3_before_ca']['max_abs'] = value
+    with pytest.raises(AssertionError, match='synthetic_image.*p3_before_ca.*max_abs'):
+        _assert_comparison_equivalent(compatibility_report)
+
+
+@pytest.mark.parametrize('kind', ['l', 'feature'])
+@pytest.mark.parametrize('mismatch', ['shape', 'dtype'])
+def test_difference_rejects_incompatible_synthetic_arrays(kind, mismatch):
+    dtype = np.uint8 if kind == 'l' else np.float32
+    reference = np.zeros((2, 2), dtype=dtype)
+    actual = (np.zeros((1, 2), dtype=dtype) if mismatch == 'shape'
+              else reference.astype(np.float64))
+    with pytest.raises(AssertionError, match=mismatch):
+        _difference(reference, actual)
 
 
 @pytest.mark.integration
@@ -179,8 +301,9 @@ def test_development_clahe_checkpoint_comparison(tmp_path, monkeypatch):
             reference_l = cv2.createCLAHE(clip, (8, 8)).apply(lab[:, :, 0])
             actual_l = clahe()(lab[:, :, 0], clip, (8, 8))
             rows.append({'image_id': image_id, 'shape': list(image.shape),
-                         'l': _difference(reference_l, actual_l),
-                         'bgr': _difference(_opencv_preprocess(image, config), preprocess(image, config))})
+                         'l': _difference(reference_l, actual_l, context=f'CLAHE clip={clip} image={image_id} l'),
+                         'bgr': _difference(_opencv_preprocess(image, config), preprocess(image, config),
+                                            context=f'CLAHE clip={clip} image={image_id} bgr')})
         for repeat in range(3):
             # Đổi thứ tự đo để giảm thiên lệch do warm cache/lượt chạy trước.
             implementations = [('opencv', _opencv_preprocess), ('numpy', preprocess)]
@@ -217,6 +340,8 @@ def test_development_clahe_checkpoint_comparison(tmp_path, monkeypatch):
             old_features = capture_model_stages(detector, image)
         prediction = detector.predict(image)
         features = capture_model_stages(detector, image)
+        assert old_features.keys() == features.keys(), (
+            f'Checkpoint image={image_id}: feature names differ between OpenCV and NumPy preprocessing')
         assert set(prediction) == {'boxes', 'class_ids', 'scores'}
         for box, label, score in zip(prediction['boxes'], prediction['class_ids'], prediction['scores']):
             assert 0 <= box[0] < box[2] <= image.shape[1] and 0 <= box[1] < box[3] <= image.shape[0]
@@ -225,9 +350,13 @@ def test_development_clahe_checkpoint_comparison(tmp_path, monkeypatch):
         checks.append({'image_id': image_id, 'box_counts': [len(old_prediction['boxes']), len(prediction['boxes'])],
                        'predictions_exact': old_prediction == prediction,
                        'classes_exact': old_prediction['class_ids'] == prediction['class_ids'],
-                       'boxes': _difference(old_prediction['boxes'], prediction['boxes']) if equal_counts else None,
-                       'scores': _difference(old_prediction['scores'], prediction['scores']) if equal_counts else None,
-                       'features': {k: _difference(old_features[k], features[k]) for k in features}})
+                       'boxes': _difference(old_prediction['boxes'], prediction['boxes'],
+                                            context=f'Checkpoint image={image_id} boxes') if equal_counts else None,
+                       'scores': _difference(old_prediction['scores'], prediction['scores'],
+                                             context=f'Checkpoint image={image_id} scores') if equal_counts else None,
+                       'features': {k: _difference(old_features[k], features[k],
+                                                   context=f'Checkpoint image={image_id} feature={k}')
+                                    for k in features}})
     modes = {}
     for use_clahe, use_ca in ((True, True), (True, False), (False, True), (False, False)):
         detector.set_ablation(enable_c_block=True, enable_clahe=use_clahe, enable_ca=use_ca)
@@ -245,6 +374,7 @@ def test_development_clahe_checkpoint_comparison(tmp_path, monkeypatch):
     comparison['checkpoint'] = {'sha256': checkpoint_hash, 'training_preprocessing': 'OpenCV CLAHE',
                                 'architecture': 'YOLOv8-s + CA(P3)', 'weights_unchanged': True,
                                 'predictions': checks, 'four_toggles_checked': True}
+    _assert_comparison_equivalent(comparison)
     output = Path(os.environ.get('P_CLAHE_EVIDENCE_DIR', str(tmp_path / 'comparison'))).absolute()
     assert output.is_relative_to(tv3 / '.cache') and not output.exists()
     assert not any(p.casefold() == 'evaluation' for p in output.parts)

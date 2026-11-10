@@ -1,0 +1,31 @@
+{
+  "model": "YOLOv8-s COCO80",
+  "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8s.pt",
+  "asset_release": "v8.4.0",
+  "downloaded_at": "2026-11-07T18:38:37.121818+07:00",
+  "local_path": "TV3/weights/pretrained/yolov8s-v8.4.0.pt",
+  "bytes": 22588772,
+  "sha256": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a",
+  "ultralytics_runtime": "8.4.201",
+  "source_checkpoint_version": "8.0.0.dev0",
+  "license": "AGPL-3.0",
+  "license_url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+  "transfer": {
+    "transferred_tensors": 349,
+    "skipped_classifier_keys": [
+      "model.23.cv3.0.2.weight",
+      "model.23.cv3.0.2.bias",
+      "model.23.cv3.1.2.weight",
+      "model.23.cv3.1.2.bias",
+      "model.23.cv3.2.2.weight",
+      "model.23.cv3.2.2.bias"
+    ],
+    "transferred_exact": true,
+    "ca_unchanged": true,
+    "source_checkpoint_version": "8.0.0.dev0",
+    "source_url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8s.pt",
+    "sha256": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE"
+  }
+}

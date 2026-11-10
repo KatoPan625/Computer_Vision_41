@@ -1,0 +1,79 @@
+{
+  "source": "https://docs.google.com/spreadsheets/d/1U3eKPJvzB_JJO3hENR_-Q1INyRrexBu0mec9x0Op7AE/edit",
+  "observed_date": "2026-11-08",
+  "access": "read_only",
+  "result": {
+    "range": "'Công việc'!A15:K20",
+    "majorDimension": "ROWS",
+    "values": [
+      [
+        "P03",
+        "Khôi",
+        "Bàn giao ảnh trung gian và công tắc E3",
+        "15/11/2026",
+        "Đang làm",
+        "FALSE",
+        "Trong hạn",
+        "Có ảnh từng bước; tên/miền tham số; tắt được đúng khối xử lý C, giữ các phần còn lại.",
+        "P02"
+      ],
+      [
+        "M03",
+        "TV4",
+        "Tạo runner và mẫu bảng/biểu đồ",
+        "15/11/2026",
+        "Chưa bắt đầu",
+        "FALSE",
+        "Trong hạn",
+        "Chạy nhiều cấu hình; lưu CSV từng ảnh/tầng và hình để Đạt/TV5 tái dùng.",
+        "M02, B02"
+      ],
+      [
+        "B04",
+        "An",
+        "Ghép lệnh chạy baseline và P",
+        "15/11/2026",
+        "Đang vướng",
+        "FALSE",
+        "Đang vướng",
+        "Một bộ lệnh dùng cùng danh sách ảnh và định dạng; TV3 sửa lỗi trong P.",
+        "P02, M03",
+        "Project máy An: run_detectors.py score; docs/p_handoff_contract.md",
+        "Đã kiểm chứng chấm cache baseline theo contract chung; Khôi chưa bàn giao code/weights P, còn chờ runner chung M03. Chưa tích hợp/suy luận P thật."
+      ],
+      [
+        "R02",
+        "TV5",
+        "Thiết kế E4 và tiêu chí thất bại",
+        "15/11/2026",
+        "Chưa bắt đầu",
+        "FALSE",
+        "Trong hạn",
+        "Cùng TV3 chốt cách tăng đúng C; nhiều mức; tiêu chí gãy ghi trước khi chạy; kiểm tra ảnh biến đổi.",
+        "P01, M03"
+      ],
+      [
+        "M04",
+        "TV4",
+        "Chạy E2 và chọn tham số trên Development",
+        "19/11/2026",
+        "Chưa bắt đầu",
+        "FALSE",
+        "Trong hạn",
+        "≥3 giá trị cho ít nhất 1 tham số quan trọng của mỗi kỹ thuật chính; ảnh, chỉ số, ảnh trung gian và nhận xét.",
+        "P03, M03"
+      ],
+      [
+        "P04",
+        "TV3",
+        "Hỗ trợ E2–E4 và khóa phiên bản P",
+        "19/11/2026",
+        "Chưa bắt đầu",
+        "FALSE",
+        "Trong hạn",
+        "Giải thích tham số/biến thể; sửa lỗi trên dev; ghi phiên bản, cấu hình và dự đoán trước đánh giá.",
+        "P03, M04"
+      ]
+    ]
+  }
+}

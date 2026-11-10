@@ -1,0 +1,333 @@
+{
+  "created_at": "2026-11-07T17:57:22.926310+07:00",
+  "scope": "TV3 only; no official E1-E4, Evaluation content, git writes or Sheet updates",
+  "sheet": {
+    "url": "https://docs.google.com/spreadsheets/d/1U3eKPJvzB_JJO3hENR_-Q1INyRrexBu0mec9x0Op7AE/edit",
+    "tab": "Công việc",
+    "rows": {
+      "P01": 10,
+      "P02": 14,
+      "P03": 15,
+      "P04": 20
+    },
+    "observed_status": {
+      "P01": "Đã hoàn thành / Chưa nghiệm thu",
+      "P02": "Đã hoàn thành / Thiếu minh chứng",
+      "P03": "Chưa bắt đầu",
+      "P04": "Chưa bắt đầu"
+    },
+    "written": false
+  },
+  "status": {
+    "P01_integrity": "PASS",
+    "P01_acceptance": "PENDING_REVIEW",
+    "P02_source_and_technical_contract": "PASS",
+    "P02_trained_quality": "BLOCKED",
+    "P03_export_toggles": "PASS_TECHNICAL",
+    "P03_trained_features_and_final_boxes": "BLOCKED"
+  },
+  "baseline_tests": {
+    "passed": 72,
+    "failed": 0,
+    "log": "TV3/results/p03_review/20261107T174258+0700/baseline_tests.log"
+  },
+  "final_tests": {
+    "passed": 85,
+    "failed": 0,
+    "skipped": 0,
+    "deselected": 0,
+    "p03_cases": 13
+  },
+  "p01": {
+    "path": "TV3/docs/proposed_method/P01_theory.md",
+    "sha256": "29a9ba3aa80a88a88c00c0a90c84c02133024edb53ede6d86931d077fa2fd6fc",
+    "preregistration_sha256": "3bb333040e5cee4e9316f424fe8b31d59af90f52ff4a31b7a3fa48f56af29b1a",
+    "unchanged": true,
+    "separate_pre_code_git_commit_proven": false
+  },
+  "outside_tv3_tracked": {
+    "checked_count": 79,
+    "changed_paths": [],
+    "note": "Initial TV4 concurrency suspicion was a review-baseline error; hashes match initial snapshot"
+  },
+  "git_head_before": "30b87f7c939afabf57e341fc8b834ae5754e310b",
+  "git_head_after": "30b87f7c939afabf57e341fc8b834ae5754e310b",
+  "checkpoint_inventory": [
+    {
+      "path": "TV3/results/p02_optimizer_smoke/20261105T122620+0700/p_random_one_step_technical.pt",
+      "bytes": 44763235,
+      "sha256": "6d69e1edb8e26a4e413abd93b5dfe736d94889c7ccade5db98e7ecd8de96226c",
+      "format": "tv3-yolov8s-ca-p3-v1",
+      "status": "technical_only",
+      "config": {
+        "clip_limit": 2.0,
+        "tile_grid_size": [
+          8,
+          8
+        ],
+        "reduction": 8,
+        "imgsz": 640,
+        "enable_c_block": true,
+        "enable_clahe": true,
+        "enable_ca": true
+      },
+      "training_metadata": null
+    },
+    {
+      "path": "TV3/results/p02_optimizer_smoke/20261105T122718+0700/p_random_one_step_technical.pt",
+      "bytes": 44763235,
+      "sha256": "6d69e1edb8e26a4e413abd93b5dfe736d94889c7ccade5db98e7ecd8de96226c",
+      "format": "tv3-yolov8s-ca-p3-v1",
+      "status": "technical_only",
+      "config": {
+        "clip_limit": 2.0,
+        "tile_grid_size": [
+          8,
+          8
+        ],
+        "reduction": 8,
+        "imgsz": 640,
+        "enable_c_block": true,
+        "enable_clahe": true,
+        "enable_ca": true
+      },
+      "training_metadata": null
+    }
+  ],
+  "checkpoint_inventory_scope": "Workspace model artifacts, excluding runtime .cache/.venv, original data, Evaluation; no claim about other machines",
+  "artifacts_root": "TV3/results/p03_review/20261107T174258+0700/final",
+  "artifact_checks": [
+    {
+      "mode": "clahe_steps",
+      "image_id": "Japan_000070",
+      "raw_pixels_equal": true,
+      "artifact_hashes_match": true,
+      "shape": [
+        600,
+        600,
+        3
+      ]
+    },
+    {
+      "mode": "clahe_steps",
+      "image_id": "Japan_000087",
+      "raw_pixels_equal": true,
+      "artifact_hashes_match": true,
+      "shape": [
+        1024,
+        1024,
+        3
+      ]
+    },
+    {
+      "mode": "clahe_steps",
+      "image_id": "Japan_000345",
+      "raw_pixels_equal": true,
+      "artifact_hashes_match": true,
+      "shape": [
+        600,
+        600,
+        3
+      ]
+    },
+    {
+      "mode": "technical_features",
+      "image_id": "Japan_000070",
+      "raw_pixels_equal": true,
+      "artifact_hashes_match": true,
+      "shape": [
+        600,
+        600,
+        3
+      ]
+    },
+    {
+      "mode": "technical_features",
+      "image_id": "Japan_000087",
+      "raw_pixels_equal": true,
+      "artifact_hashes_match": true,
+      "shape": [
+        1024,
+        1024,
+        3
+      ]
+    },
+    {
+      "mode": "technical_features",
+      "image_id": "Japan_000345",
+      "raw_pixels_equal": true,
+      "artifact_hashes_match": true,
+      "shape": [
+        600,
+        600,
+        3
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "full_tv3",
+      "argv": [
+        "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p03_review/20261107T174258+0700/final/pytest",
+        "TV3/tests"
+      ],
+      "returncode": 0,
+      "seconds": 13.98,
+      "log": "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p03_review/20261107T174258+0700/final/full_tv3.log",
+      "stdout_tail": "........................................................................ [ 84%]\n.............                                                            [100%]\n85 passed in 13.13s\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "pip_check",
+      "argv": [
+        "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+        "-B",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "returncode": 0,
+      "seconds": 0.22,
+      "log": "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p03_review/20261107T174258+0700/final/pip_check.log",
+      "stdout_tail": "No broken requirements found.\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "export_help",
+      "argv": [
+        "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+        "-B",
+        "TV3/scripts/proposed_method/export_p03.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "seconds": 1.19,
+      "log": "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p03_review/20261107T174258+0700/final/export_help.log",
+      "stdout_tail": "usage: export_p03.py [-h] --data DATA --output OUTPUT\n                     --image-ids IMAGE_IDS [IMAGE_IDS ...] [--config CONFIG]\n                     [--checkpoint CHECKPOINT] [--allow-technical]\n\nXuất minh chứng P03 trên derived raw Development; không chạy E2/E3 hoặc chấm\nđiểm.\n\noptions:\n  -h, --help            show this help message and exit\n  --data DATA\n  --output OUTPUT\n  --image-ids IMAGE_IDS [IMAGE_IDS ...]\n  --config CONFIG       JSON PConfig; no parameter sweep\n  --checkpoint CHECKPOINT\n  --allow-technical     opt in to technical feature preview only\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "diff_check",
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "TV3"
+      ],
+      "returncode": 0,
+      "seconds": 0.0,
+      "log": "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p03_review/20261107T174258+0700/final/diff_check.log",
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "name": "clahe_export",
+      "argv": [
+        "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+        "-B",
+        "TV3/scripts/proposed_method/export_p03.py",
+        "--data",
+        "TV3/derived/p02_development_v1",
+        "--image-ids",
+        "Japan_000070",
+        "Japan_000087",
+        "Japan_000345",
+        "--config",
+        "TV3/configs/p03_default.json",
+        "--output",
+        "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p03_review/20261107T174258+0700/final/clahe_steps"
+      ],
+      "returncode": 0,
+      "seconds": 2.51,
+      "log": "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p03_review/20261107T174258+0700/final/clahe_export.log",
+      "stdout_tail": "{\"status\": \"preprocessing_only\", \"images\": 3, \"model_stages_status\": \"BLOCKED_NO_CHECKPOINT\", \"accuracy_metrics_computed\": false}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "technical_export",
+      "argv": [
+        "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+        "-B",
+        "TV3/scripts/proposed_method/export_p03.py",
+        "--data",
+        "TV3/derived/p02_development_v1",
+        "--image-ids",
+        "Japan_000070",
+        "Japan_000087",
+        "Japan_000345",
+        "--config",
+        "TV3/configs/p03_default.json",
+        "--output",
+        "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p03_review/20261107T174258+0700/final/technical_features",
+        "--checkpoint",
+        "TV3/results/p02_optimizer_smoke/20261105T122718+0700/p_random_one_step_technical.pt",
+        "--allow-technical"
+      ],
+      "returncode": 0,
+      "seconds": 5.38,
+      "log": "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p03_review/20261107T174258+0700/final/technical_export.log",
+      "stdout_tail": "Overriding model.yaml nc=80 with nc=3\n{\"status\": \"technical_only\", \"images\": 3, \"model_stages_status\": \"PASS_TECHNICAL\", \"accuracy_metrics_computed\": false}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "log_sha256": {
+    "TV3/results/p03_review/20261107T174258+0700/final/full_tv3.log": "752b092f7d1cbe876429aa155aeffb274eb86cc3206f7899e2b6d6dc4b0cbd13",
+    "TV3/results/p03_review/20261107T174258+0700/final/pip_check.log": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+    "TV3/results/p03_review/20261107T174258+0700/final/export_help.log": "c2deef04ba3b9356f123f25df2d86ef184308888c21700492194a8cde75dd5e7",
+    "TV3/results/p03_review/20261107T174258+0700/final/diff_check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "TV3/results/p03_review/20261107T174258+0700/final/clahe_export.log": "3916b629a31cce4922d997397e2203c59fa02e6064fca857da03177c5dec62b5",
+    "TV3/results/p03_review/20261107T174258+0700/final/technical_export.log": "436d8b1fe8fad10f8c432c4273656e1c222d6fc38fc3cec3fed7c42e93880a09"
+  },
+  "files_modified": [
+    "TV3/README.md",
+    "TV3/src/proposed_method/preprocessing.py"
+  ],
+  "files_created": [
+    "TV3/src/proposed_method/inspection.py",
+    "TV3/scripts/proposed_method/export_p03.py",
+    "TV3/tests/proposed_method/test_p03_export.py",
+    "TV3/configs/p03_default.json",
+    "TV3/configs/p_finetune_requirements.json",
+    "TV3/docs/proposed_method/P03_plan.md",
+    "TV3/reports/proposed_method/P02_P03_review_20261107.md",
+    "TV3/reports/proposed_method/p03_verification_20261107.json"
+  ],
+  "file_sha256": {
+    "TV3/README.md": "1927b34cc01651e8d0342b59f88f1e8505d9dbcbc2d4f6fba0bd800bbe6c5a4a",
+    "TV3/src/proposed_method/preprocessing.py": "768cb50c2dcf705c16e05cfe9f10215e01b7e7cc3b4ce728bce5c6f7d077f36f",
+    "TV3/src/proposed_method/inspection.py": "8b32b6d1f37631be904350ce75e467716ac41123d77590079106ccd1fc64f505",
+    "TV3/scripts/proposed_method/export_p03.py": "48971ce9d6c351c9ef830f1ecfcd67b12f68b55e05e58c51296663bc1c7df033",
+    "TV3/tests/proposed_method/test_p03_export.py": "07435ca2adeb933c44ba18549f49f1c3f44373f7f38ca8ba5240422c250da9a0",
+    "TV3/configs/p03_default.json": "2c404bc6f416875040a0f4a07fb58718f75e6488e5bffe09b433e9e9471cd6ad",
+    "TV3/configs/p_finetune_requirements.json": "51d26e8bac113afd708a624e75aa8c9bec9d8ead13fa85c651398c506b7766f2",
+    "TV3/docs/proposed_method/P03_plan.md": "6ad8d53a2aa2a332395aeceebf76de487c416064ab858beeb966b1b7574261ce",
+    "TV3/reports/proposed_method/P02_P03_review_20261107.md": "790ff1f68ea9839c956f05b59f543fa94b620c53733ca2e160055f02c09582cd"
+  },
+  "review": {
+    "independent": true,
+    "critical": 0,
+    "important": 0,
+    "minor_deferred": "Additional direct LetterBox/preprocess RGB-CHW-float pixel oracle for captured input tensor; existing shape and toggle identity assertions pass"
+  },
+  "resolved_red_tests": [
+    "9 expected missing-module errors before P03 implementation",
+    "test_cli_rejects_evaluation_config_before_read failed before guard, passed after"
+  ],
+  "blocked": [
+    "No P fine-tuned checkpoint with verified provenance",
+    "No verified full PTrainer train/validation/EMA/shared-AP50 epoch-selection/export lifecycle",
+    "No selected P confidence, trained predictions63ID or B04 acceptance"
+  ],
+  "accuracy_metrics_computed": false,
+  "predictions_exported": false,
+  "evaluation_content_read": false
+}

@@ -1,0 +1,297 @@
+{
+  "date": "2026-11-09",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "branch": "TV3",
+  "head": "aac0eb9e4102fbd263ffab0928ca6f8e17fdf036",
+  "status": "P05_VERIFIED_DRAFT_PENDING_P04",
+  "scientific_acceptance": false,
+  "p04_complete": false,
+  "checks": {
+    "new_unit_tests": {
+      "passed": 216,
+      "deselected": 9,
+      "failures": 0,
+      "duration_seconds": 20.87,
+      "log": "TV3/deliverables/p05/_qa/unit.xml",
+      "not_accuracy_evidence": true
+    },
+    "input_hash_preservation": {
+      "baseline_file_count": 63,
+      "unchanged_count": 61,
+      "intentional_changes": [
+        "TV3/docs/proposed_method/P05_plan.md",
+        "TV3/README.md"
+      ],
+      "production_source_config_tests_P01_unchanged": true
+    },
+    "preview_png_hashes": {
+      "passed": 8,
+      "total": 8
+    },
+    "preview_current_source_hashes": {
+      "passed": 8,
+      "total": 8
+    },
+    "checkpoint_byte_hashes": {
+      "passed": 2,
+      "total": 2
+    },
+    "docx": {
+      "pages": 6,
+      "native_equations": 7,
+      "embedded_png": 5,
+      "render": "TV3/deliverables/p05/_qa/docx_v2",
+      "all_pages_visually_reviewed": true,
+      "native_word_desktop_verified": false
+    },
+    "pptx": {
+      "slides": 6,
+      "embedded_png": 7,
+      "speaker_notes": 6,
+      "editable_diagrams": true,
+      "native_table_slide": 5,
+      "package_findings": 0,
+      "layout_findings": 0,
+      "first_party_reimport": true,
+      "all_slides_visually_reviewed": true,
+      "native_powerpoint_verified": false
+    },
+    "packaging_scripts_syntax": true,
+    "internal_links_checked": 93,
+    "broken_links": [],
+    "git_diff_check": true,
+    "independent_final_review": {
+      "blocking_findings": 0,
+      "minor_fixed": [
+        "Builder slide reads packaged assets; all7 bytes same, final PPTX unchanged."
+      ],
+      "scope": "source semantics + all6 DOCX pages + all6 slides"
+    }
+  },
+  "generated_diagrams": [
+    {
+      "path": "TV3/deliverables/p05/assets/coordinate_attention.png",
+      "sha256": "d1a622308135508df76447680bad871b0d170beed4d53e0d776065bfd85d0150",
+      "bytes": 152113
+    },
+    {
+      "path": "TV3/deliverables/p05/assets/coordinate_attention.svg",
+      "sha256": "ae01ac2b2f929942966a3fc36560f15f3cff4260267aad418ac130e88511482c",
+      "bytes": 4712
+    },
+    {
+      "path": "TV3/deliverables/p05/assets/pipeline.png",
+      "sha256": "a476011cd6e84fcd7525cfb65f605f25d122c7531abadc69120962cea2071021",
+      "bytes": 188842
+    },
+    {
+      "path": "TV3/deliverables/p05/assets/pipeline.svg",
+      "sha256": "c02b5b1f174daee99e50c92a6142d00b8d01163215a64d80910a867112617394",
+      "bytes": 6824
+    }
+  ],
+  "not_performed": [
+    "training",
+    "new inference",
+    "evaluator/accuracy computation",
+    "Evaluation inspection",
+    "dataset copy/move/delete",
+    "checkpoint/pipeline/config modification",
+    "Sheet update",
+    "commit",
+    "push"
+  ],
+  "files": [
+    {
+      "path": "TV3/README.md",
+      "change": "modified",
+      "bytes": 41786,
+      "sha256": "85f3cdb8a142be862c91aa6e2b6326bd1098d071c466bd5e6d6b37d773af1732"
+    },
+    {
+      "path": "TV3/deliverables/p05/README.md",
+      "change": "created",
+      "bytes": 6470,
+      "sha256": "d8aa15005d28d548d752151f847f09d2649b1aaffa3f16efd346109de2b71481"
+    },
+    {
+      "path": "TV3/deliverables/p05/TV3_P05_method.docx",
+      "change": "created",
+      "bytes": 1725126,
+      "sha256": "990613dc8fb2144b34f5881ac530d27a68520cb402d21a3b872eb9b535a5d0cf"
+    },
+    {
+      "path": "TV3/deliverables/p05/TV3_P05_slides.pptx",
+      "change": "created",
+      "bytes": 3820469,
+      "sha256": "e641aa6426109e127e20559148c096b980ae969ca75a8e49c274ecb989d4c2a8"
+    },
+    {
+      "path": "TV3/deliverables/p05/assets/Japan_000070_output_bgr.png",
+      "change": "created",
+      "bytes": 774024,
+      "sha256": "fa17ce4df2e66d12a84d06ce3594ac00483d18f7df6fce8eabdc7fc60099f70b"
+    },
+    {
+      "path": "TV3/deliverables/p05/assets/Japan_000070_raw_bgr.png",
+      "change": "created",
+      "bytes": 658322,
+      "sha256": "56249418b17625499d0eac44b3d8eef7f3adcb5c6bb0afd696cd653e6c3dabe8"
+    },
+    {
+      "path": "TV3/deliverables/p05/assets/Japan_000087_l_after.png",
+      "change": "created",
+      "bytes": 818570,
+      "sha256": "ce1557d9d0307831fc650b9309586ec541dbaafb2b7e544ba85f75df395d3ed8"
+    },
+    {
+      "path": "TV3/deliverables/p05/assets/Japan_000087_l_before.png",
+      "change": "created",
+      "bytes": 687982,
+      "sha256": "fd2a395b7fdb51755a5c1c287451c35e2b48e1e559701afea0f5e0c13281cccc"
+    },
+    {
+      "path": "TV3/deliverables/p05/assets/Japan_000345_output_bgr.png",
+      "change": "created",
+      "bytes": 888331,
+      "sha256": "11be40ab8317a55dd286580b2801728a87d7680877087222aa8d7690c51a43b1"
+    },
+    {
+      "path": "TV3/deliverables/p05/assets/Japan_000345_p3_after_ca.png",
+      "change": "created",
+      "bytes": 2804,
+      "sha256": "b5cfd8a663b448aa183d6fe58366da84892d86c7366b3b4630bdb94af9a1068f"
+    },
+    {
+      "path": "TV3/deliverables/p05/assets/Japan_000345_p3_before_ca.png",
+      "change": "created",
+      "bytes": 4210,
+      "sha256": "9873478079531427600da440a6bdec8abe8854e8e0633722139c402b38aec7e0"
+    },
+    {
+      "path": "TV3/deliverables/p05/assets/Japan_000345_raw_bgr.png",
+      "change": "created",
+      "bytes": 805836,
+      "sha256": "fc3d65589811dc329ca260b8bd0e27d0dda98269a21c9c40db983fd5334f5305"
+    },
+    {
+      "path": "TV3/deliverables/p05/assets/coordinate_attention.png",
+      "change": "created",
+      "bytes": 152113,
+      "sha256": "d1a622308135508df76447680bad871b0d170beed4d53e0d776065bfd85d0150"
+    },
+    {
+      "path": "TV3/deliverables/p05/assets/coordinate_attention.svg",
+      "change": "created",
+      "bytes": 4712,
+      "sha256": "ae01ac2b2f929942966a3fc36560f15f3cff4260267aad418ac130e88511482c"
+    },
+    {
+      "path": "TV3/deliverables/p05/assets/pipeline.png",
+      "change": "created",
+      "bytes": 188842,
+      "sha256": "a476011cd6e84fcd7525cfb65f605f25d122c7531abadc69120962cea2071021"
+    },
+    {
+      "path": "TV3/deliverables/p05/assets/pipeline.svg",
+      "change": "created",
+      "bytes": 6824,
+      "sha256": "c02b5b1f174daee99e50c92a6142d00b8d01163215a64d80910a867112617394"
+    },
+    {
+      "path": "TV3/deliverables/p05/checklist_acceptance.md",
+      "change": "created",
+      "bytes": 7957,
+      "sha256": "7d88bc4a7b497c40e71bd10081b6eff220bfdb42d5e0005e3275858100343fb1"
+    },
+    {
+      "path": "TV3/deliverables/p05/evidence_inventory.json",
+      "change": "created",
+      "bytes": 9557,
+      "sha256": "c29e558148b743867c5667b52050fd89c475ad9a3b38a2b1e51b6dfc62752be5"
+    },
+    {
+      "path": "TV3/deliverables/p05/sheet_snapshot_20261109.json",
+      "change": "created",
+      "bytes": 9501,
+      "sha256": "ddc5e4cc8eda4d2120267790c2287e6119f00570cf13b0306e2741e939718e4b"
+    },
+    {
+      "path": "TV3/docs/proposed_method/P05_plan.md",
+      "change": "created",
+      "bytes": 3436,
+      "sha256": "d2cc97ab51b46619786f21bb1a2f6d308bca233110f4f7b17327e0b4bd30524a"
+    },
+    {
+      "path": "TV3/docs/proposed_method/qna.md",
+      "change": "created",
+      "bytes": 3674,
+      "sha256": "c97aa8581eb4f1b96459f882128205b5610bf0c3ebdbdb209b773536372a0d95"
+    },
+    {
+      "path": "TV3/docs/proposed_method/slide_outline.md",
+      "change": "created",
+      "bytes": 7160,
+      "sha256": "9e83676ce59bd4e6946bd9a1705105730168bbd49176a73506942d7e39936c6f"
+    },
+    {
+      "path": "TV3/reports/proposed_method/development_observations.md",
+      "change": "created",
+      "bytes": 2481,
+      "sha256": "2a9873002babca04bdef99b0c6dbbbaca6af31293afe635dd8c581bbba92b193"
+    },
+    {
+      "path": "TV3/reports/proposed_method/failure_analysis.md",
+      "change": "created",
+      "bytes": 2395,
+      "sha256": "679d9b442b313d5e09039a50cc968288f5621a5d91c1b51b823defeb92dd8d3a"
+    },
+    {
+      "path": "TV3/reports/proposed_method/figures_manifest.md",
+      "change": "created",
+      "bytes": 12968,
+      "sha256": "cf3df98bba0b89e8d7af0892c8a7bd18b3cd96b8b1743cac557f65adc6ceb1f6"
+    },
+    {
+      "path": "TV3/reports/proposed_method/method_section.md",
+      "change": "created",
+      "bytes": 16551,
+      "sha256": "bc57591b843afb9671212918935237d28afb8988947d76bb8c69ebbf3fd49a1f"
+    },
+    {
+      "path": "TV3/reports/proposed_method/references.md",
+      "change": "created",
+      "bytes": 6123,
+      "sha256": "607af9e8e74931b6381360fcca3fb11c0394fdea9628e6c49537472e3790b497"
+    },
+    {
+      "path": "TV3/scripts/proposed_method/build_p05_report.py",
+      "change": "created",
+      "bytes": 12669,
+      "sha256": "33ac3ab7c541bd3c727988656d6519221fbe92a29ebce304dce3aa03182cc53e"
+    },
+    {
+      "path": "TV3/scripts/proposed_method/build_p05_slides.mjs",
+      "change": "created",
+      "bytes": 21577,
+      "sha256": "d0ce81375991410dab2076012300a4baa6c4c1a0b2de8fcb9648ee2f5cb36ad8"
+    }
+  ],
+  "manifest_self": {
+    "path": "TV3/deliverables/p05/verification_20261109.json",
+    "change": "created",
+    "sha256": null,
+    "reason": "Self hash excluded to avoid recursion"
+  },
+  "excluded_from_deliverable_manifest": [
+    "TV3/deliverables/p05/_build/**",
+    "TV3/deliverables/p05/_qa/**"
+  ],
+  "remaining": [
+    "M03/M04 evaluator/config/cutoff",
+    "An acceptance B04",
+    "P04 provenance/source freeze",
+    "E3/E4 protocol and owner-verified results",
+    "P01 before-code evidence and YC06 acceptance"
+  ]
+}

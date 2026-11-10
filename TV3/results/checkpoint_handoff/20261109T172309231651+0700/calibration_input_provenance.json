@@ -1,0 +1,81 @@
+{
+  "status": "ready_for_tv4_calibration_input",
+  "model_id": "P",
+  "mode": "full",
+  "split": "Development inner-validation",
+  "image_count": 18,
+  "image_ids": [
+    "Japan_000018",
+    "Japan_000033",
+    "Japan_000070",
+    "Japan_000080",
+    "Japan_000091",
+    "Japan_000092",
+    "Japan_000096",
+    "Japan_000098",
+    "Japan_000099",
+    "Japan_000106",
+    "Japan_000112",
+    "Japan_000231",
+    "Japan_000345",
+    "Japan_001180",
+    "Japan_010861",
+    "Japan_012475",
+    "Japan_012699",
+    "Japan_012898"
+  ],
+  "checkpoint": "TV3/results/p02_finetune/20261107T184550+0700/training/best.pt",
+  "checkpoint_sha256": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+  "prediction_sha256": "a04333320f518977cf5fd08c4c9bcd685ae274c1c31b742b945dca753ec777a8",
+  "published_split_sha256": "751c98bc9a442635c9257f818a13a8908157f687fbbc9f450bd5759e1d881fb8",
+  "class_mapping": {
+    "D00": 0,
+    "D10": 1,
+    "D20": 2
+  },
+  "p_config": {
+    "clip_limit": 2.0,
+    "tile_grid_size": [
+      8,
+      8
+    ],
+    "reduction": 8,
+    "imgsz": 640,
+    "enable_c_block": true,
+    "enable_clahe": true,
+    "enable_ca": true
+  },
+  "inference": {
+    "conf_thres": 0.001,
+    "iou_thres": 0.5,
+    "nc": 3,
+    "max_det": 100,
+    "agnostic": false
+  },
+  "confidence_threshold": null,
+  "threshold_owner": "Tien/TV4",
+  "official_metrics": false,
+  "training_performed": false,
+  "e1_e4_performed": false,
+  "training_preprocessing": "OpenCV CLAHE on LAB/L, 2026-11-07",
+  "inference_preprocessing": "tv3-numpy-clahe-v1; bit-exact within the verified Development domain",
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "ultralytics": "8.4.201",
+    "numpy": "2.5.3",
+    "opencv-python": "5.0.0.93",
+    "pycocotools": "2.0.11",
+    "PyYAML": "6.0.3"
+  },
+  "source_sha256": {
+    "TV3/src/proposed_method/attention.py": "bb0c69c4a110c2e84348212f453400d3ec2dd73dfe74392dab7f4b0e3eea7dcf",
+    "TV3/src/proposed_method/clahe.py": "d7e2e451f1c1926190c09bdcd0e133e7411a3fcc00e6aad47c6d1f49c86bafa1",
+    "TV3/src/proposed_method/dataset_guard.py": "142b94ce26e05b7d4ceb76a64bc9efa76e3f9f53b40014f0f65549736dca5557",
+    "TV3/src/proposed_method/detector.py": "9f9c902d853e9e75b5b6330d5dee873c3c8553bfc565bd4887232329899b7353",
+    "TV3/src/proposed_method/inspection.py": "8b32b6d1f37631be904350ce75e467716ac41123d77590079106ccd1fc64f505",
+    "TV3/src/proposed_method/preprocessing.py": "e51e48cdeef1418d4becd4332fec6c4551269d1e2cf882c08133b8ad149ca824",
+    "TV3/src/proposed_method/training.py": "4ac39039b84641775f1a2ed4c051ea5e1e5b089e15e221cc664df8acbeb7d6bb",
+    "TV3/requirements-lock-linux-cpu.txt": "53ae78cc0dbc9856f83558db82a2fabcb077fb4c49ffc0243a74ffd0a492899d"
+  }
+}
