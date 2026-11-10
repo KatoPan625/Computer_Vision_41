@@ -1,0 +1,44 @@
+# Nguồn tham khảo P05
+
+Kiểm ngày 09/11/2026. Số [1]–[5] thống nhất với phần báo cáo và notes trong slide. Không coi tài liệu website mới nhất là chứng cứ cho graph/runtime lịch sử.
+
+## Nguồn công khai
+
+| Số | Thông tin thư mục có thể kiểm chứng | Hỗ trợ nội dung | Kiểm nguồn |
+|---|---|---|---|
+| [1] | Q. Hou, D. Zhou, J. Feng, “Coordinate Attention for Efficient Mobile Network Design,” CVPR, 2021, arXiv:2103.02907v1, submitted 04/03/2021. https://arxiv.org/abs/2103.02907v1 | Pool hai trục, cơ chế gate, giới hạn quy về feature | arXiv metadata đọc trực tiếp; CVF trả 403 nên không dùng trang CVF để nhận đã đọc |
+| [2] | OpenCV, “Histograms — Histogram Equalization.” https://docs.opencv.org/4.x/d5/daf/tutorial_py_histogram_equalization.html và API https://docs.opencv.org/4.x/d6/db6/classcv_1_1CLAHE.html | Cơ chế histogram cục bộ và số tile | Tài liệu chính thức; API hiện chuyển tới 4.13.0, khác package runtime 5.0.0.93 |
+| [3] | OpenCV, “modules/imgproc/src/clahe.cpp,” tag 4.12.0. https://github.com/opencv/opencv/blob/4.12.0/modules/imgproc/src/clahe.cpp | Cap chuẩn hóa, redistribution, LUT, reflect101 và nội suy | Raw source tag đọc trực tiếp https://raw.githubusercontent.com/opencv/opencv/4.12.0/modules/imgproc/src/clahe.cpp; không gán tag này là version lúc train |
+| [4] | Q. Hou, “CoordAttention/coordatt.py,” code tác giả. https://github.com/houqb/CoordAttention/blob/main/coordatt.py | m=max(8,C//r), Hardswish, Conv/BN và hai sigmoid | Raw main đọc trực tiếp https://raw.githubusercontent.com/houqb/CoordAttention/main/coordatt.py; main là nguồn động, không tự ghi commit chưa biết |
+| [5] | Ultralytics, “YOLOv8.” https://docs.ultralytics.com/models/yolov8/ | Detector và nguồn kiến trúc kế thừa | Tài liệu chính thức đọc trực tiếp. Không bịa paper YOLOv8, DOI hoặc lấy AP COCO trên website làm kết quả P |
+
+Không thêm DOI/trang hội nghị chưa đối chiếu. P05 không thay R01/R04 hoặc tự nhận đã hoàn thành tổng quan ≥3 công trình của TV5. Các tài liệu này đủ kiểm chứng cơ chế đang viết, không tự đáp ứng mọi số lượng nguồn của báo cáo chung.
+
+## Nguồn nội bộ và thứ tự ưu tiên
+
+- [P01_theory.md](../../docs/proposed_method/P01_theory.md): lý thuyết, H1–H4 và đề xuất E4 gốc. Giữ nguyên toàn file và marker preregistration; các câu trạng thái 04–05/11 là lịch sử.
+- [Biên bản kỹ thuật 08/11](technical_acceptance_20261108.md): phân biệt NumPy hiện tại/run OpenCV cũ, test lịch sử, tình trạng P01/YC06/P04 và giới hạn nghiệm thu.
+- [P04_handoff.md](../../docs/proposed_method/P04_handoff.md), [P04_support](P04_support_20261108.md): danh mục khảo sát và công tắc; không lấy candidate lịch sử làm khóa source hiện tại.
+- [Cấu hình P](../../configs/p03_default.json), [registry](../../configs/p04_variants.json), [contract chờ xác nhận](../../configs/p04_integration_contract.json), [run requirements](../../configs/p_finetune_requirements.json).
+- [Fine-tune](P02_finetune_20261107.md) và [verification](p02_finetune_verification_20261107.json): nguồn train/checkpoint, 20 epoch, split45/18, selector diagnostic. Không lấy các AP này làm Evaluation.
+- [Dataset audit](dataset_audit.md) là số liệu lịch sử; P05 không chạy lại full audit, không mở Evaluation.
+- [TV2 protocol](../../../TV2/docs/detector_protocol.md), [contract P](../../../TV2/docs/p_handoff_contract.md), [TV4 protocol](../../../TV4/docs/evaluation_and_matching_protocol.md): giao diện và nguồn đánh giá cần chủ nhiệm xác nhận.
+- [Gói TV3→TV2](../../deliverables/TV3_to_TV2_20261108_BAN_GIAO.md): có gói source/weights/bằng chứng, chưa chứng minh An tiếp nhận B04.
+- [Sheet](https://docs.google.com/spreadsheets/d/1U3eKPJvzB_JJO3hENR_-Q1INyRrexBu0mec9x0Op7AE/edit), đọc live `Công việc!A9:K29` ngày09/11: P03 hoàn thành chưa duyệt, P04 đang làm, M03/M04/R02 chưa bắt đầu, B04 đang vướng, P05 chưa bắt đầu. Snapshot đọc trong P05 lưu ở [sheet_snapshot_20261109.json](../../deliverables/p05/sheet_snapshot_20261109.json); không sửa Sheet.
+
+Khi trạng thái mâu thuẫn, dùng code/metadata thật cho mô tả implementation, dùng mốc ngày của báo cáo cho kết quả lịch sử và dùng Sheet live cho tiến độ nhóm. Tài liệu đặc tả ứng viên không thay quyết định CLAHE+CA đã triển khai.
+
+## Đối chiếu claim với code
+
+| Claim trong P05 | File/hàm đối chiếu |
+|---|---|
+| Histogram, cap, phần dư, CDF, nội suy | `src/proposed_method/clahe.py`: `_tile_lut`, `_axis_weights`, `equalize_luminance` |
+| LAB/L, đúng một lần trước resize, OFF nguyên byte | `preprocessing.py`: `PConfig`, `preprocess`; `training.py`: `PDataset.load_image`; `detector.py`: `PDetector.predict` |
+| Pool theo W/H, bottleneck, gate, identity OFF | `attention.py`: `CoordinateAttention` |
+| Scale s, CA22 từ15, Detect23=[22,18,21] | `detector.py`: `PModel.__init__` |
+| NMS, tọa độ, class mapping, bundle strict | `detector.py`: `PDetector.predict`, `load_checkpoint` |
+| Hiển thị feature/gate không là ảnh khôi phục | `inspection.py`: `capture_model_stages`; `export_p03.py`: `write_png`, `export_preview` |
+| E2 cần kiến trúc/config tương thích; runtime chỉ đổi toggle với checkpoint | `p04_variants.json`, `finetune_p.py`, `export_p03.py` |
+| Chặn source drift lúc tạo candidate | `p04_handoff.py`: `create_candidate`; P04_handoff hiện hành |
+
+Hash nguồn của lượt P05, checkpoint và metadata minh họa nằm trong inventory máy đọc được của gói. Liên hệ bài giảng 18/20/23/27 được giữ trong P01; P05 không nhận đã mở lại các PDF ngoài repo trong lượt này và không gán số trang chưa kiểm lại cho DOCX/slide.

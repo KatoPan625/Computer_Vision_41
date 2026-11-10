@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "zip_path": "/home/khoi/Dự án/Computer_Vision_41/TV3/deliverables/TV3_to_TV2_20261108.zip",
+  "zip_bytes": 118205901,
+  "zip_sha256": "0c7f1a1848ecbf9efc82adf0608dbe493fd7611cfebbf2dd5bf7f5f27e83ccb2",
+  "copied_files": 115,
+  "archived_files": 118,
+  "zip_crc": "PASS",
+  "all_archive_hashes_match": true,
+  "all_original_files_unchanged": true,
+  "trained_bundle_inspected": {
+    "status": "trained",
+    "epoch": 20,
+    "optimizer_steps": 240,
+    "weights": "EMA_FP32"
+  },
+  "training_source_hashes_verified": 8,
+  "p03_source_hashes_verified": 8,
+  "p03_artifact_hashes_verified": 30,
+  "best_and_initial_weights_match_provenance": true,
+  "training_rerun": false,
+  "scratch_staging_directory": "/tmp/tv3_to_tv2__yqos55z/TV3_to_TV2_20261108"
+}

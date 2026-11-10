@@ -1,0 +1,653 @@
+{
+  "schema_version": 1,
+  "scope": "Requirement 1 only; path/stat inventory, source/interface review and existing test attempts; no image decoding or Evaluation label reads",
+  "audit_id": "20261104T162506+0700_requirement1",
+  "created_at": "2026-11-04T16:25:06.350026+07:00",
+  "git_commit": "4cf332f25711c2426c2b88d4fdca3c7b7b437ed3",
+  "branch": "TV3",
+  "specification": {
+    "path": "TV3/Codex_Dac_ta_Khoi_CV41.md",
+    "sha256": "ec14f82d1ef71c040dfc66dce0bb2c2a1db97c2a072c1eab721c13f3670ac2de",
+    "read_in_full": true
+  },
+  "git_status_before": "## TV3\n?? .agents/\n?? TV3/Codex_Dac_ta_Khoi_CV41.md\n?? \"TV3/Computer_Vision 41.pdf\"\n?? TV3/debai.md\n?? skills-lock.json\n",
+  "environment": {
+    "python": "3.15.0",
+    "executable": "/usr/bin/python",
+    "packages": {
+      "numpy": null,
+      "opencv-python": null,
+      "torch": null,
+      "torchvision": null,
+      "ultralytics": null,
+      "pycocotools": null,
+      "PyYAML": "6.0.3",
+      "pytest": null
+    }
+  },
+  "inventory_file_entries": 704,
+  "files_by_top_level": {
+    ".agents": 80,
+    ".gitignore": 1,
+    "CONTRIBUTING.md": 1,
+    "README.md": 1,
+    "TV1": 1,
+    "TV2": 65,
+    "TV3": 552,
+    "TV4": 1,
+    "TV5": 1,
+    "skills-lock.json": 1
+  },
+  "opaque_excluded_directories": [
+    ".aws",
+    ".codex",
+    ".git"
+  ],
+  "inventory_tsv_sha256": "b48e411942af37f84e4c721589a19b256e3f8b6a26a5f459912dce47c0aa7c39",
+  "tests_by_file": {
+    "TV2/tests/test_box_utils.py": 3,
+    "TV2/tests/test_dataset.py": 11,
+    "TV2/tests/test_detector_cache.py": 7,
+    "TV2/tests/test_detector_data.py": 5,
+    "TV2/tests/test_detector_manifest_guards.py": 6,
+    "TV2/tests/test_detector_metrics.py": 11,
+    "TV2/tests/test_detector_runner.py": 4,
+    "TV2/tests/test_faster_rcnn_baseline.py": 6,
+    "TV2/tests/test_freeze_tv2.py": 8,
+    "TV2/tests/test_image_io.py": 4,
+    "TV2/tests/test_workspace_layout.py": 1,
+    "TV2/tests/test_yolo_baseline.py": 5
+  },
+  "test_results": {
+    "pytest": {
+      "exit_code": 1,
+      "collected": 0,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "reason": "/usr/bin/python: No module named pytest"
+    },
+    "unittest": {
+      "exit_code": 1,
+      "reported_run_count_including_loader_errors": 31,
+      "passed_test_methods": 22,
+      "assertion_failures": 0,
+      "skipped": 0,
+      "test_module_import_errors": 9,
+      "static_test_methods_not_executed": 49,
+      "total_test_methods_in_source": 71,
+      "errors": {
+        "ModuleNotFoundError: No module named 'cv2'": 3,
+        "ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?": 6
+      }
+    },
+    "module_availability": {
+      "numpy": false,
+      "cv2": false,
+      "torch": false,
+      "torchvision": false,
+      "ultralytics": false,
+      "pycocotools": false,
+      "yaml": true,
+      "pytest": false
+    },
+    "runner_help": {
+      "exit_code": 1,
+      "reason": "ModuleNotFoundError: No module named 'cv2'"
+    }
+  },
+  "test_and_cli_commands": [
+    {
+      "name": "pytest_existing",
+      "cwd": "/home/khoi/Dự án/Computer_Vision_41/TV2",
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests"
+      ],
+      "started_at": "2026-11-04T16:25:21.984535+07:00",
+      "exit_code": 1,
+      "log": "pytest_existing.log"
+    },
+    {
+      "name": "unittest_existing",
+      "cwd": "/home/khoi/Dự án/Computer_Vision_41/TV2",
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "started_at": "2026-11-04T16:25:21.995767+07:00",
+      "exit_code": 1,
+      "log": "unittest_existing.log"
+    },
+    {
+      "name": "runner_help",
+      "cwd": "/home/khoi/Dự án/Computer_Vision_41",
+      "argv": [
+        "python",
+        "-B",
+        "TV2/run_detectors.py",
+        "--help"
+      ],
+      "started_at": "2026-11-04T16:25:22.287573+07:00",
+      "exit_code": 1,
+      "log": "runner_help.log"
+    }
+  ],
+  "runtime_evidence_directory": "results/proposed_method/repository_audit/20261104T162506+0700_requirement1",
+  "runtime_evidence_sha256": {
+    "commands.json": "84a051960f05a9cd26a2114c4819e4283debfed02eb295e8954e3b93573b159b",
+    "inventory_before.json": "69f600e653ab5b77cd4303d801e9bbf911160403ce45d84105ba46a728090880",
+    "pytest_existing.log": "91d02d7cbbf1e5910c909dbc567dfa491e4124096a8aad6c721fbc2a6329c386",
+    "repository_inventory.tsv": "b48e411942af37f84e4c721589a19b256e3f8b6a26a5f459912dce47c0aa7c39",
+    "runner_help.log": "a0c496aa8776fd0bb66d43ec064838f396b4e502e4e02f826bb9a468d05ebc8b",
+    "test_summary.json": "e32f029a7857637bbfc1e17ced5faad01b09acf0b474c94a476434a47afc3efe",
+    "unittest_existing.log": "0556b75d3796ad14472f6108f2160b098d75a9f227576eb7700ec148e0b5cce1",
+    "verification.json": "b25e234bb65765dbc23c4b47ce9bc97fe3b26fa08ccd3db71b0473c887d1ec31"
+  },
+  "inner_split_metadata": {
+    "path": "TV2/reports/tv2_development/split.json",
+    "sha256": "751c98bc9a442635c9257f818a13a8908157f687fbbc9f450bd5759e1d881fb8",
+    "train": 45,
+    "val": 18,
+    "union": 63,
+    "overlap": [],
+    "note": "Metadata consistency only; dataset contents not audited in Requirement 1"
+  },
+  "checkpoint_assets": [
+    {
+      "model_id": "A",
+      "relative_path": "results/detector_training/A_run01/best_common_map50.pt",
+      "sha256": "d87e3994df2b716efbd4fa9422caa9f458b389fdf44b2e6e698244fe952932be",
+      "bytes": 21529677,
+      "selected_epoch": 12,
+      "distribution": "Request trained checkpoint from An; binary not included in Git",
+      "exists_at_audit": false
+    },
+    {
+      "model_id": "B",
+      "relative_path": "results/detector_training/B_run01/best_common_map50.pt",
+      "sha256": "1e60e9d15f223905a55af7608b71cbd455224455b93f0d039ce61296d5aef567",
+      "bytes": 21528781,
+      "selected_epoch": 5,
+      "distribution": "Request trained checkpoint from An; binary not included in Git",
+      "exists_at_audit": false
+    },
+    {
+      "model_id": "C",
+      "relative_path": "results/detector_training/C_run01/best.pt",
+      "sha256": "c9a9a015b6e384a98cd48e6567b1162037889104905fc75545163f8e5cd68d24",
+      "bytes": 165751521,
+      "selected_epoch": 3,
+      "distribution": "Request trained checkpoint from An; binary not included in Git",
+      "exists_at_audit": false
+    }
+  ],
+  "verification": {
+    "verified_at": "2026-11-04T16:31:51.003143+07:00",
+    "tracked_file_count": 72,
+    "tracked_hashes_unchanged": true,
+    "tracked_changed_paths": [],
+    "dataset_stat_entries_checked": 548,
+    "dataset_size_mtime_unchanged": true,
+    "dataset_changed_stat_paths": [],
+    "dataset_check_limit": "Only file size and mtime_ns compared; no pixel/label content or Evaluation file bytes read; no claim of cryptographic dataset integrity",
+    "python_ast_parsed": 23,
+    "python_ast_errors": [],
+    "config_json_parsed": 4,
+    "config_summary": {
+      "TV2/configs/detector_A.json": {
+        "classes": [
+          "D00",
+          "D10",
+          "D20"
+        ],
+        "inference": {
+          "score_floor": 0.001,
+          "nms_iou": 0.5,
+          "max_detections": 100
+        },
+        "metrics": {
+          "confidence_threshold": 0.15,
+          "iou_threshold": 0.5,
+          "max_dets": 100
+        },
+        "clahe": {
+          "clip_limit": 2.0,
+          "tile_grid_size": 8
+        }
+      },
+      "TV2/configs/detector_B.json": {
+        "classes": [
+          "D00",
+          "D10",
+          "D20"
+        ],
+        "inference": {
+          "score_floor": 0.001,
+          "nms_iou": 0.5,
+          "max_detections": 100
+        },
+        "metrics": {
+          "confidence_threshold": 0.05,
+          "iou_threshold": 0.5,
+          "max_dets": 100
+        },
+        "clahe": {
+          "clip_limit": 2.0,
+          "tile_grid_size": 8
+        }
+      },
+      "TV2/configs/detector_C.json": {
+        "classes": [
+          "D00",
+          "D10",
+          "D20"
+        ],
+        "inference": {
+          "score_floor": 0.001,
+          "nms_iou": 0.5,
+          "max_detections": 100
+        },
+        "metrics": {
+          "confidence_threshold": 0.1,
+          "iou_threshold": 0.5,
+          "max_dets": 100
+        },
+        "clahe": {
+          "clip_limit": 2.0,
+          "tile_grid_size": 8
+        }
+      },
+      "TV2/configs/detector_experiment.json": {
+        "classes": [
+          "D00",
+          "D10",
+          "D20"
+        ],
+        "inference": {
+          "score_floor": 0.001,
+          "nms_iou": 0.5,
+          "max_detections": 100
+        },
+        "metrics": {
+          "confidence_threshold": 0.25,
+          "iou_threshold": 0.5,
+          "max_dets": 100
+        },
+        "clahe": {
+          "clip_limit": 2.0,
+          "tile_grid_size": 8
+        }
+      }
+    },
+    "git_diff_check_exit_code": 0,
+    "git_diff_shared_exit_code": 0
+  },
+  "tracked_hashes_before": {
+    ".gitignore": "c547bdace24efdf97d1cd85e7da8a488102962cd741fcd797faf5edacadeec67",
+    "CONTRIBUTING.md": "4aae7f73ee7079baa031b7961c5b1847ff5a85362f977a4f137ad482ecce82e2",
+    "README.md": "327a824d0c4220f89da35b53296497e52a328bdf3d06cb10f8b4a88c8e57e687",
+    "TV1/README.md": "cf93c90005ac73387f090f493714fddbed7937a0a4d34846d69aa621bc6c42f6",
+    "TV2/.python-version": "02e735b3dfe1c32833eb550b7ff8ffa17f5f2bc3fa1e7bae61a8f5a3883ce398",
+    "TV2/README.md": "bea40f833284778b75b803be52666ac1e54d595063507423c4c025437c3227c9",
+    "TV2/build_detector_report.py": "1fa4ce4bdc0e1f9c448e93b30850027776238111d4e124d87f6f33cce0fde46a",
+    "TV2/configs/detector_A.json": "84c2c99e67b51e40c77a8d010f42383885e68624b4c8f34ac3faaaf1ad85c44e",
+    "TV2/configs/detector_B.json": "3dd86058540f7eae371314f5f75c140b0f150ecc39aa9754f3294967efee37c0",
+    "TV2/configs/detector_C.json": "c4423ee200738216717a697f4a27f275dbb6279b35fd0944b0cccc5db294771f",
+    "TV2/configs/detector_experiment.json": "f7061bbdf079c08c9cd8488fb2509b5c4b92c2028aaa373308e4714347cd7c62",
+    "TV2/deliverables/tv2_20261104/TV2_bao_cao_Development.docx": "a596bc8919a0693d8fae80bc29907032c15705cefde7f15068f23261ccf483df",
+    "TV2/deliverables/tv2_20261104/slides/TV2_baseline_Development.pptx": "fb2ec924174f27bfaedebef53778974655d23552c90f6a877907fbcc31612bb3",
+    "TV2/docs/CLEANUP_2026-11-04.md": "fcf81fb0e14efb5e2e5565b6e2576a13bfe2864e1e39594a97edcc9a584f0f45",
+    "TV2/docs/GITHUB_HANDOFF.md": "85f5b62b3e7a89bc986e70531dfedecf6a15f8bff5ed4a221317244678a1bf54",
+    "TV2/docs/REPO_LAYOUT_2026-11-04.md": "3531013150efa8efaba44aa669842632730bc832e1defdb236d2ea760797d728",
+    "TV2/docs/TV2_DELIVERY.md": "c4121f360f6d8bad288c1f7cbcbe86e4a9877a78b8ae048c12a59e889a92569f",
+    "TV2/docs/TV2_presentation_notes.md": "fa67b4fd2644509dd6e6577905d20db86219346cff7be58ab3b3ebf7c2aa00b3",
+    "TV2/docs/baseline_development.md": "3b799ec39b06b99dcc561c8cc5067d5d8eda62ad25b5b668028ac383289b01f6",
+    "TV2/docs/detector_handoff.md": "3b1fe32c61f99d0a4cf27ff0f9c6775b720cb3ba04786f67b31ba2201d2f1c0c",
+    "TV2/docs/detector_protocol.md": "ea2ba89459ef0c28ec9d2c8238d632260723c09605e2519fb182a683e95f0f36",
+    "TV2/docs/e1_detector_draft.md": "53c478d3ca0de231a358eb68ffd95bea9344b6b0dadb3480b857bb9ebc5c1d40",
+    "TV2/docs/e1_run_plan.md": "b0c24fe376afe8a470b1d254d87e19559803fd5e37deaf5bf36abdca42ab71d3",
+    "TV2/docs/p_handoff_contract.md": "ead9acb9a1130468fe211f32f62121495038e5c0094d13a5a269acc101b43920",
+    "TV2/docs/q02_defense_notes.md": "c63f620dd5e150b7d3872d65c231589e22b87e2cdd2152c46efc3c1c8c4a3610",
+    "TV2/docs/tv2_execution_2026-11-04.md": "488a3513edb81ca8f306261cc158b89ba6adb80447e6f92c72cdf9320242d361",
+    "TV2/freeze_tv2.py": "9db7436d5fa95b7dee68efda0bc752030edbd75b01aba067dbc9481348a7f229",
+    "TV2/reports/tv2_development/assets_required.json": "9667e4173f3c6d3d91f2178cf3a1e6321bb08086b74553abf01e62dcd0b1e66f",
+    "TV2/reports/tv2_development/case_diagnostics.csv": "76d6d3178caa4b977798297711a57302f64bafa83fc19a57890a520a008c2208",
+    "TV2/reports/tv2_development/cases/Japan_000070.xml": "e0321bbbfbf56c54f3faa880196c24c95de147e4a9fe5f716a700481024d39af",
+    "TV2/reports/tv2_development/cases/Japan_000070_original.png": "56249418b17625499d0eac44b3d8eef7f3adcb5c6bb0afd696cd653e6c3dabe8",
+    "TV2/reports/tv2_development/cases/Japan_000070_overlay.png": "b30b25cfb51a6f75c4092b4ea49223ebdcb5e49ee8440ddb201d847ab044d918",
+    "TV2/reports/tv2_development/cases/Japan_000091.xml": "9a26d0e96f6ed6d0ace4771b3a0ed805b8cf8961c1f67cfc794fc37db4415e46",
+    "TV2/reports/tv2_development/cases/Japan_000091_original.png": "51d0a16d180adf5b8667dd2a17dfbf8736e539459ffea8dcaf6fc7e40a08526a",
+    "TV2/reports/tv2_development/cases/Japan_000091_overlay.png": "84b4d1c15e2923164f9f624ad4dabb8312e2b9fce2479ca1d3e835a754bfeade",
+    "TV2/reports/tv2_development/cases/Japan_001180.xml": "8de1716a50a8854ce20ff158920d0e95553a00de35de9bdc57019d2f320f49ec",
+    "TV2/reports/tv2_development/cases/Japan_001180_original.png": "655a73a95438a67daea2d78fdd435723879b4606fc3e398f360b2d85d0e08456",
+    "TV2/reports/tv2_development/cases/Japan_001180_overlay.png": "b79bab3a27f0ce44597a510c719d7148c6b5ad68b1b5f363bb44f263a7974559",
+    "TV2/reports/tv2_development/model_summary.csv": "7f4c9c34a9712736902482ffb3f6bbe71e948d708b4f6b9b2f6d6910fecdd2fd",
+    "TV2/reports/tv2_development/pretrained_sources.json": "9a963498a03064e518f48fe30a845eb150d931603d33d7107ad628c80eef4656",
+    "TV2/reports/tv2_development/report.md": "51380df69238d84847daae35f3f2f6ca0440c948666f5c636e2998c4a2d56242",
+    "TV2/reports/tv2_development/split.json": "751c98bc9a442635c9257f818a13a8908157f687fbbc9f450bd5759e1d881fb8",
+    "TV2/reports/tv2_development/training_curves.png": "62a07a8852fc84080d4f74abc4368d30a2e1a2979995015eac813062bb76e355",
+    "TV2/reports/tv2_development/validation_ap50.png": "e2c399bfb7292976457fbbf105f2d28f6d1e88ea46240bdfcea20c57b2a83e94",
+    "TV2/reports/tv2_development/validation_by_class.csv": "e838f4b78f433c26660630657153fb61c5059f5e74589cbe82c4197c474b4f99",
+    "TV2/reports/tv2_development/validation_comparison.csv": "fed08b5aad075dfeabe1ce597d82c12488b0df500847bd32dba2b0b8cbf5add2",
+    "TV2/requirements-detectors.txt": "1da0b4fda5fe0e150349ceee5002be02f9214f609e1a563b1251a369014092a6",
+    "TV2/requirements.txt": "00a92a9992981d08dff3533e78748e2304cf7fcdca91d8fa7ed5f9ac00cff1e2",
+    "TV2/run_detectors.py": "660f2fe1cf822634f21ae71dd50240aaa267e2bc41a82f9507afbd03e6e53ce0",
+    "TV2/scripts/build_tv2_documents.py": "4b33d667b432ece75c8925e12dd801598a4e9a32d42325ba66730037c82e7a46",
+    "TV2/src/box_utils.py": "ad3e5d76ab06000813dc87d9755c32de7c90bcdc001f2bb488c13fcf2527b0cc",
+    "TV2/src/dataset.py": "e12f2f5fbafaaedbdfdb5521ba34185d643d591f12e0e2b36107392cbe7a2033",
+    "TV2/src/detector_data.py": "5de74bf75fb1b196ce94ed01d043872e2be73029eadc0a4bb3d06d4d726b7d9b",
+    "TV2/src/detector_metrics.py": "c0a3562defa9aade3febf4731de8b477b8d27398e7f298b6926e9be00dd94ab4",
+    "TV2/src/faster_rcnn_baseline.py": "6165222201e697b988e269a35c2b05d15a6b9f6e1e63f89b0336d51127a7a083",
+    "TV2/src/image_io.py": "42b8c8eea9b4500235c170d99cd30f47ba8fe46fde8cecbbd7a6c29c50e5c1f9",
+    "TV2/src/yolo_baseline.py": "8a50673b37a9dced6fc5605fdd3bde1ea65b073b764a64b06e408b49f1f9eca9",
+    "TV2/tests/test_box_utils.py": "65cfb5751227a0cefe46904c2f7e1cba87c6569140260a8754c92af3e6f58d77",
+    "TV2/tests/test_dataset.py": "c1c9003ba2c3271156a6d9976e166ef353343ced071692100f99337c53e76d4f",
+    "TV2/tests/test_detector_cache.py": "13a36d2f08e9221a8e06f0f44ec77d6861ff071350c79fe28e05f0f2dd068918",
+    "TV2/tests/test_detector_data.py": "51915c5d96b0e18932f566f75a23f64b3b74fa301e554841245ebc01ab20d214",
+    "TV2/tests/test_detector_manifest_guards.py": "3a2de1146488bed34e203c5bd97b42d92cbe420ded13fc9e2462351de08e6d00",
+    "TV2/tests/test_detector_metrics.py": "e1263f5fc7650af6e9dcc06e5a9c304276ada792c65a44d65a94ac6e1f83ec6f",
+    "TV2/tests/test_detector_runner.py": "491b554e1a8eefe44e52881d0bc5c2a4e04671e95398567d3ed0dd2b8fe031ca",
+    "TV2/tests/test_faster_rcnn_baseline.py": "fa2dc82091c0733ef271e36eb8a743d56d3c08c49f7252dd86a216d9d6ec88fe",
+    "TV2/tests/test_freeze_tv2.py": "1969965934a2dc2e0c6ecba7cf89ab05a144a688a40798db521d8f9568ceeb21",
+    "TV2/tests/test_image_io.py": "32a9cdf448a2b7d011c42acb59b326649df5303764bd9bf08cc177f5132c0589",
+    "TV2/tests/test_workspace_layout.py": "edac02f28f983afdb956c4db68db8c77c9833c9b55790392be91315ef8f6f7c9",
+    "TV2/tests/test_yolo_baseline.py": "e60af686c579b3f628a9297882a705940dc1299acec73fbee2061eca1e454dc2",
+    "TV3/README.md": "c7e906a33e612f29dabef8e38c1ac75984fca089a655bfa51a5e8315a590ce3b",
+    "TV4/README.md": "6d76b1d5fcfea4e5a4dd9dfcb3c144be3c5198e1cad308fcb730a20f59526742",
+    "TV5/README.md": "308bd8609bb86e9fa8ecd3184a74d6c53695d1dc63a4a99d6f570a8d5d42427c"
+  },
+  "tracked_hashes_after": {
+    ".gitignore": "c547bdace24efdf97d1cd85e7da8a488102962cd741fcd797faf5edacadeec67",
+    "CONTRIBUTING.md": "4aae7f73ee7079baa031b7961c5b1847ff5a85362f977a4f137ad482ecce82e2",
+    "README.md": "327a824d0c4220f89da35b53296497e52a328bdf3d06cb10f8b4a88c8e57e687",
+    "TV1/README.md": "cf93c90005ac73387f090f493714fddbed7937a0a4d34846d69aa621bc6c42f6",
+    "TV2/.python-version": "02e735b3dfe1c32833eb550b7ff8ffa17f5f2bc3fa1e7bae61a8f5a3883ce398",
+    "TV2/README.md": "bea40f833284778b75b803be52666ac1e54d595063507423c4c025437c3227c9",
+    "TV2/build_detector_report.py": "1fa4ce4bdc0e1f9c448e93b30850027776238111d4e124d87f6f33cce0fde46a",
+    "TV2/configs/detector_A.json": "84c2c99e67b51e40c77a8d010f42383885e68624b4c8f34ac3faaaf1ad85c44e",
+    "TV2/configs/detector_B.json": "3dd86058540f7eae371314f5f75c140b0f150ecc39aa9754f3294967efee37c0",
+    "TV2/configs/detector_C.json": "c4423ee200738216717a697f4a27f275dbb6279b35fd0944b0cccc5db294771f",
+    "TV2/configs/detector_experiment.json": "f7061bbdf079c08c9cd8488fb2509b5c4b92c2028aaa373308e4714347cd7c62",
+    "TV2/deliverables/tv2_20261104/TV2_bao_cao_Development.docx": "a596bc8919a0693d8fae80bc29907032c15705cefde7f15068f23261ccf483df",
+    "TV2/deliverables/tv2_20261104/slides/TV2_baseline_Development.pptx": "fb2ec924174f27bfaedebef53778974655d23552c90f6a877907fbcc31612bb3",
+    "TV2/docs/CLEANUP_2026-11-04.md": "fcf81fb0e14efb5e2e5565b6e2576a13bfe2864e1e39594a97edcc9a584f0f45",
+    "TV2/docs/GITHUB_HANDOFF.md": "85f5b62b3e7a89bc986e70531dfedecf6a15f8bff5ed4a221317244678a1bf54",
+    "TV2/docs/REPO_LAYOUT_2026-11-04.md": "3531013150efa8efaba44aa669842632730bc832e1defdb236d2ea760797d728",
+    "TV2/docs/TV2_DELIVERY.md": "c4121f360f6d8bad288c1f7cbcbe86e4a9877a78b8ae048c12a59e889a92569f",
+    "TV2/docs/TV2_presentation_notes.md": "fa67b4fd2644509dd6e6577905d20db86219346cff7be58ab3b3ebf7c2aa00b3",
+    "TV2/docs/baseline_development.md": "3b799ec39b06b99dcc561c8cc5067d5d8eda62ad25b5b668028ac383289b01f6",
+    "TV2/docs/detector_handoff.md": "3b1fe32c61f99d0a4cf27ff0f9c6775b720cb3ba04786f67b31ba2201d2f1c0c",
+    "TV2/docs/detector_protocol.md": "ea2ba89459ef0c28ec9d2c8238d632260723c09605e2519fb182a683e95f0f36",
+    "TV2/docs/e1_detector_draft.md": "53c478d3ca0de231a358eb68ffd95bea9344b6b0dadb3480b857bb9ebc5c1d40",
+    "TV2/docs/e1_run_plan.md": "b0c24fe376afe8a470b1d254d87e19559803fd5e37deaf5bf36abdca42ab71d3",
+    "TV2/docs/p_handoff_contract.md": "ead9acb9a1130468fe211f32f62121495038e5c0094d13a5a269acc101b43920",
+    "TV2/docs/q02_defense_notes.md": "c63f620dd5e150b7d3872d65c231589e22b87e2cdd2152c46efc3c1c8c4a3610",
+    "TV2/docs/tv2_execution_2026-11-04.md": "488a3513edb81ca8f306261cc158b89ba6adb80447e6f92c72cdf9320242d361",
+    "TV2/freeze_tv2.py": "9db7436d5fa95b7dee68efda0bc752030edbd75b01aba067dbc9481348a7f229",
+    "TV2/reports/tv2_development/assets_required.json": "9667e4173f3c6d3d91f2178cf3a1e6321bb08086b74553abf01e62dcd0b1e66f",
+    "TV2/reports/tv2_development/case_diagnostics.csv": "76d6d3178caa4b977798297711a57302f64bafa83fc19a57890a520a008c2208",
+    "TV2/reports/tv2_development/cases/Japan_000070.xml": "e0321bbbfbf56c54f3faa880196c24c95de147e4a9fe5f716a700481024d39af",
+    "TV2/reports/tv2_development/cases/Japan_000070_original.png": "56249418b17625499d0eac44b3d8eef7f3adcb5c6bb0afd696cd653e6c3dabe8",
+    "TV2/reports/tv2_development/cases/Japan_000070_overlay.png": "b30b25cfb51a6f75c4092b4ea49223ebdcb5e49ee8440ddb201d847ab044d918",
+    "TV2/reports/tv2_development/cases/Japan_000091.xml": "9a26d0e96f6ed6d0ace4771b3a0ed805b8cf8961c1f67cfc794fc37db4415e46",
+    "TV2/reports/tv2_development/cases/Japan_000091_original.png": "51d0a16d180adf5b8667dd2a17dfbf8736e539459ffea8dcaf6fc7e40a08526a",
+    "TV2/reports/tv2_development/cases/Japan_000091_overlay.png": "84b4d1c15e2923164f9f624ad4dabb8312e2b9fce2479ca1d3e835a754bfeade",
+    "TV2/reports/tv2_development/cases/Japan_001180.xml": "8de1716a50a8854ce20ff158920d0e95553a00de35de9bdc57019d2f320f49ec",
+    "TV2/reports/tv2_development/cases/Japan_001180_original.png": "655a73a95438a67daea2d78fdd435723879b4606fc3e398f360b2d85d0e08456",
+    "TV2/reports/tv2_development/cases/Japan_001180_overlay.png": "b79bab3a27f0ce44597a510c719d7148c6b5ad68b1b5f363bb44f263a7974559",
+    "TV2/reports/tv2_development/model_summary.csv": "7f4c9c34a9712736902482ffb3f6bbe71e948d708b4f6b9b2f6d6910fecdd2fd",
+    "TV2/reports/tv2_development/pretrained_sources.json": "9a963498a03064e518f48fe30a845eb150d931603d33d7107ad628c80eef4656",
+    "TV2/reports/tv2_development/report.md": "51380df69238d84847daae35f3f2f6ca0440c948666f5c636e2998c4a2d56242",
+    "TV2/reports/tv2_development/split.json": "751c98bc9a442635c9257f818a13a8908157f687fbbc9f450bd5759e1d881fb8",
+    "TV2/reports/tv2_development/training_curves.png": "62a07a8852fc84080d4f74abc4368d30a2e1a2979995015eac813062bb76e355",
+    "TV2/reports/tv2_development/validation_ap50.png": "e2c399bfb7292976457fbbf105f2d28f6d1e88ea46240bdfcea20c57b2a83e94",
+    "TV2/reports/tv2_development/validation_by_class.csv": "e838f4b78f433c26660630657153fb61c5059f5e74589cbe82c4197c474b4f99",
+    "TV2/reports/tv2_development/validation_comparison.csv": "fed08b5aad075dfeabe1ce597d82c12488b0df500847bd32dba2b0b8cbf5add2",
+    "TV2/requirements-detectors.txt": "1da0b4fda5fe0e150349ceee5002be02f9214f609e1a563b1251a369014092a6",
+    "TV2/requirements.txt": "00a92a9992981d08dff3533e78748e2304cf7fcdca91d8fa7ed5f9ac00cff1e2",
+    "TV2/run_detectors.py": "660f2fe1cf822634f21ae71dd50240aaa267e2bc41a82f9507afbd03e6e53ce0",
+    "TV2/scripts/build_tv2_documents.py": "4b33d667b432ece75c8925e12dd801598a4e9a32d42325ba66730037c82e7a46",
+    "TV2/src/box_utils.py": "ad3e5d76ab06000813dc87d9755c32de7c90bcdc001f2bb488c13fcf2527b0cc",
+    "TV2/src/dataset.py": "e12f2f5fbafaaedbdfdb5521ba34185d643d591f12e0e2b36107392cbe7a2033",
+    "TV2/src/detector_data.py": "5de74bf75fb1b196ce94ed01d043872e2be73029eadc0a4bb3d06d4d726b7d9b",
+    "TV2/src/detector_metrics.py": "c0a3562defa9aade3febf4731de8b477b8d27398e7f298b6926e9be00dd94ab4",
+    "TV2/src/faster_rcnn_baseline.py": "6165222201e697b988e269a35c2b05d15a6b9f6e1e63f89b0336d51127a7a083",
+    "TV2/src/image_io.py": "42b8c8eea9b4500235c170d99cd30f47ba8fe46fde8cecbbd7a6c29c50e5c1f9",
+    "TV2/src/yolo_baseline.py": "8a50673b37a9dced6fc5605fdd3bde1ea65b073b764a64b06e408b49f1f9eca9",
+    "TV2/tests/test_box_utils.py": "65cfb5751227a0cefe46904c2f7e1cba87c6569140260a8754c92af3e6f58d77",
+    "TV2/tests/test_dataset.py": "c1c9003ba2c3271156a6d9976e166ef353343ced071692100f99337c53e76d4f",
+    "TV2/tests/test_detector_cache.py": "13a36d2f08e9221a8e06f0f44ec77d6861ff071350c79fe28e05f0f2dd068918",
+    "TV2/tests/test_detector_data.py": "51915c5d96b0e18932f566f75a23f64b3b74fa301e554841245ebc01ab20d214",
+    "TV2/tests/test_detector_manifest_guards.py": "3a2de1146488bed34e203c5bd97b42d92cbe420ded13fc9e2462351de08e6d00",
+    "TV2/tests/test_detector_metrics.py": "e1263f5fc7650af6e9dcc06e5a9c304276ada792c65a44d65a94ac6e1f83ec6f",
+    "TV2/tests/test_detector_runner.py": "491b554e1a8eefe44e52881d0bc5c2a4e04671e95398567d3ed0dd2b8fe031ca",
+    "TV2/tests/test_faster_rcnn_baseline.py": "fa2dc82091c0733ef271e36eb8a743d56d3c08c49f7252dd86a216d9d6ec88fe",
+    "TV2/tests/test_freeze_tv2.py": "1969965934a2dc2e0c6ecba7cf89ab05a144a688a40798db521d8f9568ceeb21",
+    "TV2/tests/test_image_io.py": "32a9cdf448a2b7d011c42acb59b326649df5303764bd9bf08cc177f5132c0589",
+    "TV2/tests/test_workspace_layout.py": "edac02f28f983afdb956c4db68db8c77c9833c9b55790392be91315ef8f6f7c9",
+    "TV2/tests/test_yolo_baseline.py": "e60af686c579b3f628a9297882a705940dc1299acec73fbee2061eca1e454dc2",
+    "TV3/README.md": "c7e906a33e612f29dabef8e38c1ac75984fca089a655bfa51a5e8315a590ce3b",
+    "TV4/README.md": "6d76b1d5fcfea4e5a4dd9dfcb3c144be3c5198e1cad308fcb730a20f59526742",
+    "TV5/README.md": "308bd8609bb86e9fa8ecd3184a74d6c53695d1dc63a4a99d6f570a8d5d42427c"
+  },
+  "development_runs_performed": [],
+  "evaluation_contents_read": false,
+  "p_implementation_created": false,
+  "documentation_sha256": {
+    "TV3/docs/proposed_method/interface_mapping.md": "df982075ec4220790e7d2960664d2394a3f994ce17be9bb816499eee753fe56d",
+    "TV3/reports/proposed_method/repository_audit.md": "0a5092d08402d1f42e37f3e32ea10dad6520095e213d03e561069c5cd0510558",
+    "TV3/docs/proposed_method/environment_setup.md": "b3c5890100605d92dcaf17d57d39a7ac2c7c05d5af1fa44f0a08ecdd6ac2eae0"
+  },
+  "documentation_links_checked": 23,
+  "followup_confirmation": {
+    "timestamp": "2026-11-04T16:41:06.242983+07:00",
+    "run_id": "20261104T164106+0700_requirement1_confirmation",
+    "runtime_directory": "results/proposed_method/repository_audit/20261104T164106+0700_requirement1_confirmation",
+    "commands": [
+      {
+        "name": "pytest_existing",
+        "argv": [
+          "python",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "tests"
+        ],
+        "cwd": "TV2",
+        "exit_code": 1,
+        "log": "pytest_existing.log"
+      },
+      {
+        "name": "unittest_existing",
+        "argv": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "cwd": "TV2",
+        "exit_code": 1,
+        "log": "unittest_existing.log"
+      },
+      {
+        "name": "runner_help",
+        "argv": [
+          "python",
+          "-B",
+          "TV2/run_detectors.py",
+          "--help"
+        ],
+        "cwd": ".",
+        "exit_code": 1,
+        "log": "runner_help.log"
+      }
+    ],
+    "python": "3.15.0",
+    "packages": {
+      "numpy": null,
+      "opencv-python": null,
+      "torch": null,
+      "torchvision": null,
+      "ultralytics": null,
+      "pycocotools": null,
+      "PyYAML": "6.0.3",
+      "pytest": null
+    },
+    "checkpoints": [
+      {
+        "model_id": "A",
+        "relative_path": "results/detector_training/A_run01/best_common_map50.pt",
+        "sha256": "d87e3994df2b716efbd4fa9422caa9f458b389fdf44b2e6e698244fe952932be",
+        "bytes": 21529677,
+        "selected_epoch": 12,
+        "distribution": "Request trained checkpoint from An; binary not included in Git",
+        "exists_now": false
+      },
+      {
+        "model_id": "B",
+        "relative_path": "results/detector_training/B_run01/best_common_map50.pt",
+        "sha256": "1e60e9d15f223905a55af7608b71cbd455224455b93f0d039ce61296d5aef567",
+        "bytes": 21528781,
+        "selected_epoch": 5,
+        "distribution": "Request trained checkpoint from An; binary not included in Git",
+        "exists_now": false
+      },
+      {
+        "model_id": "C",
+        "relative_path": "results/detector_training/C_run01/best.pt",
+        "sha256": "c9a9a015b6e384a98cd48e6567b1162037889104905fc75545163f8e5cd68d24",
+        "bytes": 165751521,
+        "selected_epoch": 3,
+        "distribution": "Request trained checkpoint from An; binary not included in Git",
+        "exists_now": false
+      }
+    ],
+    "asset_paths": {
+      "TV3/Du_lieu_thu_nghiem": true,
+      "derived/detection/development_v1/manifest.json": false,
+      "weights/pretrained": false,
+      "results/detector_development": false,
+      "results/detector_calibration/run01": false,
+      "TV4/src": false
+    },
+    "unittest": {
+      "passed": 22,
+      "module_import_errors": 9,
+      "assertion_failures": 0,
+      "skipped": 0,
+      "unexecuted_test_methods": 49
+    },
+    "pytest": {
+      "collected": 0,
+      "reason": "No module named pytest",
+      "passed": null,
+      "failed": null,
+      "skipped": null
+    },
+    "tracked_hashes_unchanged": true,
+    "tracked_changed_paths": [],
+    "confirmed_by_user": {
+      "output": "bounding_box",
+      "A": "YOLOv8-n raw",
+      "B": "YOLOv8-n + CLAHE",
+      "C": "Faster R-CNN ResNet-50",
+      "P": "YOLOv8-s + CLAHE + Coordinate Attention",
+      "c_components": [
+        "CLAHE",
+        "Coordinate Attention"
+      ],
+      "primary_metric": "mAP@0.5",
+      "secondary_metrics": [
+        "mAP@0.5:0.95",
+        "Precision",
+        "Recall",
+        "F1"
+      ]
+    },
+    "scope": "Requirement 1 recheck and documentation update only; no P code or data/Evaluation content read",
+    "verified_at": "2026-11-04T16:42:57.792865+07:00",
+    "documentation_version": "1.1",
+    "audit_requirement1_status": "complete_as_repository_and_interface_audit; runtime verification blocked",
+    "resolved": [
+      "bounding-box output",
+      "A/B/C/P model selection",
+      "CLAHE and Coordinate Attention are the P components addressing low contrast",
+      "primary and secondary metric names"
+    ],
+    "runtime_blockers": [
+      "missing fine-tuned A/B/C checkpoint binaries and complete replay artifacts",
+      "Python 3.15 environment lacks detector dependencies and pytest; documented baseline environment is Python 3.13"
+    ],
+    "future_phase_dependencies": [
+      "P01 mechanisms/attention location/E3 protocol and R01",
+      "P02 implementation/checkpoint and An B04 inference integration",
+      "Tien evaluator/runner acceptance and P confidence cutoff",
+      "Dat coordinate convention/stratification and Requirement 2 dataset audit"
+    ],
+    "documentation_links_checked": 19,
+    "git_diff_check_exit_code": 0,
+    "tracked_file_hashes_verified": 72,
+    "logs_sha256": {
+      "pytest_existing.log": "91d02d7cbbf1e5910c909dbc567dfa491e4124096a8aad6c721fbc2a6329c386",
+      "runner_help.log": "a0c496aa8776fd0bb66d43ec064838f396b4e502e4e02f826bb9a468d05ebc8b",
+      "unittest_existing.log": "0556b75d3796ad14472f6108f2160b098d75a9f227576eb7700ec148e0b5cce1"
+    },
+    "recheck_sha256": "538034fc91179dd319d9f7d1a1826b655c0e19f064250486cb69a68c5846dadd"
+  },
+  "environment_setup": {
+    "verified_at": "2026-11-04T16:57:31.676477+07:00",
+    "evidence": "TV3/reports/proposed_method/environment_setup_evidence.json",
+    "runtime_directory": "TV3/results/environment_setup/20261104T164833+0700_environment_setup",
+    "python": "3.13.18",
+    "environment_path": "TV3/.venv",
+    "missing_dependencies_resolved": true,
+    "pytest": {
+      "test_methods_passed": 71,
+      "subtests_passed": 84,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_cases": 155,
+      "source_copy": "TV3/.cache/environment_test_workspace/TV2",
+      "source_file_hashes_verified": 65,
+      "note": "Byte-identical TV2 source/tests/config copied under TV3 before running to keep fixture writes inside TV3."
+    },
+    "remaining_runtime_blocker": "Missing A/B/C checkpoint binaries and complete replay artifacts"
+  },
+  "cleanup": {
+    "at": "2026-11-04T17:01:04.445854+07:00",
+    "reason": "User requested fewer redundant files; remove setup caches and temporary byte-identical test copy, keep runtime and evidence.",
+    "removed_paths": [
+      "TV3/.cache/pip",
+      "TV3/.cache/wheelhouse",
+      "TV3/.cache/uv",
+      "TV3/.cache/environment_test_workspace"
+    ],
+    "bytes_freed": 417406976,
+    "python_runtime_retained": "TV3/.cache/python",
+    "pip_check_exit_code": 0,
+    "python_opencv_torch_import_exit_code": 0,
+    "previous_test_source_copy_retained": false,
+    "original_test_logs_and_hashes_retained": true
+  }
+}

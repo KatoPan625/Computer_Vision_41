@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-04T16:57:31.676477+07:00",
+  "scope": "Environment installation and requirements in TV3 only; no baseline edits, model training/inference or Evaluation contents read",
+  "runtime_directory": "TV3/results/environment_setup/20261104T164833+0700_environment_setup",
+  "environment": {
+    "python": "3.13.18",
+    "executable": "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+    "prefix": "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv",
+    "base_prefix": "/home/khoi/Dự án/Computer_Vision_41/TV3/.cache/python/cpython-3.13.18-linux-x86_64-gnu",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.4",
+      "PyYAML": "6.0.3",
+      "Pygments": "2.21.0",
+      "anyio": "4.16.0",
+      "certifi": "2026.10.23",
+      "charset-normalizer": "3.5.2",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.2.8",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "idna": "3.20",
+      "iniconfig": "2.3.1",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.11.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.3",
+      "nvidia-ml-py": "13.615.71",
+      "opencv-python": "5.0.0.93",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "pip": "26.2.2",
+      "pluggy": "1.7.0",
+      "polars": "2.1.0",
+      "polars-runtime-32": "2.1.0",
+      "psutil": "7.2.2",
+      "pycocotools": "2.0.11",
+      "pyparsing": "3.3.3",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "requests": "2.34.2",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "ultralytics": "8.4.201",
+      "ultralytics-platform": "0.1.102",
+      "ultralytics-thop": "2.2.4",
+      "urllib3": "2.8.0"
+    }
+  },
+  "uv_bootstrap_version": "0.13.7",
+  "requirements_files": {
+    "TV3/requirements.txt": "de8b526d2dad01279197a70af4c3a19760e46cc65b4b346bdec64d1dbd4f4c13",
+    "TV3/requirements-lock-linux-cpu.txt": "53ae78cc0dbc9856f83558db82a2fabcb077fb4c49ffc0243a74ffd0a492899d",
+    "TV3/.python-version": "02e735b3dfe1c32833eb550b7ff8ffa17f5f2bc3fa1e7bae61a8f5a3883ce398"
+  },
+  "locked_distribution_count": 46,
+  "verification_commands": {
+    "env_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+      "YOLO_CONFIG_DIR": "/home/khoi/Dự án/Computer_Vision_41/TV3/.cache/ultralytics",
+      "TORCH_HOME": "/home/khoi/Dự án/Computer_Vision_41/TV3/.cache/torch",
+      "MPLCONFIGDIR": "/home/khoi/Dự án/Computer_Vision_41/TV3/.cache/matplotlib",
+      "YOLO_AUTOINSTALL": "false",
+      "YOLO_OFFLINE": "True",
+      "PIP_CACHE_DIR": "/home/khoi/Dự án/Computer_Vision_41/TV3/.cache/pip"
+    },
+    "commands": [
+      {
+        "name": "pip_check",
+        "argv": [
+          "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+          "-m",
+          "pip",
+          "check"
+        ],
+        "cwd": "/home/khoi/Dự án/Computer_Vision_41",
+        "started_at": "2026-11-04T16:53:50.111867+07:00",
+        "exit_code": 0,
+        "log": "pip_check.log"
+      },
+      {
+        "name": "imports_cpu_nms",
+        "argv": [
+          "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+          "-B",
+          "-c",
+          "import importlib.metadata as m, json, sys\nimport numpy, cv2, torch, torchvision, ultralytics, pycocotools, yaml, pytest, matplotlib\nfrom torchvision.ops import nms\nkeep=nms(torch.tensor([[0.,0.,10.,10.],[0.,0.,10.,10.]]),torch.tensor([.9,.8]),.5)\nassert keep.tolist()==[0], keep\nassert torch.version.cuda is None\nprint(json.dumps({'python':sys.version.split()[0],'executable':sys.executable,'cpu_only':torch.version.cuda is None,'torchvision_nms':'passed','packages':{name:m.version(name) for name in ['numpy','opencv-python','torch','torchvision','ultralytics','pycocotools','PyYAML','pytest','matplotlib']}},indent=2))\n"
+        ],
+        "cwd": "/home/khoi/Dự án/Computer_Vision_41",
+        "started_at": "2026-11-04T16:53:50.339753+07:00",
+        "exit_code": 0,
+        "log": "imports_cpu_nms.log"
+      },
+      {
+        "name": "pytest_existing",
+        "argv": [
+          "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--junitxml",
+          "/home/khoi/Dự án/Computer_Vision_41/TV3/results/environment_setup/20261104T164833+0700_environment_setup/pytest.xml",
+          "tests"
+        ],
+        "cwd": "/home/khoi/Dự án/Computer_Vision_41/TV3/.cache/environment_test_workspace/TV2",
+        "started_at": "2026-11-04T16:53:53.325420+07:00",
+        "exit_code": 0,
+        "log": "pytest_existing.log"
+      },
+      {
+        "name": "runner_help",
+        "argv": [
+          "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+          "-B",
+          "TV2/run_detectors.py",
+          "--help"
+        ],
+        "cwd": "/home/khoi/Dự án/Computer_Vision_41",
+        "started_at": "2026-11-04T16:53:56.967710+07:00",
+        "exit_code": 0,
+        "log": "runner_help.log"
+      },
+      {
+        "name": "report_help",
+        "argv": [
+          "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+          "-B",
+          "TV2/build_detector_report.py",
+          "--help"
+        ],
+        "cwd": "/home/khoi/Dự án/Computer_Vision_41",
+        "started_at": "2026-11-04T16:53:57.131993+07:00",
+        "exit_code": 0,
+        "log": "report_help.log"
+      },
+      {
+        "name": "pip_check_final",
+        "argv": [
+          "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+          "-m",
+          "pip",
+          "check"
+        ],
+        "cwd": "/home/khoi/Dự án/Computer_Vision_41",
+        "exit_code": 0,
+        "log": "pip_check_final.log"
+      },
+      {
+        "name": "requirements_dry_run",
+        "argv": [
+          "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+          "-m",
+          "pip",
+          "install",
+          "--dry-run",
+          "--no-index",
+          "--find-links",
+          "TV3/.cache/wheelhouse",
+          "-r",
+          "TV3/requirements.txt",
+          "--report",
+          "/home/khoi/Dự án/Computer_Vision_41/TV3/results/environment_setup/20261104T164833+0700_environment_setup/requirements_dry_run.json"
+        ],
+        "cwd": "/home/khoi/Dự án/Computer_Vision_41",
+        "exit_code": 0,
+        "log": "requirements_dry_run.log"
+      }
+    ]
+  },
+  "pytest": {
+    "test_methods_passed": 71,
+    "subtests_passed": 84,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_cases": 155,
+    "source_copy": "TV3/.cache/environment_test_workspace/TV2",
+    "source_file_hashes_verified": 65,
+    "note": "Byte-identical TV2 source/tests/config copied under TV3 before running to keep fixture writes inside TV3."
+  },
+  "shared_tracked_file_hashes_verified": 72,
+  "tracked_changed_paths": [],
+  "root_setup_paths_absent": {
+    "requirements.txt": true,
+    ".venv": true,
+    ".cache": true,
+    "results/proposed_method/environment_setup": true
+  },
+  "bootstrap_environment_removed": true,
+  "remaining_blockers": [
+    "A/B/C fine-tuned checkpoints and replay artifacts still missing",
+    "P implementation/checkpoint and B04 inference integration belong to later phases"
+  ],
+  "runtime_sha256": {
+    "imports_cpu_nms.log": "c2caf746bcdb681574f6f3b99e357b5a5d4fcc0d63b7f0e25b56043459aa6e3a",
+    "installation_command.json": "e44181cdaffffd0f293f209eceb2d2a64ea5362b2d249ea209e0a28e3748539a",
+    "pip_check.log": "3e019229732cd45e438554c76b110f13060e74079e1bb2360b21b9bad829f72d",
+    "pip_check_final.log": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+    "pip_freeze.txt": "7198af3d4de8b5c0e464a7165159c0045876b698acee59c75bc7ede9c79d723c",
+    "pip_install_report.json": "eab29644805329727b36feaeaf03b3c12901eb92e1de3c03f84d0d4236d9d1bb",
+    "pip_install_report_tv3.json": "75a1db6aa09ad670fdb102948650911e027af7a4e0a1990ef153e24169d70fa0",
+    "pip_install_tv3.log": "49772e1987aae8239274f1f1a180ce2cfaa0075388ca2e3b3f4ec493f0e6824e",
+    "pytest.xml": "316fdecb53c0562499aad8e48589ababa1d41ecd1c1895c1dd1cbcd362866c2e",
+    "pytest_existing.log": "0c9fd00d127b033d511170c0cd62639e18bb9cf6e7e992056d706462fae8e5c8",
+    "relocation.json": "d5c1fa1f5e56feeb0fff204d5b9bb0223c2c04bed4857498110401f1aa8be6d8",
+    "report_help.log": "292ea85a1aa2e6d6b884744c0a3cddf1d4a8310d67250e3f3ee38ce924b839df",
+    "requirements_dry_run.json": "bbf3fdc8b2cda772b6631ca9121e4bab0424d4c0df5f42734f5aef6b916b7ff6",
+    "requirements_dry_run.log": "793472c4eb00c5f3e3779142fa01433bcd663c37fd4292974261b6dc2af052bf",
+    "runner_help.log": "b5ce9acaf8b3c04a800a688ad8c28f7b8fd0118c286f2ad42e1d55b2a9941c2a",
+    "test_source_copy.json": "a3ca048969b7ef63c994e227b2bb4e431dd5131035417809e609d1a637257ecb",
+    "verification_commands.json": "ddb279ad1f79129c5a2a676ef8ed7eb67fdfa4dae0cb94be7177cd29b0bae709"
+  },
+  "cleanup": {
+    "at": "2026-11-04T17:01:04.445854+07:00",
+    "reason": "User requested fewer redundant files; remove setup caches and temporary byte-identical test copy, keep runtime and evidence.",
+    "removed_paths": [
+      "TV3/.cache/pip",
+      "TV3/.cache/wheelhouse",
+      "TV3/.cache/uv",
+      "TV3/.cache/environment_test_workspace"
+    ],
+    "bytes_freed": 417406976,
+    "python_runtime_retained": "TV3/.cache/python",
+    "pip_check_exit_code": 0,
+    "python_opencv_torch_import_exit_code": 0,
+    "previous_test_source_copy_retained": false,
+    "original_test_logs_and_hashes_retained": true
+  }
+}

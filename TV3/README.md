@@ -297,7 +297,8 @@ Khi cần đóng gói checkout sau thay đổi, xem điều kiện `create/verif
 | P02 | Fine-tune thật 20 epoch, best/last `trained`, strict load/predict | An độc lập nhận B04; Tiến xác nhận evaluator/confidence P |
 | P03 | Ảnh từng bước/tensor/gate/config, toggle, preview từ checkpoint thật | Tiến/Đạt tiếp nhận/nghiệm thu; chưa kết luận cải thiện detection |
 | P04 | Registry biến thể, launcher nhận PConfig, candidate/strict verify | Phụ thuộc P03/M04; Tiến chốt cấu hình/evaluator/cutoff, Đạt/Huy chốt E3/E4; **chưa hoàn tất/khóa cuối** |
-| P05/Q03, E1–E4 | Có đầu vào kỹ thuật/lý thuyết để phối hợp | Chưa ghi nhận nghiệm thu/kết quả chính thức |
+| P05 | Có bản nháp báo cáo, DOCX, sáu slide PPTX, hình và nguồn tại [gói P05](deliverables/p05/README.md) | Bàn giao biên tập được; chờ P04/M04/B04 và số liệu tác giả xác nhận để nghiệm thu cuối |
+| Q03, E1–E4 | Có đầu vào kỹ thuật/lý thuyết để phối hợp | Chưa ghi nhận nghiệm thu/kết quả chính thức |
 
 [Snapshot Sheet ngày 08/11](reports/proposed_method/p04_sheet_snapshot_20261108.json) ghi P03 `Đang làm`, M03/M04/R02/P04 `Chưa bắt đầu`, B04 `Đang vướng`, các ô duyệt FALSE. Đây là mốc quan sát đã lưu, không phải đọc Sheet mới trong lượt dọn; source/test không thay nghiệm thu nhóm.
 

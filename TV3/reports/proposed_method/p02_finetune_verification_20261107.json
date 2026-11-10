@@ -1,0 +1,373 @@
+{
+  "created_at": "2026-11-07T18:59:15.962900+07:00",
+  "status": "PASS_TRAINED_DEVELOPMENT",
+  "run": "TV3/results/p02_finetune/20261107T184550+0700",
+  "pretrained": {
+    "model": "YOLOv8-s COCO80",
+    "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8s.pt",
+    "asset_release": "v8.4.0",
+    "downloaded_at": "2026-11-07T18:38:37.121818+07:00",
+    "local_path": "TV3/weights/pretrained/yolov8s-v8.4.0.pt",
+    "bytes": 22588772,
+    "sha256": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a",
+    "ultralytics_runtime": "8.4.201",
+    "source_checkpoint_version": "8.0.0.dev0",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "transfer": {
+      "transferred_tensors": 349,
+      "skipped_classifier_keys": [
+        "model.23.cv3.0.2.weight",
+        "model.23.cv3.0.2.bias",
+        "model.23.cv3.1.2.weight",
+        "model.23.cv3.1.2.bias",
+        "model.23.cv3.2.2.weight",
+        "model.23.cv3.2.2.bias"
+      ],
+      "transferred_exact": true,
+      "ca_unchanged": true,
+      "source_checkpoint_version": "8.0.0.dev0",
+      "source_url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8s.pt",
+      "sha256": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a",
+      "license": "AGPL-3.0",
+      "license_url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE"
+    }
+  },
+  "training": {
+    "status": "trained_development",
+    "epochs_completed": 20,
+    "optimizer_steps": 240,
+    "effective_threads": 4,
+    "ca_parameter_updates": {
+      "conv1.weight": true,
+      "conv1.bias": true,
+      "bn1.weight": true,
+      "bn1.bias": true,
+      "conv_h.weight": true,
+      "conv_h.bias": true,
+      "conv_w.weight": true,
+      "conv_w.bias": true
+    },
+    "ca_updated": true,
+    "source_inputs_unchanged": true,
+    "best_epoch": 20,
+    "best_checkpoint": "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p02_finetune/20261107T184550+0700/training/best.pt",
+    "last_checkpoint": "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p02_finetune/20261107T184550+0700/training/last.pt",
+    "best_sha256": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+    "last_sha256": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+    "checkpoint_reload_predict_equal": true,
+    "best_validation_ap50_diagnostic": 0.23004002527912368,
+    "official_metrics": false,
+    "evaluation_content_read": false,
+    "prediction_check_ids": [
+      "Japan_000070",
+      "Japan_000087",
+      "Japan_000345"
+    ]
+  },
+  "epoch1": {
+    "epoch": 1,
+    "train_loss": {
+      "box_loss": 2.8087902069091797,
+      "cls_loss": 6.065304279327393,
+      "dfl_loss": 2.8792998790740967
+    },
+    "validation_ap50_diagnostic": 0.0,
+    "validation_ap50_95_diagnostic": 0.0,
+    "optimizer_steps": 12,
+    "ema_updates": 12,
+    "learning_rates": [
+      0.00030555555555555555,
+      0.00030555555555555555,
+      0.06975
+    ],
+    "selected": true,
+    "elapsed_seconds": 24.6931316830005
+  },
+  "epoch20": {
+    "epoch": 20,
+    "train_loss": {
+      "box_loss": 1.3300471305847168,
+      "cls_loss": 1.9463759660720825,
+      "dfl_loss": 1.7072862386703491
+    },
+    "validation_ap50_diagnostic": 0.23004002527912368,
+    "validation_ap50_95_diagnostic": 0.07376989978633122,
+    "optimizer_steps": 240,
+    "ema_updates": 240,
+    "learning_rates": [
+      0.00014500000000000006,
+      0.00014500000000000006,
+      0.00014500000000000006
+    ],
+    "selected": true,
+    "elapsed_seconds": 583.7964867999999
+  },
+  "checkpoint_verification": {
+    "checkpoints": [
+      {
+        "file": "TV3/results/p02_finetune/20261107T184550+0700/training/best.pt",
+        "bytes": 44774115,
+        "sha256": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+        "status": "trained",
+        "strict_load": true,
+        "finite": true,
+        "architecture_verified": true,
+        "images": [
+          {
+            "image_id": "Japan_000070",
+            "shape": [
+              600,
+              600,
+              3
+            ],
+            "count": 49,
+            "class_ids_observed": [
+              0,
+              1,
+              2
+            ],
+            "repeat_equal": true
+          },
+          {
+            "image_id": "Japan_000087",
+            "shape": [
+              1024,
+              1024,
+              3
+            ],
+            "count": 22,
+            "class_ids_observed": [
+              2
+            ],
+            "repeat_equal": true
+          },
+          {
+            "image_id": "Japan_000345",
+            "shape": [
+              600,
+              600,
+              3
+            ],
+            "count": 23,
+            "class_ids_observed": [
+              0,
+              1,
+              2
+            ],
+            "repeat_equal": true
+          }
+        ]
+      },
+      {
+        "file": "TV3/results/p02_finetune/20261107T184550+0700/training/last.pt",
+        "bytes": 44774115,
+        "sha256": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+        "status": "trained",
+        "strict_load": true,
+        "finite": true,
+        "architecture_verified": true,
+        "images": [
+          {
+            "image_id": "Japan_000070",
+            "shape": [
+              600,
+              600,
+              3
+            ],
+            "count": 49,
+            "class_ids_observed": [
+              0,
+              1,
+              2
+            ],
+            "repeat_equal": true
+          },
+          {
+            "image_id": "Japan_000087",
+            "shape": [
+              1024,
+              1024,
+              3
+            ],
+            "count": 22,
+            "class_ids_observed": [
+              2
+            ],
+            "repeat_equal": true
+          },
+          {
+            "image_id": "Japan_000345",
+            "shape": [
+              600,
+              600,
+              3
+            ],
+            "count": 23,
+            "class_ids_observed": [
+              0,
+              1,
+              2
+            ],
+            "repeat_equal": true
+          }
+        ]
+      }
+    ],
+    "source_fingerprints_match": true,
+    "manifest_unchanged": true,
+    "p01_unchanged": true,
+    "outside_tv3_files_checked": 79,
+    "outside_tv3_changed": [],
+    "history_epochs": 20,
+    "optimizer_steps": 240,
+    "effective_threads": 4,
+    "official_metrics": false
+  },
+  "tests": {
+    "passed": 89,
+    "failed": 0,
+    "skipped": 0,
+    "deselected": 0
+  },
+  "checks": [
+    {
+      "name": "full_tv3",
+      "argv": [
+        "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p02_finetune/20261107T184550+0700/pytest",
+        "TV3/tests"
+      ],
+      "returncode": 0,
+      "seconds": 20.44,
+      "log": "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p02_finetune/20261107T184550+0700/full_tv3.log",
+      "stdout_tail": "........................................................................ [ 80%]\n.................                                                        [100%]\n89 passed in 19.38s\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "pip_check",
+      "argv": [
+        "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+        "-B",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "returncode": 0,
+      "seconds": 0.2,
+      "log": "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p02_finetune/20261107T184550+0700/pip_check.log",
+      "stdout_tail": "No broken requirements found.\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "train_help",
+      "argv": [
+        "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+        "-B",
+        "TV3/scripts/proposed_method/finetune_p.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "seconds": 1.38,
+      "log": "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p02_finetune/20261107T184550+0700/train_help.log",
+      "stdout_tail": "usage: finetune_p.py [-h] --data DATA --pretrained PRETRAINED --output OUTPUT\n                     [--epochs EPOCHS] [--imgsz IMGSZ] [--batch BATCH]\n                     [--seed SEED]\n\nFine-tune P bằng PTrainer hiện có, Development45/18; không chạy E1–E4.\n\noptions:\n  -h, --help            show this help message and exit\n  --data DATA\n  --pretrained PRETRAINED\n  --output OUTPUT\n  --epochs EPOCHS\n  --imgsz IMGSZ\n  --batch BATCH\n  --seed SEED\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "trained_preview",
+      "argv": [
+        "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/bin/python",
+        "-B",
+        "TV3/scripts/proposed_method/export_p03.py",
+        "--data",
+        "TV3/derived/p02_development_v1",
+        "--output",
+        "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p02_finetune/20261107T184550+0700/trained_preview",
+        "--image-ids",
+        "Japan_000070",
+        "Japan_000087",
+        "Japan_000345",
+        "--checkpoint",
+        "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p02_finetune/20261107T184550+0700/training/best.pt"
+      ],
+      "returncode": 0,
+      "seconds": 5.43,
+      "log": "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p02_finetune/20261107T184550+0700/trained_preview.log",
+      "stdout_tail": "Overriding model.yaml nc=80 with nc=3\n{\"status\": \"trained\", \"images\": 3, \"model_stages_status\": \"PASS_TECHNICAL\", \"accuracy_metrics_computed\": false}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "source_during_training_sha256": {
+    "TV3/scripts/proposed_method/finetune_p.py": "458d2be51a6ccacec83cbc2b9248c0aa44d4cc78ede0de38150a368c2f9a67d3",
+    "TV3/src/proposed_method/attention.py": "bb0c69c4a110c2e84348212f453400d3ec2dd73dfe74392dab7f4b0e3eea7dcf",
+    "TV3/src/proposed_method/detector.py": "9f9c902d853e9e75b5b6330d5dee873c3c8553bfc565bd4887232329899b7353",
+    "TV3/src/proposed_method/inspection.py": "8b32b6d1f37631be904350ce75e467716ac41123d77590079106ccd1fc64f505",
+    "TV3/src/proposed_method/preprocessing.py": "768cb50c2dcf705c16e05cfe9f10215e01b7e7cc3b4ce728bce5c6f7d077f36f",
+    "TV3/src/proposed_method/training.py": "f9ddcafcec2258ff3ea1b4e7968b55f47e526686d669d80a16e2b6fd95f17195",
+    "TV2/src/detector_metrics.py": "c0a3562defa9aade3febf4731de8b477b8d27398e7f298b6926e9be00dd94ab4",
+    "TV2/src/dataset.py": "e12f2f5fbafaaedbdfdb5521ba34185d643d591f12e0e2b36107392cbe7a2033"
+  },
+  "manifest_sha256": "cca26311608a6ea13274af90314a4e812b82d48b607515ad5a3b88db7c930728",
+  "p01_sha256": "29a9ba3aa80a88a88c00c0a90c84c02133024edb53ede6d86931d077fa2fd6fc",
+  "logs_sha256": {
+    "TV3/results/p02_finetune/20261107T184550+0700/training.log": "55caeb3e947f077bfcbc7bad04c92b3998ca7ccac7e0ab3981488002d61c8cac",
+    "TV3/results/p02_finetune/20261107T184550+0700/training/history.jsonl": "cacf6288b5501f59bac77fa5aec6f49dd68f3dcba30f307d5f6dac28854dd899",
+    "TV3/results/p02_finetune/20261107T184550+0700/training/training_config.json": "907cd8bbd42854f3cf8d790c20dd27eaa48cd7f864f654662dbc0527d28696af",
+    "TV3/results/p02_finetune/20261107T184550+0700/training/resolved_trainer_args.json": "8c70ef6ae49aad2a386cffb8b48ee254173f50b3adf5c38639e787b8422fec91",
+    "TV3/results/p02_finetune/20261107T184550+0700/training/dataset_manifest.json": "cca26311608a6ea13274af90314a4e812b82d48b607515ad5a3b88db7c930728",
+    "TV3/results/p02_finetune/20261107T184550+0700/training/training_result.json": "2ed20edc7b6ee93ed3977a086b1012892c1a765fbf28227df07f6ee683ad82d5",
+    "TV3/results/p02_finetune/20261107T184550+0700/checkpoint_verification.json": "c98093d4b9df4c5790f575f98896c73d6ca4eb4a35ab3eda53f7eb6a3a683c21",
+    "TV3/results/p02_finetune/20261107T184550+0700/full_tv3.log": "06d25d8a9dcb2563262b7ab3b7a767aab2cdbfb464dd35ce33a3037348b3e7e8",
+    "TV3/results/p02_finetune/20261107T184550+0700/pip_check.log": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+    "TV3/results/p02_finetune/20261107T184550+0700/train_help.log": "c733bd1c5f5454e561304b3099101dd064bd790ba7dfafe91ce365ae20df1a32",
+    "TV3/results/p02_finetune/20261107T184550+0700/trained_preview.log": "e1d991e6cf2083870999ed9913be2ce88525a4c9389065efd80b58e358f07ee8"
+  },
+  "files_created_this_training_task": [
+    "TV3/scripts/proposed_method/finetune_p.py",
+    "TV3/tests/proposed_method/test_finetune_p.py",
+    "TV3/docs/proposed_method/P02_finetune_plan.md",
+    "TV3/reports/proposed_method/p_pretrained_source_20261107.json",
+    "TV3/reports/proposed_method/P02_finetune_20261107.md",
+    "TV3/reports/proposed_method/p02_finetune_verification_20261107.json"
+  ],
+  "files_modified_this_training_task": [
+    "TV3/README.md",
+    "TV3/configs/p_finetune_requirements.json"
+  ],
+  "final_files_sha256": {
+    "TV3/scripts/proposed_method/finetune_p.py": "458d2be51a6ccacec83cbc2b9248c0aa44d4cc78ede0de38150a368c2f9a67d3",
+    "TV3/tests/proposed_method/test_finetune_p.py": "d048159701949c7484971d37e5d0c69d588b079176986824e8e38b7d6e2e381b",
+    "TV3/docs/proposed_method/P02_finetune_plan.md": "89bb398c5e316481e24c7c7d03d203c3ecc2c6305f4acee8b10bf8d4a50c0d53",
+    "TV3/reports/proposed_method/p_pretrained_source_20261107.json": "1190155da6df29ff273480b9ce672054f7794a2a1c16616a43bcb5e42623b14c",
+    "TV3/reports/proposed_method/P02_finetune_20261107.md": "05883db2d2b9448134eefee191ee0403309b13fd7293ca95883ed2f1bb4f7e16",
+    "TV3/README.md": "c02f9ed3a8ec2326b010f1011f5bbf45db59c8d486a5ca435d4b79a787b44d8c",
+    "TV3/configs/p_finetune_requirements.json": "8c75b613fb16b8d9854182c8db01952191149a6008097646dee385a6b48a67a4"
+  },
+  "source_modules_changed_for_training": [],
+  "review": {
+    "critical": 0,
+    "important_unresolved": 0,
+    "cpu_threads_issue": "RED reproduced7threads, fixed explicit4 after constructor and asserted each optimizer step/validation; new full run20epochs",
+    "ca_parameters": "8/8 actual named_parameters changed, not just BN buffers",
+    "optional_augmentation": "explicit empty augmentations list"
+  },
+  "aborted_partial_run": {
+    "path": "TV3/results/p02_finetune/20261107T183835+0700",
+    "reason": "CPU thread constructor reset contradicted requested4; stopped after10epochs; artifacts kept; not final handoff"
+  },
+  "official_metrics": false,
+  "evaluation_content_read": false,
+  "cache63_complete_exported": false,
+  "remaining": [
+    "An independently integrates/accepts B04",
+    "Tien confirms evaluator/confidence; validation diagnostics are not official/independent metrics",
+    "Native optimizer resume, clean install and GPU remain unverified"
+  ]
+}

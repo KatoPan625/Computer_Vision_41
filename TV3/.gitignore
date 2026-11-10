@@ -36,6 +36,14 @@ htmlcov/
 /*.tar.gz
 /*.tgz
 
+# Chỉ giữ sản phẩm bàn giao cuối; scratch và gói weights chia sẻ riêng
+/deliverables/**/_build/
+/deliverables/**/_qa/
+/deliverables/**/artifact_validation.json
+/deliverables/**/document_sources.json
+/deliverables/**/*.zip
+/deliverables/**/*.zip.sha256
+
 # Output đóng gói Python; requirements/lock và source vẫn được theo dõi
 /build/
 /dist/
@@ -70,3 +78,25 @@ Thumbs.db
 
 # Giữ src/, tests/, configs/, docs/, reports/, requirements và đề gốc trong Git.
 # Không ignore toàn bộ JSON/CSV/PNG/PDF vì có thể là tài liệu/minh chứng cần bàn giao.
+
+# Ngoại lệ duy nhất: checkpoint P02 đã được Khôi chỉ định đưa lên Git.
+# Mở từng thư mục cha rồi chặn mọi sibling; các weights/output khác vẫn bị ignore.
+!/results/
+/results/*
+!/results/p02_finetune/
+/results/p02_finetune/*
+!/results/p02_finetune/20261107T184550+0700/
+/results/p02_finetune/20261107T184550+0700/*
+!/results/p02_finetune/20261107T184550+0700/training/
+/results/p02_finetune/20261107T184550+0700/training/*
+!/results/p02_finetune/20261107T184550+0700/training/best.pt
+
+# Chỉ mở hai JSON đầu vào calibration; chặn mọi run và output khác.
+!/results/checkpoint_handoff/
+/results/checkpoint_handoff/*
+!/results/checkpoint_handoff/20261109T172309231651+0700/
+/results/checkpoint_handoff/20261109T172309231651+0700/*
+!/results/checkpoint_handoff/20261109T172309231651+0700/predictions_full_validation18.json
+!/results/checkpoint_handoff/20261109T172309231651+0700/calibration_input_provenance.json
+
+/Codex_Dac_ta_Khoi_CV41.md

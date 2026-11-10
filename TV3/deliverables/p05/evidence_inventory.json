@@ -1,0 +1,240 @@
+{
+  "checked_date": "2026-11-09",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "status": "P05_VERIFIED_DRAFT_PENDING_P04",
+  "training_run_id": "20261107T184550+0700",
+  "preview_created_at": "2026-11-08T15:07:38.540202+07:00",
+  "preview_status": "trained",
+  "preview_split": "Development",
+  "preprocessing_implementation": "tv3-numpy-clahe-v1",
+  "preview_metadata_path": "TV3/.cache/acceptance_fc1p4xis/development_check/p03_preview/metadata.json",
+  "preview_metadata_sha256": "8cd75f0cbef506de10aa6e1607e0fcb83f0188fbc6496286f4c8d21643d87c03",
+  "config": {
+    "clip_limit": 2.0,
+    "tile_grid_size": [
+      8,
+      8
+    ],
+    "reduction": 8,
+    "imgsz": 640,
+    "enable_c_block": true,
+    "enable_clahe": true,
+    "enable_ca": true
+  },
+  "images": [
+    {
+      "image_id": "Japan_000070",
+      "partition": "val",
+      "stage": "raw_bgr",
+      "original_shape": [
+        600,
+        600,
+        3
+      ],
+      "source_preview": "TV3/.cache/acceptance_fc1p4xis/development_check/p03_preview/Japan_000070/raw_bgr.png",
+      "p05_asset": "TV3/deliverables/p05/assets/Japan_000070_raw_bgr.png",
+      "sha256": "56249418b17625499d0eac44b3d8eef7f3adcb5c6bb0afd696cd653e6c3dabe8",
+      "display": {
+        "lab": "Lab arrays in NPZ, not RGB images; L PNG uses original uint8 values",
+        "feature": {
+          "operation": "mean(abs(feature), channel); shared linear scale for pre/post",
+          "min": 0.0,
+          "max": 0.740967869758606,
+          "meaning": "feature preview, not restored road image"
+        },
+        "gate": "channel mean; fixed [0,1] -> [0,255]; OFF has no gate"
+      }
+    },
+    {
+      "image_id": "Japan_000070",
+      "partition": "val",
+      "stage": "output_bgr",
+      "original_shape": [
+        600,
+        600,
+        3
+      ],
+      "source_preview": "TV3/.cache/acceptance_fc1p4xis/development_check/p03_preview/Japan_000070/output_bgr.png",
+      "p05_asset": "TV3/deliverables/p05/assets/Japan_000070_output_bgr.png",
+      "sha256": "fa17ce4df2e66d12a84d06ce3594ac00483d18f7df6fce8eabdc7fc60099f70b",
+      "display": {
+        "lab": "Lab arrays in NPZ, not RGB images; L PNG uses original uint8 values",
+        "feature": {
+          "operation": "mean(abs(feature), channel); shared linear scale for pre/post",
+          "min": 0.0,
+          "max": 0.740967869758606,
+          "meaning": "feature preview, not restored road image"
+        },
+        "gate": "channel mean; fixed [0,1] -> [0,255]; OFF has no gate"
+      }
+    },
+    {
+      "image_id": "Japan_000087",
+      "partition": "train",
+      "stage": "l_before",
+      "original_shape": [
+        1024,
+        1024,
+        3
+      ],
+      "source_preview": "TV3/.cache/acceptance_fc1p4xis/development_check/p03_preview/Japan_000087/l_before.png",
+      "p05_asset": "TV3/deliverables/p05/assets/Japan_000087_l_before.png",
+      "sha256": "fd2a395b7fdb51755a5c1c287451c35e2b48e1e559701afea0f5e0c13281cccc",
+      "display": {
+        "lab": "Lab arrays in NPZ, not RGB images; L PNG uses original uint8 values",
+        "feature": {
+          "operation": "mean(abs(feature), channel); shared linear scale for pre/post",
+          "min": 0.0,
+          "max": 0.45056864619255066,
+          "meaning": "feature preview, not restored road image"
+        },
+        "gate": "channel mean; fixed [0,1] -> [0,255]; OFF has no gate"
+      }
+    },
+    {
+      "image_id": "Japan_000087",
+      "partition": "train",
+      "stage": "l_after",
+      "original_shape": [
+        1024,
+        1024,
+        3
+      ],
+      "source_preview": "TV3/.cache/acceptance_fc1p4xis/development_check/p03_preview/Japan_000087/l_after.png",
+      "p05_asset": "TV3/deliverables/p05/assets/Japan_000087_l_after.png",
+      "sha256": "ce1557d9d0307831fc650b9309586ec541dbaafb2b7e544ba85f75df395d3ed8",
+      "display": {
+        "lab": "Lab arrays in NPZ, not RGB images; L PNG uses original uint8 values",
+        "feature": {
+          "operation": "mean(abs(feature), channel); shared linear scale for pre/post",
+          "min": 0.0,
+          "max": 0.45056864619255066,
+          "meaning": "feature preview, not restored road image"
+        },
+        "gate": "channel mean; fixed [0,1] -> [0,255]; OFF has no gate"
+      }
+    },
+    {
+      "image_id": "Japan_000345",
+      "partition": "val",
+      "stage": "raw_bgr",
+      "original_shape": [
+        600,
+        600,
+        3
+      ],
+      "source_preview": "TV3/.cache/acceptance_fc1p4xis/development_check/p03_preview/Japan_000345/raw_bgr.png",
+      "p05_asset": "TV3/deliverables/p05/assets/Japan_000345_raw_bgr.png",
+      "sha256": "fc3d65589811dc329ca260b8bd0e27d0dda98269a21c9c40db983fd5334f5305",
+      "display": {
+        "lab": "Lab arrays in NPZ, not RGB images; L PNG uses original uint8 values",
+        "feature": {
+          "operation": "mean(abs(feature), channel); shared linear scale for pre/post",
+          "min": 0.0,
+          "max": 0.6510775089263916,
+          "meaning": "feature preview, not restored road image"
+        },
+        "gate": "channel mean; fixed [0,1] -> [0,255]; OFF has no gate"
+      }
+    },
+    {
+      "image_id": "Japan_000345",
+      "partition": "val",
+      "stage": "output_bgr",
+      "original_shape": [
+        600,
+        600,
+        3
+      ],
+      "source_preview": "TV3/.cache/acceptance_fc1p4xis/development_check/p03_preview/Japan_000345/output_bgr.png",
+      "p05_asset": "TV3/deliverables/p05/assets/Japan_000345_output_bgr.png",
+      "sha256": "11be40ab8317a55dd286580b2801728a87d7680877087222aa8d7690c51a43b1",
+      "display": {
+        "lab": "Lab arrays in NPZ, not RGB images; L PNG uses original uint8 values",
+        "feature": {
+          "operation": "mean(abs(feature), channel); shared linear scale for pre/post",
+          "min": 0.0,
+          "max": 0.6510775089263916,
+          "meaning": "feature preview, not restored road image"
+        },
+        "gate": "channel mean; fixed [0,1] -> [0,255]; OFF has no gate"
+      }
+    },
+    {
+      "image_id": "Japan_000345",
+      "partition": "val",
+      "stage": "p3_before_ca",
+      "original_shape": [
+        600,
+        600,
+        3
+      ],
+      "source_preview": "TV3/.cache/acceptance_fc1p4xis/development_check/p03_preview/Japan_000345/p3_before_ca.png",
+      "p05_asset": "TV3/deliverables/p05/assets/Japan_000345_p3_before_ca.png",
+      "sha256": "9873478079531427600da440a6bdec8abe8854e8e0633722139c402b38aec7e0",
+      "display": {
+        "lab": "Lab arrays in NPZ, not RGB images; L PNG uses original uint8 values",
+        "feature": {
+          "operation": "mean(abs(feature), channel); shared linear scale for pre/post",
+          "min": 0.0,
+          "max": 0.6510775089263916,
+          "meaning": "feature preview, not restored road image"
+        },
+        "gate": "channel mean; fixed [0,1] -> [0,255]; OFF has no gate"
+      }
+    },
+    {
+      "image_id": "Japan_000345",
+      "partition": "val",
+      "stage": "p3_after_ca",
+      "original_shape": [
+        600,
+        600,
+        3
+      ],
+      "source_preview": "TV3/.cache/acceptance_fc1p4xis/development_check/p03_preview/Japan_000345/p3_after_ca.png",
+      "p05_asset": "TV3/deliverables/p05/assets/Japan_000345_p3_after_ca.png",
+      "sha256": "b5cfd8a663b448aa183d6fe58366da84892d86c7366b3b4630bdb94af9a1068f",
+      "display": {
+        "lab": "Lab arrays in NPZ, not RGB images; L PNG uses original uint8 values",
+        "feature": {
+          "operation": "mean(abs(feature), channel); shared linear scale for pre/post",
+          "min": 0.0,
+          "max": 0.6510775089263916,
+          "meaning": "feature preview, not restored road image"
+        },
+        "gate": "channel mean; fixed [0,1] -> [0,255]; OFF has no gate"
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "path": "TV3/results/p02_finetune/20261107T184550+0700/training/best.pt",
+      "bytes": 44774115,
+      "sha256": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+      "check": "bytes only; no model loading in P05"
+    },
+    {
+      "path": "TV3/results/p02_finetune/20261107T184550+0700/training/last.pt",
+      "bytes": 44774115,
+      "sha256": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+      "check": "bytes only; no model loading in P05"
+    }
+  ],
+  "production_source_sha256": {
+    "TV3/src/proposed_method/attention.py": "bb0c69c4a110c2e84348212f453400d3ec2dd73dfe74392dab7f4b0e3eea7dcf",
+    "TV3/src/proposed_method/detector.py": "9f9c902d853e9e75b5b6330d5dee873c3c8553bfc565bd4887232329899b7353",
+    "TV3/src/proposed_method/preprocessing.py": "e51e48cdeef1418d4becd4332fec6c4551269d1e2cf882c08133b8ad149ca824",
+    "TV3/src/proposed_method/training.py": "4ac39039b84641775f1a2ed4c051ea5e1e5b089e15e221cc664df8acbeb7d6bb",
+    "TV3/src/proposed_method/clahe.py": "d7e2e451f1c1926190c09bdcd0e133e7411a3fcc00e6aad47c6d1f49c86bafa1",
+    "TV3/src/proposed_method/dataset_guard.py": "142b94ce26e05b7d4ceb76a64bc9efa76e3f9f53b40014f0f65549736dca5557",
+    "TV3/src/proposed_method/inspection.py": "8b32b6d1f37631be904350ce75e467716ac41123d77590079106ccd1fc64f505"
+  },
+  "historical_train_preprocessing": "OpenCV CLAHE; current source is NumPy; do not rewrite provenance",
+  "p05_ran_training": false,
+  "p05_ran_inference": false,
+  "p05_ran_evaluation": false,
+  "p05_read_dataset_or_derived_image_bytes": false,
+  "copied_dataset": false,
+  "notes": "Only 8 existing rendered P03 PNGs copied byte-identically as publication figures. No raw/derived dataset files or checkpoint copied."
+}
