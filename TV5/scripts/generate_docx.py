@@ -190,15 +190,15 @@ def generate_compact_academic_doc():
     add_heading_1(doc, "2. Khảo Sát Chuyên Sâu Các Công Trình Nghiên Cứu Tiêu Biểu")
     
     # 2.1 Oliveira
-    add_heading_2(doc, "2.1. Phân đoạn vết nứt bằng ngưỡng động cục bộ (Oliveira & Correia, 2013 [1])")
-    add_p(doc, "Hệ thống chia ảnh thành các khối không chồng lấp, tính entropy và độ lệch chuẩn cục bộ để xác định vùng nghi ngờ nứt; sau đó áp dụng ngưỡng động kết hợp toán tử hình thái học (closing/thinning) để nối vết nứt.", bold_prefix="• Cơ chế: ")
-    add_p(doc, "Khi tương phản thấp (|μ_c - μ_b| → 0), biểu đồ histogram khối chuyển thành đơn đỉnh, thuật toán chọn sai ngưỡng cắt gây đứt gãy nứt hoặc nhận nhầm hạt đá sẫm màu thành vết nứt (False Positives cao).", bold_prefix="• Giới hạn khi gặp C thấp: ")
+    add_heading_2(doc, "2.1. Phân loại khối và đặc trưng hóa vết nứt (Oliveira & Correia, IEEE T-ITS 2013 [1])")
+    add_p(doc, "Hệ thống chia ảnh thành các khối không chồng lấp, phân loại khối nghi ngờ dựa trên thống kê cường độ sáng cục bộ và phân tích thành phần liên thông để trích xuất hình học vết nứt (kế thừa nền tảng phân ngưỡng động và entropy từ công trình EUSIPCO 2009 của cùng nhóm tác giả).", bold_prefix="• Cơ chế: ")
+    add_p(doc, "Khi tương phản thấp (|μ_c - μ_b| → 0), phân bố histogram khối chuyển thành đơn đỉnh, thuật toán phân loại và ngưỡng cắt cục bộ bị nhiễu gây đứt gãy vết nứt hoặc nhận nhầm hạt đá sẫm màu thành vết nứt (False Positives cao).", bold_prefix="• Giới hạn khi gặp C thấp: ")
     add_p(doc, "Kế thừa nguyên lý thích ứng cục bộ (Local Adaptation). Nhóm hiện thực hóa qua thuật toán CLAHE trên lưới ô 8 × 8.", bold_prefix="• Nhóm kế thừa: ")
     add_p(doc, "Không dùng ngưỡng cứng hay phân đoạn điểm ảnh; nhóm dùng mô hình học sâu trích xuất đặc trưng đa tầng để dự đoán trực tiếp Bounding Box (D00, D10, D20).", bold_prefix="• Nhóm làm khác: ")
     
     # 2.2 Arya & Maeda
     add_heading_2(doc, "2.2. Benchmark phát hiện hư hại mặt đường thực tế (Arya et al., 2020 [2]; Maeda et al., 2018 [3])")
-    add_p(doc, "Xây dựng tập dữ liệu quy mô lớn RDD từ camera hành trình thực tế và huấn luyện các mô hình Object Detection tiêu chuẩn (Faster R-CNN, SSD, YOLOv3/v4) trực tiếp trên ảnh RGB thô.", bold_prefix="• Cơ chế: ")
+    add_p(doc, "Xây dựng tập dữ liệu quy mô lớn RDD từ camera hành trình thực tế và huấn luyện các mô hình Object Detection tiêu chuẩn (Faster R-CNN, SSD, YOLOv3/v4) trực tiếp trên ảnh RGB thô để phát hiện các nhóm tổn thất: D00 (nứt dọc), D10 (nứt ngang), D20 (nứt lưới) và D40 (ổ gà; tách biệt rõ ràng với hư hại mờ vạch kẻ đường D43/D44).", bold_prefix="• Cơ chế: ")
     add_p(doc, "Các detector chuẩn thiết kế cho vật thể thông thường có biên rõ. Vết nứt là dạng dải mảnh; khi ảnh mờ hoặc tương phản kém, downsampling ở backbone làm tiêu biến đặc trưng biên, dẫn đến tụt mAP trên tập ảnh khó.", bold_prefix="• Giới hạn khi gặp C thấp: ")
     add_p(doc, "Kế thừa trọn vẹn định dạng dữ liệu chuẩn RDD (3 lớp nứt: D00 nứt dọc, D10 nứt ngang, D20 nứt lưới) cùng giao thức đánh giá COCO mAP.", bold_prefix="• Nhóm kế thừa: ")
     add_p(doc, "Arya et al. chỉ huấn luyện trên ảnh thô. Nhóm 41 can thiệp 2 pha: (1) Tiền xử lý CLAHE trên kênh chói L (không gian LAB); (2) Cấy khối Coordinate Attention tại tầng P3 để bảo tồn đặc trưng vết nứt mảnh.", bold_prefix="• Nhóm làm khác: ")

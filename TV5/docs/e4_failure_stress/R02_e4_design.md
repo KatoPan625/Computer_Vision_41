@@ -65,16 +65,12 @@ Giả sử tại một vùng lân cận cục bộ chứa vết nứt, mức sá
 \]
 Sau phép nén với hệ số $\alpha$, độ chênh lệch mức sáng lý thuyết là $\Delta L_\alpha = \alpha \cdot \Delta L_0$.
 
-Tuy nhiên, trong miền biểu diễn số nguyên 8-bit ($uint8 \in [0, 255]$), phép lượng tử hóa $\text{round}(\cdot)$ sẽ tạo ra hiệu ứng **nhập mức sáng (intensity merge)**:
-* Khi $\alpha \cdot \Delta L_0 < 0.5$, khoảng chênh lệch sau làm tròn sẽ bằng $0$:
-  \[
-  \text{round}(L_\alpha(c)) - \text{round}(L_\alpha(b)) = 0
-  \]
+Tuy nhiên, trong miền biểu diễn số nguyên 8-bit ($uint8 \in [0, 255]$), khi hệ số co nén $\alpha$ giảm sâu khiến độ chênh trung bình $\Delta L_\alpha = \alpha \cdot \Delta L_0$ suy giảm về dưới 1 mức lượng tử hóa (1 LSB), khoảng cách phân bố mức xám giữa tập hợp pixel vết nứt và nền xung quanh bị thu hẹp đáng kể so với phương sai tự nhiên do nhiễu hạt cốt liệu ($\sigma_{texture}$). Khi đó, mức độ chồng lấn phân bố (distribution overlap) tăng vọt, phần lớn các pixel vết nứt sau làm tròn $\text{round}(\cdot)$ sẽ rơi vào cùng các bin lượng tử hóa của nền lân cận, xóa mờ ranh giới vi sai:
 * **Hậu quả dây chuyền lên Pipeline của $P$:**
-  1. **Khối CLAHE:** Thuật toán CLAHE hoạt động dựa trên việc tính lược đồ phân bố mức xám cục bộ (local histogram) và ánh xạ qua hàm phân phối tích lũy (CDF). Khi các pixel vết nứt bị nhập cùng mã số nguyên với pixel nền lân cận, không tồn tại bất kỳ phép ánh xạ đơn điệu nào có thể tách rời hai điểm ảnh có cùng giá trị đầu vào. CLAHE mất hoàn toàn khả năng tăng tương phản tại vị trí này.
-  2. **Khối Coordinate Attention (CA):** Hai vector tích lũy định hướng $z^h$ và $z^w$ của CA phụ thuộc vào sự sai khác cường độ kích hoạt đặc trưng của nứt so với nền. Khi tín hiệu gốc trên ảnh đã biến mất, đầu vào của tầng tích chập không có sự phân hóa $\to$ các trọng số attention $g^h, g^w \to 0.5$ (đồng đều trên toàn bộ không gian), cơ chế tập trung hướng bị vô hiệu hóa.
+  1. **Khối CLAHE:** Thuật toán CLAHE hoạt động dựa trên việc tính lược đồ phân bố mức xám cục bộ (local histogram) và ánh xạ qua hàm phân phối tích lũy (CDF). Khi các pixel vết nứt bị rơi vào cùng bin lượng tử hóa với nền lân cận trong cùng một ô lưới, phép biến đổi histogram cục bộ không thể phân tách hay khuếch đại sự tương phản giữa hai điểm ảnh có cùng giá trị mức xám. CLAHE suy giảm nghiêm trọng khả năng phục hồi biên vết nứt.
+  2. **Khối Coordinate Attention (CA):** Hai vector tích lũy định hướng $z^h$ và $z^w$ của CA phụ thuộc vào sự sai khác cường độ kích hoạt đặc trưng của nứt so với nền. Khi tín hiệu gốc trên kênh chói $L$ bị san phẳng bởi lượng tử hóa, đầu vào của tầng tích chập không còn sự phân hóa không gian $\to$ các trọng số attention $g^h, g^w \to 0.5$ (phân bố đồng đều), cơ chế tập trung hướng bị suy giảm tác dụng.
 
-Do đó, **điểm gãy là tất yếu về mặt lý thuyết thông tin**, xảy ra khi hiện tượng lượng tử hóa 8-bit xóa bỏ hoàn toàn entropy vi sai của vết nứt.
+Do đó, **điểm gãy là tất yếu về mặt lý thuyết thông tin**, xảy ra khi hiện tượng co nén và lượng tử hóa 8-bit làm tiêu biến entropy vi sai của vết nứt so với nền.
 
 ---
 
@@ -92,15 +88,20 @@ Gọi $M(\alpha) = mAP@0.5(P, \alpha)$ là độ chính xác trung bình tại n
    \]
 2. **Tính đơn điệu và bền vững:** Mức kế tiếp thấp hơn ($\alpha_{next} < \alpha^*$) cũng duy trì mức suy giảm $< 0.5 \times M(1.0)$ (xác nhận hệ thống thực sự gãy, không phải biến động ngẫu nhiên).
 
-### 4.2. Dự đoán Điểm Gãy của Nhóm (Hypothesis H3 Formulation)
-* **Dự đoán cụ thể:**
-  * Với các vết nứt có độ tương phản ban đầu trung bình hoặc rõ (Tầng 1 và 2), $\Delta L_0 \approx 15 \sim 30$. Khi $\alpha = 0.5$ và $0.25$, độ chênh vẫn còn $\ge 4 \sim 8$ mức xám, CLAHE và CA vẫn duy trì được trên $50\%$ hiệu năng.
-  * Với mức $\alpha = 0.25 \to 0.125$, đối với các vết nứt thuộc Tầng 3 (độ tương phản thấp tự nhiên, $\Delta L_0 \le 8$), sau khi nhân với $0.25$, độ chênh $\Delta L_\alpha \le 2$ mức xám, phần lớn pixel nứt bị nhập vào nền.
-  * **Ngưỡng gãy dự đoán:** Điểm gãy của phương pháp $P$ được dự đoán sẽ xuất hiện trong khoảng:
-    \[
-    \alpha^* \in [0.125, 0.25]
-    \]
-  * Tại $\alpha = 0.0$ (kênh $L$ hoàn toàn phẳng), mAP của $P$ sẽ tiệm cận về 0 (chỉ có thể còn một vài dự đoán ngẫu nhiên từ kênh màu $a, b$).
+### 4.2. Khung Giả Thuyết H3 và Phân Định Ranh Giới Đăng Ký Trước (Preregistration Scope)
+* **Đối chiếu với đăng ký trước của P01 (Khôi - Mục 8):**
+  * Trong văn bản đăng ký trước `P01-v1.0`, Giả thuyết H3 xác lập nguyên lý: Ở các mức nén mạnh làm mất entropy vi sai mức sáng trên lát cắt thực nghiệm, khả năng duy trì lợi ích của CLAHE+CA sẽ suy giảm so với mức còn phân tách được.
+  * **P01 chưa dự đoán một giá trị $\alpha^*$ cụ thể** mà để ở trạng thái dự thảo, yêu cầu rubric R02/TV5 chuẩn hóa giao thức trước khi chạy thực nghiệm. Đồng thời, P01 lưu ý thông tin màu sắc giữ lại trên hai kênh $a, b$ khiến $\alpha = 0.0$ không mặc nhiên bảo đảm $mAP = 0$ tuyệt đối.
+* **Đề xuất thăm dò của R02 (TV5 Working Hypothesis):**
+  * Để phục vụ đối chiếu thực nghiệm có kiểm soát trong E4, TV5 đề xuất giả thuyết làm việc:
+    * Với các vết nứt có độ tương phản ban đầu trung bình hoặc rõ (Tầng 1 và 2), $\Delta L_0 \approx 15 \sim 30$. Khi $\alpha = 0.5$ và $0.25$, độ chênh trung bình vẫn còn $\ge 4 \sim 8$ mức xám, CLAHE và CA được kỳ vọng vẫn duy trì được trên $50\%$ hiệu năng.
+    * Với mức $\alpha = 0.25 \to 0.125$, đối với các vết nứt thuộc Tầng 3 (độ tương phản thấp tự nhiên, $\Delta L_0 \le 8$), độ chênh sau nén $\Delta L_\alpha \le 2$ mức xám, sự chồng lấn phân bố với nền tăng mạnh.
+    * **Khoảng gãy đề xuất thăm dò:** TV5 ước lượng điểm gãy $\alpha^*$ của phương pháp $P$ sẽ rơi vào khoảng candidate:
+      \[
+      \alpha^* \in [0.125, 0.25]
+      \]
+    * Tại $\alpha = 0.0$ (kênh $L$ hoàn toàn phẳng), mạng $P$ chỉ còn dựa vào thông tin màu sắc dư thừa trên kênh $a, b$ và ngữ cảnh viền ngoài, do đó hiệu năng dự kiến suy giảm sâu so với $\alpha = 1.0$, nhưng không giả định cứng là $mAP = 0$ tuyệt đối.
+  * *Lưu ý quy chuẩn:* Khoảng giá trị $\alpha^* \in [0.125, 0.25]$ nêu trên là đề xuất phân tích nội bộ của R02 nhằm định hướng so sánh, hoàn toàn tách biệt và không làm thay đổi phát biểu nguyên bản của Giả thuyết H3 đã khóa bằng SHA256 trong P01.
 
 ---
 

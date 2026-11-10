@@ -26,16 +26,15 @@ Dưới đây là khảo sát và phân tích chuyên sâu $\ge 3$ công trình 
 
 ## 2. Phân tích chi tiết các công trình liên quan
 
-### 2.1. Công trình 1: Phân đoạn vết nứt bằng ngưỡng động cục bộ và phân tích hình thái học (Oliveira & Correia, IEEE T-ITS 2013)
+### 2.1. Công trình 1: Phân loại khối cục bộ và đặc trưng hóa vết nứt mặt đường (Oliveira & Correia, IEEE T-ITS 2013)
 
 * **Trích dẫn IEEE:**  
   [1] H. Oliveira and P. L. Correia, "Automatic road crack detection and characterization," *IEEE Transactions on Intelligent Transportation Systems*, vol. 14, no. 1, pp. 155–168, Mar. 2013, doi: 10.1109/TITS.2012.2208630.
 
 * **Cơ chế hoạt động:**  
-  Tác giả đề xuất hệ thống tự động phát hiện vết nứt dựa trên xử lý khối ảnh cục bộ (non-overlapping image blocks):
-  1. Phân chia ảnh thành các khối nhỏ và tính toán độ biến thiên entropy/độ lệch chuẩn mức xám trong từng khối.
-  2. Xác định các khối nghi ngờ chứa vết nứt (crack candidates) dựa trên ngưỡng thống kê cục bộ.
-  3. Áp dụng biến đổi ngưỡng động (dynamic local thresholding) kết hợp toán tử hình thái học (morphological closing/thinning) để nối liền các đoạn nứt và trích xuất đặc trưng hình học (chiều dài, độ rộng, hướng nứt).
+  Tác giả đề xuất hệ thống tự động phát hiện và mô tả đặc tính vết nứt dựa trên xử lý khối ảnh cục bộ (non-overlapping image blocks):
+  1. Phân chia ảnh thành các khối nhỏ và phân loại khối nghi ngờ chứa vết nứt (crack candidates) dựa trên thống kê cường độ sáng cục bộ (phát triển từ kỹ thuật tính toán entropy và biến đổi ngưỡng động trong công trình EUSIPCO 2009 của cùng nhóm tác giả).
+  2. Áp dụng phân tích thành phần liên thông (connected-component labeling) và toán tử hình thái học để nối liền các đoạn nứt, loại bỏ nhiễu cô lập và trích xuất đặc trưng hình học (chiều dài, độ rộng, hướng nứt).
 
 * **Giới hạn khi gặp thách thức tương phản thấp $C$:**  
   * Phụ thuộc hoàn toàn vào giả định rằng pixel vết nứt có giá trị sáng tối hơn đáng kể so với nền trong cùng một khối. Khi tương phản cục bộ thấp ($C_W = |\mu_c - \mu_b| / (\mu_b + \epsilon) \to 0$), phân bố histogram của khối trở nên đơn đỉnh (unimodal), khiến thuật toán ngưỡng cục bộ chọn sai ngưỡng, cắt nhầm nền thành nứt hoặc bỏ sót hoàn toàn vết nứt.
@@ -57,7 +56,7 @@ Dưới đây là khảo sát và phân tích chuyên sâu $\ge 3$ công trình 
   [3] H. Maeda, Y. Sekimoto, T. Seto, T. Kashiyama, and H. Omata, "Road damage detection and classification using deep neural networks with smartphone images," *Computer-Aided Civil and Infrastructure Engineering*, vol. 33, no. 12, pp. 1127–1141, Dec. 2018, doi: 10.1111/mice.12387.
 
 * **Cơ chế hoạt động:**  
-  Công trình xây dựng bộ dữ liệu hư hỏng mặt đường thực tế quy mô lớn (Road Damage Dataset - RDD Challenge) thu thập từ camera gắn trên ô tô tại nhiều quốc gia (Nhật Bản, Ấn Độ, Séc). Các mô hình Object Detection tiêu chuẩn (Faster R-CNN, SSD MobileNet, YOLOv3, YOLOv4) được huấn luyện trực tiếp trên ảnh RGB thô để phát hiện 4 nhóm tổn thất chính: nứt dọc (D00), nứt ngang (D10), nứt lưới (D20) và ổ gà/vạch kẻ mờ (D40).
+  Công trình xây dựng bộ dữ liệu hư hỏng mặt đường thực tế quy mô lớn (Road Damage Dataset - RDD Challenge) thu thập từ camera gắn trên ô tô tại nhiều quốc gia (Nhật Bản, Ấn Độ, Séc). Các mô hình Object Detection tiêu chuẩn (Faster R-CNN, SSD MobileNet, YOLOv3, YOLOv4) được huấn luyện trực tiếp trên ảnh RGB thô để phát hiện các nhóm tổn thất chính theo taxonomy chuẩn RDD: nứt dọc (D00), nứt ngang (D10), nứt lưới (D20) và ổ gà (D40) (các dạng mờ vạch kẻ đường thuộc nhóm nhãn riêng biệt D43/D44, không gộp chung vào D40).
 
 * **Giới hạn khi gặp thách thức tương phản thấp $C$:**  
   * Các kiến trúc detector chuẩn được thiết kế cho vật thể tổng quát (COCO, Pascal VOC) với đặc trưng hình khối rõ rệt. Vết nứt đường là đối tượng dạng dải mảnh (thin-strip topology), diện tích nhỏ và tỷ lệ pixel nứt/nền cực thấp.

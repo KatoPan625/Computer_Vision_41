@@ -140,14 +140,27 @@ def main() -> None:
     for img_file in image_files:
         img = cv2.imread(str(img_file))
         if img is None:
-            continue
+            raise RuntimeError(f"Không thể đọc file ảnh: {img_file}. Vui lòng kiểm tra định dạng hoặc tính toàn vẹn của tệp.")
         stem = img_file.stem
+        out_ext = img_file.suffix.lower()
         for a in args.alphas:
             stressed = apply_contrast_stress(img, a)
-            out_name = f"{stem}_alpha_{a:.3f}.jpg"
+            out_name = f"{stem}_alpha_{a:.3f}{out_ext}"
             out_path = output_dir / out_name
-            cv2.imwrite(str(out_path), stressed)
-            metrics = compute_contrast_metrics(stressed)
+
+            # Lưu ảnh bảo toàn chất lượng tối đa theo định dạng gốc
+            if out_ext == ".png":
+                cv2.imwrite(str(out_path), stressed, [int(cv2.IMWRITE_PNG_COMPRESSION), 0])
+            elif out_ext in [".jpg", ".jpeg"]:
+                cv2.imwrite(str(out_path), stressed, [int(cv2.IMWRITE_JPEG_QUALITY), 100])
+            else:
+                cv2.imwrite(str(out_path), stressed)
+
+            # Đo đạc metric trực tiếp từ ảnh lưu trên đĩa để phản ánh đúng dữ liệu runner nạp vào
+            reloaded = cv2.imread(str(out_path))
+            if reloaded is None:
+                raise RuntimeError(f"Lỗi đọc lại tệp ảnh sau khi ghi: {out_path}")
+            metrics = compute_contrast_metrics(reloaded)
             print(f" -> {out_name} | RMS={metrics['rms_contrast']:.2f} | DynamicRange={metrics['dynamic_range']:.1f}")
 
     print("Hoàn tất!")
