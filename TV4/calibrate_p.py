@@ -17,6 +17,11 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
 
 from TV4.src.metrics import evaluate_detections
 from TV4.src.runner import load_dataset_samples
@@ -55,7 +60,7 @@ def calibrate_and_lock_p(
 
     # 3. Load samples and filter to validation
     all_samples = load_dataset_samples(data_root, split="Development")
-    val_samples = [s for s in all_samples if getattr(s, "image_id", s.get("image_id")) in val_ids]
+    val_samples = [s for s in all_samples if (s.get("image_id") if isinstance(s, dict) else getattr(s, "image_id", None)) in val_ids]
     if len(val_samples) != 18:
         raise ValueError(f"Found {len(val_samples)} validation samples on disk, expected 18")
 
