@@ -159,15 +159,14 @@ nhất chia sẻ riêng.
 
 Cập nhật danh sách theo các file thực tế đã được đưa lên repository:
 
--   [ ] `DATA_DOCUMENTATION_TV1_revised.md` --- hồ sơ mô tả dữ liệu.
--   [ ] Script tạo dự đoán inner-validation.
--   [ ] Script chạy E3 ablation.
--   [ ] Bảng tổng hợp kết quả E3 (`e3_comparison.csv`).
--   [ ] Metrics, predictions và manifest cần thiết để kiểm chứng, nếu
-    nhóm thống nhất lưu trên Git.
--   [ ] Biểu đồ so sánh mAP, Precision/Recall/F1 và TP/FP/FN.
--   [ ] Phần phân tích kết quả E3 trong báo cáo.
--   [ ] Nội dung slide thuộc phạm vi TV1.
+- [x] `DATA_DOCUMENTATION_TV1_revised.md` --- hồ sơ mô tả dữ liệu.
+- [x] Script tạo dự đoán inner-validation (`run_p_inner_validation.py`).
+- [x] Script chạy E3 ablation (`run_e3_ablation.py`).
+- [x] Bảng tổng hợp kết quả E3 (`results/e3/evaluation/e3_comparison.csv`).
+- [x] Manifest và ngưỡng đã khóa (`results/e3/evaluation/e3_run_manifest.json`, `results/e3/selection_p.json`).
+- [ ] Biểu đồ so sánh mAP, Precision/Recall/F1 và TP/FP/FN.
+- [ ] Phần phân tích kết quả E3 trong báo cáo (D04).
+- [ ] Nội dung slide thuộc phạm vi TV1.
 
 Chỉ đánh dấu hoàn thành những mục đã có file thực tế và đã được thống
 nhất bàn giao.
