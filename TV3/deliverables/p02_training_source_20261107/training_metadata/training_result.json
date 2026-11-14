@@ -1,0 +1,32 @@
+{
+  "status": "trained_development",
+  "epochs_completed": 20,
+  "optimizer_steps": 240,
+  "effective_threads": 4,
+  "ca_parameter_updates": {
+    "conv1.weight": true,
+    "conv1.bias": true,
+    "bn1.weight": true,
+    "bn1.bias": true,
+    "conv_h.weight": true,
+    "conv_h.bias": true,
+    "conv_w.weight": true,
+    "conv_w.bias": true
+  },
+  "ca_updated": true,
+  "source_inputs_unchanged": true,
+  "best_epoch": 20,
+  "best_checkpoint": "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p02_finetune/20261107T184550+0700/training/best.pt",
+  "last_checkpoint": "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p02_finetune/20261107T184550+0700/training/last.pt",
+  "best_sha256": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+  "last_sha256": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+  "checkpoint_reload_predict_equal": true,
+  "best_validation_ap50_diagnostic": 0.23004002527912368,
+  "official_metrics": false,
+  "evaluation_content_read": false,
+  "prediction_check_ids": [
+    "Japan_000070",
+    "Japan_000087",
+    "Japan_000345"
+  ]
+}
