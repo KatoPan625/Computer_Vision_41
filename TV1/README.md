@@ -168,6 +168,8 @@ Cập nhật danh sách theo các file thực tế đã được đưa lên repo
 - [x] Báo cáo E3 D04 với bảng theo tầng tương phản và biểu đồ cột (`Bao_cao_ket_qua_E3_inference_time_ablation_D04.docx`).
 - [ ] Nội dung slide thuộc phạm vi TV1.
 
+Bản cuối của báo cáo E3 là `Bao_cao_ket_qua_E3_inference_time_ablation_D04.docx`. File `Bao_cao_ket_qua_E3_inference_time_ablation.docx` (không có hậu tố `_D04`) là bản cũ, chỉ giữ để tham khảo; khi ghép báo cáo D05 dùng bản `_D04`.
+
 Chỉ đánh dấu hoàn thành những mục đã có file thực tế và đã được thống
 nhất bàn giao.
 
