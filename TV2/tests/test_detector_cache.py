@@ -117,6 +117,67 @@ class DetectorCacheTests(unittest.TestCase):
                 runner.score_cache(self.args, self.config, self.samples, self.manifest)
         self.assertFalse((self.args.output / 'run_config.json').exists())
 
+    def test_score_rejects_checkpoint_changed_during_export(self):
+        self.args.output, self.args.data_root, self.args.derived = (
+            self.root/'scored', self.root/'data', self.root/'derived')
+        def mutate_checkpoint(*_):
+            self.args.output.mkdir()
+            self.checkpoint.write_bytes(b'replacement weights')
+            return {}
+        with patch.object(runner, 'export_predictions', side_effect=mutate_checkpoint):
+            with self.assertRaisesRegex(ValueError, 'changed'):
+                runner.score_cache(self.args, self.config, self.samples, self.manifest)
+        self.assertFalse((self.args.output/'run_config.json').exists())
+
+    def calibration_args(self):
+        runs = self.root/'runs'
+        for model in ('A', 'B', 'C'):
+            folder = runs/(model+'_run01')
+            folder.mkdir(parents=True)
+            (folder/'run_config.json').write_text(json.dumps(self.metadata | {'model_id': model}), encoding='utf-8')
+            (folder/'predictions.json').write_text(json.dumps(self.predictions), encoding='utf-8')
+        return SimpleNamespace(runs_root=runs, output=self.root/'calibration',
+                               data_root=self.root/'data', derived=self.root/'derived')
+
+    def test_calibration_retains_valid_legacy_caches_without_prediction_hash(self):
+        args = self.calibration_args()
+        selected = runner.calibrate(args, self.config, self.samples, self.manifest)
+        self.assertEqual([row['model_id'] for row in selected], ['A', 'B', 'C'])
+        self.assertEqual([row['confidence_threshold'] for row in selected], [.5, .5, .5])
+        self.assertTrue((args.output/'selection.json').is_file())
+
+    def test_calibration_rejects_invalid_source_provenance(self):
+        args = self.calibration_args()
+        for index, change in enumerate([
+                {'model_id': 'P'}, {'status': 'incomplete'}, {'source_inputs_unchanged': False},
+                {'checkpoint_sha256': '0'*64}, {'config': self.config | {'classes': ['wrong']}}]):
+            with self.subTest(change=change):
+                args.output = self.root/f'calibration{index}'
+                (args.runs_root/'A_run01/run_config.json').write_text(
+                    json.dumps(self.metadata | change), encoding='utf-8')
+                with self.assertRaises(ValueError):
+                    runner.calibrate(args, self.config, self.samples, self.manifest)
+                self.assertFalse((args.output/'selection.json').exists())
+
+    def test_calibration_rejects_checkpoint_changed_during_selection(self):
+        args = self.calibration_args()
+        select = runner.select_confidence
+        def mutate_checkpoint(*values):
+            result = select(*values)
+            self.checkpoint.write_bytes(b'changed during calibration')
+            return result
+        with patch.object(runner, 'select_confidence', side_effect=mutate_checkpoint):
+            with self.assertRaisesRegex(ValueError, 'changed'):
+                runner.calibrate(args, self.config, self.samples, self.manifest)
+        self.assertFalse((args.output/'selection.json').exists())
+
+    def test_calibration_rejects_evaluation_source_before_reading(self):
+        args = self.calibration_args()
+        args.runs_root = self.root/'Evaluation'/'never_open'
+        with self.assertRaisesRegex(ValueError, 'Evaluation'):
+            runner.calibrate(args, self.config, self.samples, self.manifest)
+        self.assertFalse(args.output.exists())
+
 
 if __name__ == '__main__':
     unittest.main()

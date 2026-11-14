@@ -1,0 +1,1 @@
+﻿case_id,image_id,model_id,stratum,error_type,gt_class,gt_box_xyxy,pred_class,pred_box_xyxy,pred_score,iou,original_image,preprocessed_image,overlay_image,contrast_hypothesis,observed_evidence,confounders,conclusion_limit

@@ -1,0 +1,67 @@
+{
+  "status": "review_proposal_pending_Tien",
+  "date": "2026-11-09",
+  "git_head": "aac0eb9e4102fbd263ffab0928ca6f8e17fdf036",
+  "latest_tv4_commit": "30b87f7c939afabf57e341fc8b834ae5754e310b",
+  "local_adapter_uncommitted": true,
+  "final_freeze": false,
+  "classes": [
+    "D00",
+    "D10",
+    "D20"
+  ],
+  "inference": {
+    "score_floor": 0.001,
+    "nms_iou": 0.5,
+    "max_detections": 100
+  },
+  "proposed_P_confidence": 0.3,
+  "P_checkpoint_sha256": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+  "P_predictions_sha256": "e3de2254d84da0b94f988d7d70c9132f272e8d705fbdf12823422e49538d973d",
+  "P_raw_predictions_repeat_equal_63": true,
+  "P_validation": {
+    "stratum": "ALL",
+    "images": 18,
+    "positive_images": 10,
+    "negative_images": 8,
+    "gt_count": 16,
+    "pred_count": 5,
+    "pred_count_all_scores": 544,
+    "tp": 3,
+    "fp": 2,
+    "fn": 13,
+    "precision": 0.6,
+    "recall": 0.1875,
+    "f1": 0.2857142857142857,
+    "fp_on_negative_images": 1,
+    "map50": 0.23004002527912368,
+    "map50_95": 0.07376989978633122
+  },
+  "primary_backend": "pycocotools",
+  "pycocotools_version": "2.0.11",
+  "TV4_fallback_accepted": false,
+  "TV4_fresh_unit_tests_20261109": {
+    "passed": 21,
+    "failed": 0
+  },
+  "TV2_unit_tests_20261108": {
+    "passed": 87,
+    "failed": 0,
+    "rerun_in_this_review": false
+  },
+  "ABCP_primary_parity_partitions": 12,
+  "source_sha256": {
+    "TV2/run_detectors.py": "07967a42b5f1fe16e81e10eb5eca5e4b6faae221b889129fa0a5f17522328212",
+    "TV2/src/detector_metrics.py": "c0a3562defa9aade3febf4731de8b477b8d27398e7f298b6926e9be00dd94ab4",
+    "TV3/src/proposed_method/detector.py": "9f9c902d853e9e75b5b6330d5dee873c3c8553bfc565bd4887232329899b7353",
+    "TV3/src/proposed_method/preprocessing.py": "e51e48cdeef1418d4becd4332fec6c4551269d1e2cf882c08133b8ad149ca824",
+    "TV3/src/proposed_method/attention.py": "bb0c69c4a110c2e84348212f453400d3ec2dd73dfe74392dab7f4b0e3eea7dcf",
+    "TV3/src/proposed_method/clahe.py": "d7e2e451f1c1926190c09bdcd0e133e7411a3fcc00e6aad47c6d1f49c86bafa1",
+    "TV4/src/evaluator.py": "a661f69d2d61259eb13c3cf0eeb9f1fc6ec57c9e5a2621e88d42764b48ddbf0c",
+    "TV4/src/matcher.py": "117efe151cf851cd974bb51c2b20ab6ea125a2d38b2045a1ada9f889e8d93f84",
+    "TV4/src/metrics.py": "1b6a38ec474095dcb54036e11274145811257314fdd6f1bc6b0573d59dd7e361"
+  },
+  "evaluation_read_or_run": false,
+  "training_performed": false,
+  "note": "Review package, not E1 or final scientific freeze; no weights or dataset included."
+}

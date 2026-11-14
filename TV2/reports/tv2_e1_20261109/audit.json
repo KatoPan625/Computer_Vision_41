@@ -1,0 +1,166 @@
+{
+  "status": "passed",
+  "audit_kind": "Independent XML parse, TV4 primary COCO parity and separate manual PR matching",
+  "Evaluation_images": 27,
+  "positive_images": 20,
+  "negative_images": 7,
+  "GT_boxes": 42,
+  "GT_by_class": {
+    "D20": 11,
+    "D10": 13,
+    "D00": 18
+  },
+  "images_by_stratum": {
+    "Tuong_phan_cao": 9,
+    "Tuong_phan_thap": 9,
+    "Tuong_phan_trung_binh": 9
+  },
+  "GT_by_stratum": {
+    "Tuong_phan_cao": {
+      "D20": 6,
+      "D10": 2,
+      "D00": 2
+    },
+    "Tuong_phan_thap": {
+      "D10": 8,
+      "D00": 9
+    },
+    "Tuong_phan_trung_binh": {
+      "D20": 5,
+      "D10": 3,
+      "D00": 7
+    }
+  },
+  "frozen_inputs_verified": 153,
+  "snapshot_files_verified": 18,
+  "Evaluation_files_verified_before_and_after": 54,
+  "total_files_unchanged_during_audit": 229,
+  "metric_scalar_comparisons": 1948,
+  "max_metric_delta": 2.7755575615628914e-17,
+  "differences": [],
+  "models": {
+    "A": {
+      "predictions_sha256": "c26ae5afb4efd4b2f45206f129f3962fd6eb9faf8b141611d6d813235682c589",
+      "prediction_records": 27,
+      "manual_matching_TP_FP_FN": [
+        1,
+        4,
+        41
+      ],
+      "TV4_primary_parity": true,
+      "overall": {
+        "stratum": "ALL",
+        "images": 27,
+        "positive_images": 20,
+        "negative_images": 7,
+        "gt_count": 42,
+        "pred_count": 5,
+        "pred_count_all_scores": 2576,
+        "tp": 1,
+        "fp": 4,
+        "fn": 41,
+        "precision": 0.2,
+        "recall": 0.023809523809523808,
+        "f1": 0.0425531914893617,
+        "fp_on_negative_images": 0,
+        "map50": 0.04293916627851194,
+        "map50_95": 0.019460022460612934
+      }
+    },
+    "B": {
+      "predictions_sha256": "fe83477f2608ef7a257fcf21dd6d5f5a1ac4563d7322bfdcef6e800c7307010e",
+      "prediction_records": 27,
+      "manual_matching_TP_FP_FN": [
+        8,
+        109,
+        34
+      ],
+      "TV4_primary_parity": true,
+      "overall": {
+        "stratum": "ALL",
+        "images": 27,
+        "positive_images": 20,
+        "negative_images": 7,
+        "gt_count": 42,
+        "pred_count": 117,
+        "pred_count_all_scores": 2700,
+        "tp": 8,
+        "fp": 109,
+        "fn": 34,
+        "precision": 0.06837606837606838,
+        "recall": 0.19047619047619047,
+        "f1": 0.10062893081761007,
+        "fp_on_negative_images": 24,
+        "map50": 0.07837485171636391,
+        "map50_95": 0.025659316147426735
+      }
+    },
+    "C": {
+      "predictions_sha256": "b9599127cf0f3b2172a5f88829a192e0170b5b9aaee8685ce16d54e3b05ee313",
+      "prediction_records": 27,
+      "manual_matching_TP_FP_FN": [
+        4,
+        34,
+        38
+      ],
+      "TV4_primary_parity": true,
+      "overall": {
+        "stratum": "ALL",
+        "images": 27,
+        "positive_images": 20,
+        "negative_images": 7,
+        "gt_count": 42,
+        "pred_count": 38,
+        "pred_count_all_scores": 2700,
+        "tp": 4,
+        "fp": 34,
+        "fn": 38,
+        "precision": 0.10526315789473684,
+        "recall": 0.09523809523809523,
+        "f1": 0.1,
+        "fp_on_negative_images": 12,
+        "map50": 0.021474571318045452,
+        "map50_95": 0.007453750886299692
+      }
+    },
+    "P": {
+      "predictions_sha256": "ba5dadeb50eef66e94216d80be87c4b02a5a301c11ed00f77d76e1e199f377ed",
+      "prediction_records": 27,
+      "manual_matching_TP_FP_FN": [
+        2,
+        4,
+        40
+      ],
+      "TV4_primary_parity": true,
+      "overall": {
+        "stratum": "ALL",
+        "images": 27,
+        "positive_images": 20,
+        "negative_images": 7,
+        "gt_count": 42,
+        "pred_count": 6,
+        "pred_count_all_scores": 784,
+        "tp": 2,
+        "fp": 4,
+        "fn": 40,
+        "precision": 0.3333333333333333,
+        "recall": 0.047619047619047616,
+        "f1": 0.08333333333333333,
+        "fp_on_negative_images": 2,
+        "map50": 0.03265593967475221,
+        "map50_95": 0.016115874497074526
+      }
+    }
+  },
+  "protocol_sha256": "1a465a43f975ecdf2faef9f6ddecc2aac7c72eecd334e07b40179f20307d4b71",
+  "same_class_final_box_overlap_above_NMS_threshold": 361,
+  "NMS_audit_note": "Saved final boxes are post-clipping: installed Ultralytics DetectionPredictor.construct_result calls ops.scale_boxes, which calls clip_boxes after NMS. Their final IoU is not sufficient to reconstruct pre-clipping suppression decisions.",
+  "model_inference_performed": false,
+  "training_performed": false,
+  "tuning_performed": false,
+  "limitations": [
+    "Artifact and saved inference audit does not independently reproduce model training.",
+    "Manual contrast strata are qualitative and confounded by class/negative distributions.",
+    "TV4 primary and TV2 share official pycocotools backend; fallback was not used."
+  ]
+}

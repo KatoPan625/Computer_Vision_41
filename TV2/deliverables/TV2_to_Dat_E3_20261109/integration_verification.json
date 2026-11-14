@@ -1,0 +1,194 @@
+{
+  "status": "passed",
+  "scope": "Development integration smoke only; not E3 results",
+  "image_ids": [
+    "Japan_000070",
+    "Japan_000087",
+    "Japan_000345"
+  ],
+  "images": 3,
+  "mode_runs": 6,
+  "predict_calls": 18,
+  "checkpoint_sha256": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+  "checkpoint_unchanged": true,
+  "state_dict_unchanged_each_mode": true,
+  "raw_inputs_unchanged": true,
+  "full_matches_saved_Development_predictions_exactly": true,
+  "master_off_matches_both_off_exactly": true,
+  "full_reset_matches_full_exactly": true,
+  "CA_off_is_identity": true,
+  "CLAHE_off_preserves_raw_pixels": true,
+  "Evaluation_accessed": false,
+  "training_performed": false,
+  "E3_executed": false,
+  "source_sha256": {
+    "detector.py": "9f9c902d853e9e75b5b6330d5dee873c3c8553bfc565bd4887232329899b7353",
+    "preprocessing.py": "e51e48cdeef1418d4becd4332fec6c4551269d1e2cf882c08133b8ad149ca824",
+    "attention.py": "bb0c69c4a110c2e84348212f453400d3ec2dd73dfe74392dab7f4b0e3eea7dcf",
+    "clahe.py": "d7e2e451f1c1926190c09bdcd0e133e7411a3fcc00e6aad47c6d1f49c86bafa1"
+  },
+  "modes": [
+    {
+      "mode": "full",
+      "flags": {
+        "enable_c_block": true,
+        "enable_clahe": true,
+        "enable_ca": true
+      },
+      "effective_CLAHE": true,
+      "effective_CA": true,
+      "predictions_per_image": [
+        49,
+        22,
+        23
+      ],
+      "config": {
+        "clip_limit": 2.0,
+        "tile_grid_size": [
+          8,
+          8
+        ],
+        "reduction": 8,
+        "imgsz": 640,
+        "enable_c_block": true,
+        "enable_clahe": true,
+        "enable_ca": true
+      }
+    },
+    {
+      "mode": "ca_off",
+      "flags": {
+        "enable_c_block": true,
+        "enable_clahe": true,
+        "enable_ca": false
+      },
+      "effective_CLAHE": true,
+      "effective_CA": false,
+      "predictions_per_image": [
+        100,
+        25,
+        84
+      ],
+      "config": {
+        "clip_limit": 2.0,
+        "tile_grid_size": [
+          8,
+          8
+        ],
+        "reduction": 8,
+        "imgsz": 640,
+        "enable_c_block": true,
+        "enable_clahe": true,
+        "enable_ca": false
+      }
+    },
+    {
+      "mode": "clahe_off",
+      "flags": {
+        "enable_c_block": true,
+        "enable_clahe": false,
+        "enable_ca": true
+      },
+      "effective_CLAHE": false,
+      "effective_CA": true,
+      "predictions_per_image": [
+        45,
+        10,
+        37
+      ],
+      "config": {
+        "clip_limit": 2.0,
+        "tile_grid_size": [
+          8,
+          8
+        ],
+        "reduction": 8,
+        "imgsz": 640,
+        "enable_c_block": true,
+        "enable_clahe": false,
+        "enable_ca": true
+      }
+    },
+    {
+      "mode": "both_off",
+      "flags": {
+        "enable_c_block": true,
+        "enable_clahe": false,
+        "enable_ca": false
+      },
+      "effective_CLAHE": false,
+      "effective_CA": false,
+      "predictions_per_image": [
+        100,
+        11,
+        92
+      ],
+      "config": {
+        "clip_limit": 2.0,
+        "tile_grid_size": [
+          8,
+          8
+        ],
+        "reduction": 8,
+        "imgsz": 640,
+        "enable_c_block": true,
+        "enable_clahe": false,
+        "enable_ca": false
+      }
+    },
+    {
+      "mode": "master_off",
+      "flags": {
+        "enable_c_block": false,
+        "enable_clahe": true,
+        "enable_ca": true
+      },
+      "effective_CLAHE": false,
+      "effective_CA": false,
+      "predictions_per_image": [
+        100,
+        11,
+        92
+      ],
+      "config": {
+        "clip_limit": 2.0,
+        "tile_grid_size": [
+          8,
+          8
+        ],
+        "reduction": 8,
+        "imgsz": 640,
+        "enable_c_block": false,
+        "enable_clahe": true,
+        "enable_ca": true
+      }
+    },
+    {
+      "mode": "full_reset",
+      "flags": {
+        "enable_c_block": true,
+        "enable_clahe": true,
+        "enable_ca": true
+      },
+      "effective_CLAHE": true,
+      "effective_CA": true,
+      "predictions_per_image": [
+        49,
+        22,
+        23
+      ],
+      "config": {
+        "clip_limit": 2.0,
+        "tile_grid_size": [
+          8,
+          8
+        ],
+        "reduction": 8,
+        "imgsz": 640,
+        "enable_c_block": true,
+        "enable_clahe": true,
+        "enable_ca": true
+      }
+    }
+  ]
+}

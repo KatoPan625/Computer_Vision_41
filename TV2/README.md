@@ -1,8 +1,12 @@
 # TV2 — An: baseline và E1
 
-Phần của An trong repo nhóm: baseline A=YOLOv8-n ảnh gốc, B=YOLOv8-n+CLAHE, C=Faster R-CNN ResNet50-FPN; ba lớp D00/D10/D20 bằng bounding box. P do Khôi bàn giao, hiện chưa có; E1 Evaluation chưa chạy.
+Cập nhật sau E1 ngày09/11: **đã chạy xong A/B/C/P trên27 ảnh Evaluation**, sau quyền rõ ràng của An và khóa cấu hình. Có [báo cáo/CSV/3ca lỗi](reports/tv2_e1_20261109/report.md), [Word6trang và slide9trang](deliverables/tv2_e1_20261109/README.md), 104test TV2 và audit độc lập. AP50 A/B/C/P=4.2939%/7.8375%/2.1475%/3.2656%; P chưa vượtA/B và cảbốnTP0/FN17 tầngthấp.
+
+Xem [kết quả và trạng thái bàn giao](docs/TV2_E1_RESULTS_2026-11-09.md). [Gói cho Đạt làm E3](deliverables/TV2_to_Dat_E3_20261109/README.md) gồm APIablation đãkiểm18predict, manifest27ảnh vàthôngsố. E3chưa chạy bởiTV2. BảnWord/PPTX04/11 vàcác báo cáoDevelopment giữnguyên. Bản chia sẻ ở nhánh `tv2/tv3-integration`; Q02 còn An diễn tập.
 
 ## Vị trí file và thư mục chạy
+
+[Báo cáo xác nhận bàn giao cho từng thành viên](docs/TV2_HANDOFF_CONFIRMATIONS_2026-11-09.md) và [hướng dẫn lấy nhánh TV2, chạy replay E1](docs/GITHUB_HANDOFF.md) là hai điểm bắt đầu cho nhóm. Bản chia sẻ có 110 test TV2 đạt; các mốc 104 test trong biên bản E1 là kết quả trước khi thêm replay.
 
 ```text
 Computer_Vision_41/
@@ -30,6 +34,8 @@ Pop-Location
 
 Test dùng fixture, không cần tải dataset hoặc checkpoint thật. Môi trường trên máy An hiện kế thừa system-site-packages; chưa kiểm chứng cài sạch trên máy khác. Việc chạy test từ bản source tách biệt không thay kiểm tra cài sạch.
 
+**Nếu gặp `ModuleNotFoundError: No module named 'torch'` khi thu thập test:** Python đang chạy test chưa có dependency detector. `requirements.txt` chỉ đủ cho luồng dữ liệu/replay; toàn bộ test cần `requirements-detectors.txt`. Cài và chạy test bằng cùng executable `.venv\Scripts\python.exe` như lệnh trên, thay vì cài bằng một `pip` rồi chạy bằng `python` của môi trường khác. Không bỏ qua các test YOLO/Faster R-CNN. Xem [cách xử lý khi đang ở trong TV2](docs/GITHUB_HANDOFF.md#loi-thieu-torch-khi-chay-test).
+
 ## Xem sản phẩm ngay trên GitHub
 
 - [Báo cáo Development, CSV, biểu đồ và ba ca lỗi](reports/tv2_development/report.md)
@@ -37,6 +43,8 @@ Test dùng fixture, không cần tải dataset hoặc checkpoint thật. Môi tr
 - [PowerPoint7slide](deliverables/tv2_20261104/slides/TV2_baseline_Development.pptx)
 - [Protocol](docs/detector_protocol.md), [trạng thái B01–B06/Q02](docs/TV2_DELIVERY.md)
 - [Gói P cần nhận](docs/p_handoff_contract.md), [lời trình bày/Q&A](docs/TV2_presentation_notes.md)
+- [Review tích hợp TV3 ngày05/11](docs/TV3_INTEGRATION_REVIEW_2026-11-05.md)
+- [Review và cleanup TV2 ngày06/11](docs/TV2_REVIEW_2026-11-06.md)
 
 Validation18ảnh/16GT đã dùng chọn checkpoint và confidence, không phải E1 độc lập:
 
@@ -66,6 +74,12 @@ Chấm cache có sẵn, không inference/train lại:
 
 Các output luôn phải mới. Lệnh B/C, train và calibration ở [detector_handoff.md](docs/detector_handoff.md). CLI vẫn chỉ hỗ trợ Development. Các script mặc định dùng dữ liệu/weights/results tại repo root; không cần chuyển hoặc chia lại dữ liệu gốc khi pull bản sắp xếp này.
 
+## Tiếp nhận P từ TV3
+
+`evaluate --model P --checkpoint <checkpoint-P-đã-train>` đã có đường gọi source TV3; `train` chỉ nhận A/B/C. Runner truyền raw BGR để P tự áp CLAHE đúng một lần. Checkpoint `technical_only` bị từ chối; metadata train P phải có `inner_split` hoặc `split_ids` khớp 45/18, `evaluation_used` hoặc `evaluation_content_read` là boolean `false` và bật đủ master/CLAHE/CA. Mọi alias hiện diện phải nhất quán.
+
+Metadata hiện lưu cấu hình P thực tế, hash bốn source detector/preprocessing/attention/clahe, checkpoint và dự đoán. `training_provenance_verified=false` là trạng thái tự động của loader; audit thủ công log/nguồn weights và hai lượt suy luận P đã được ghi riêng trong [biên bản nhận P](docs/P_HANDOFF_RECEIPT_2026-11-08.md), chưa phải tái huấn luyện độc lập. Lượt tích hợp 05/11 có 77 test TV2 đạt; bộ test TV3 trên Windows với UTF-8 khi đó có 66 passed, 4 failed, 2 deselected, 0 warning, chưa nghiệm thu toàn bộ.
+
 ## Tái lập và lịch sử
 
 Snapshot sau sắp xếp nằm ngoài Git tại `results/tv2_freeze_layout_20261104/` trên máy An. Khi có gói đầy đủ, verify từ repo root:
@@ -76,4 +90,4 @@ Snapshot sau sắp xếp nằm ngoài Git tại `results/tv2_freeze_layout_20261
 
 Snapshot cũ ghi nhận các cây trước cleanup/sắp xếp; không sửa manifest của chúng để che việc di chuyển file. Code Otsu/draft cũ ở root `archive/`; QA/receipt cũ ở root `deliverables/`; các thư mục này không được phát hành trong Git. Nội dung thực nghiệm/checkpoint cũ được giữ nguyên.
 
-B01–B03 đã có sản phẩm và được tick trên Sheet. B04 còn P thật/runner chung, B05 còn khóa protocol và quyền mở Evaluation, B06 còn E1 cuối, Q02 còn diễn tập. Xem [kế hoạch E1](docs/e1_run_plan.md).
+B01–B03 đã có sản phẩm và được tick trên Sheet. B04 đã nhận checkpoint/log và kiểm kỹ thuật suy luận P; An chuyển lại quyết định dùng runner An và checkpoint P. Việc này chưa tự nghiệm thu toàn bộ B04/M03. B05 đã chạy E1 có audit và 3 ca lỗi thật; B06 đã có Word/slide E1, Q02 còn An diễn tập. Xem [kế hoạch E1](docs/e1_run_plan.md).

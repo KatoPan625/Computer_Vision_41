@@ -1,0 +1,8 @@
+# Preserve bytes of published evidence across Git line-ending settings.
+TV2/reports/tv2_e1_20261109/** -text
+TV2/deliverables/B04_review_20261109/** -text
+TV2/deliverables/E1_preparation_20261109/** -text
+TV2/deliverables/E1_confirmed_20261109/** -text
+TV2/deliverables/E1_authorized_20261109/** -text
+TV2/deliverables/TV2_to_Dat_E3_20261109/** -text
+TV2/deliverables/tv2_e1_20261109/** -text

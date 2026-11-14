@@ -1,0 +1,26 @@
+{
+  "status": "verified",
+  "date": "2026-11-09",
+  "E1_images": 27,
+  "E1_GT": 42,
+  "Word_pages_visually_reviewed": 6,
+  "Word_renderer": "Microsoft Word COM read-only then PDFium PNG",
+  "PPTX_slides_visually_reviewed": 9,
+  "PPTX_native_tables": 4,
+  "PPTX_native_PowerPoint_editing_checked": false,
+  "source_config_weights_and_Evaluation_unchanged": true,
+  "TV2_tests_passed_before_E1": 104,
+  "independent_metric_comparisons": 1948,
+  "E3_Development_integration_predict_calls": 18,
+  "E3_executed": false,
+  "files": {
+    "TV2/deliverables/tv2_e1_20261109/TV2_bao_cao_E1.docx": "fee9477b070a0dae9d4f2f5effb13e860c3a0d3e2b185c67ef588ab9a5c8c58e",
+    "TV2/deliverables/tv2_e1_20261109/slides/TV2_E1.pptx": "1f32bfc1bfa4569f2b31073b50b55f596f99fb6259cc31f86c14ebd907226219",
+    "TV2/deliverables/tv2_e1_20261109/README.md": "d12c77692b39d0f9b52f8533d9e208a475637f39cc5430062f40524231797072"
+  },
+  "limitations": [
+    "No clean install or independent full retraining.",
+    "Q02 rehearsal and group acceptance not asserted.",
+    "No commit/push or external message."
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "status": "candidate_review_only",
+  "final_freeze": false,
+  "evaluation_authorized": false,
+  "e1_executor_ready": false,
+  "purpose": "Review current ABCP inputs before final team decisions; no Evaluation discovery or execution.",
+  "classes": [
+    "D00",
+    "D10",
+    "D20"
+  ],
+  "output": "class-aware bbox XYXY half-open on original full image",
+  "xml_convention_status": "VOC1-based inclusive assumption; pending Dat confirmation",
+  "inference": {
+    "score_floor": 0.001,
+    "nms_iou": 0.5,
+    "max_detections": 100
+  },
+  "metrics": {
+    "primary": "COCO bbox AP50",
+    "secondary": [
+      "AP50:95",
+      "precision",
+      "recall",
+      "f1"
+    ],
+    "backend": "pycocotools",
+    "version": "2.0.11",
+    "fallback_allowed": false,
+    "iou_threshold": 0.5,
+    "max_dets": 100,
+    "one_confidence_per_model_all_strata": true
+  },
+  "development": {
+    "images": 63,
+    "inner_train": 45,
+    "inner_validation": 18,
+    "canonical_split": "TV2/reports/tv2_development/split.json",
+    "manifest": "derived/detection/development_v1/manifest.json",
+    "selection_note": "Epoch and confidence use the same inner-validation; not independent E1."
+  },
+  "future_e1": {
+    "expected_images_declared": 27,
+    "actual_images_verified": false,
+    "result_template": "e1_result_template.csv",
+    "failure_template": "e1_failure_case_template.csv",
+    "minimum_failure_cases": 3,
+    "executable_command": null,
+    "by_class_template": "e1_by_class_template.csv",
+    "per_image_template": "e1_per_image_template.csv"
+  },
+  "confirmations": {
+    "Tien_backend_and_P_confidence": null,
+    "Tien_B04_M03_acceptance": null,
+    "group_final_P_after_E2_P04": null,
+    "Dat_contrast_and_XML_documentation": null,
+    "An_Evaluation_permission": null
+  },
+  "models": [
+    {
+      "model_id": "A",
+      "config": "TV2/configs/detector_A.json",
+      "checkpoint": "results/detector_training/A_run01/best_common_map50.pt",
+      "checkpoint_sha256": "d87e3994df2b716efbd4fa9422caa9f458b389fdf44b2e6e698244fe952932be",
+      "selected_epoch": 12,
+      "confidence_threshold": 0.15,
+      "confidence_status": "selected_on_Development",
+      "development_run": "results/detector_development/A_calibrated01"
+    },
+    {
+      "model_id": "B",
+      "config": "TV2/configs/detector_B.json",
+      "checkpoint": "results/detector_training/B_run01/best_common_map50.pt",
+      "checkpoint_sha256": "1e60e9d15f223905a55af7608b71cbd455224455b93f0d039ce61296d5aef567",
+      "selected_epoch": 5,
+      "confidence_threshold": 0.05,
+      "confidence_status": "selected_on_Development",
+      "development_run": "results/detector_development/B_calibrated01"
+    },
+    {
+      "model_id": "C",
+      "config": "TV2/configs/detector_C.json",
+      "checkpoint": "results/detector_training/C_run01/best.pt",
+      "checkpoint_sha256": "c9a9a015b6e384a98cd48e6567b1162037889104905fc75545163f8e5cd68d24",
+      "selected_epoch": 3,
+      "confidence_threshold": 0.1,
+      "confidence_status": "selected_on_Development",
+      "development_run": "results/detector_development/C_calibrated01"
+    },
+    {
+      "model_id": "P",
+      "config": "results/tv2_p_handoff_20261108/P_proposed_config.json",
+      "checkpoint": "results/tv2_p_handoff_20261108/bundle/TV3_to_TV2_20261108/TV3/results/p02_finetune/20261107T184550+0700/training/best.pt",
+      "checkpoint_sha256": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+      "selected_epoch": 20,
+      "confidence_threshold": 0.3,
+      "confidence_status": "proposed_pending_Tien_confirmation",
+      "development_run": "results/tv2_p_handoff_20261108/P_proposed030_repeat"
+    }
+  ]
+}

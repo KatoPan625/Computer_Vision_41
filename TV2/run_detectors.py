@@ -1,6 +1,7 @@
-"""Prepare/train/infer A/B/C or score supplied predictions on Development only."""
+"""Train A/B/C, infer A/B/C/P or score supplied predictions on Development only."""
 
 import argparse
+from dataclasses import asdict
 from datetime import datetime
 from hashlib import sha256
 import importlib.metadata
@@ -8,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import sys
 from time import perf_counter
 
 import cv2
@@ -30,8 +32,18 @@ def write_json(path, value):
     Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def development_path(path):
+    path = Path(path)
+    if any(part.casefold() == "evaluation" for part in path.parts):
+        raise ValueError("Evaluation paths are forbidden in this Development runner")
+    path = path.resolve()
+    if any(part.casefold() == "evaluation" for part in path.parts):
+        raise ValueError("Evaluation paths are forbidden in this Development runner")
+    return path
+
+
 def check_output(output, data_root, derived):
-    output = Path(output).resolve()
+    output = development_path(output)
     if any(output == Path(root).resolve() or output.is_relative_to(Path(root).resolve())
            for root in (data_root, derived)):
         raise ValueError("Output must be outside original and derived datasets")
@@ -40,7 +52,7 @@ def check_output(output, data_root, derived):
 
 
 def load_config(path):
-    config = json.loads(Path(path).read_text(encoding="utf-8"))
+    config = json.loads(development_path(path).read_text(encoding="utf-8"))
     if not isinstance(config, dict):
         raise ValueError("Detector config must be an object")
     if config.get("status") != "development_only" or config.get("classes") != list(CLASSES):
@@ -59,7 +71,7 @@ def load_config(path):
 
 
 def ensure_data(data_root, derived, config):
-    data_root, derived = Path(data_root).resolve(), Path(derived).resolve()
+    data_root, derived = development_path(data_root), development_path(derived)
     if not derived.exists():
         manifest = prepare_development(data_root, derived, config["seed"],
                                        config["validation_per_tier"], config["clahe"])
@@ -141,18 +153,21 @@ def select_confidence(samples, predictions, thresholds, metrics_config=None):
 
 def calibrate(args, config, samples, manifest):
     check_output(args.output,args.data_root,args.derived)
+    runs_root = development_path(args.runs_root)
+    sources = []
+    for model in ("A", "B", "C"):
+        folder = runs_root/(model+"_run01")
+        source = argparse.Namespace(model=model, predictions=folder/"predictions.json",
+                                    provenance=folder/"run_config.json")
+        predictions, metadata = load_prediction_cache(source, config, samples, manifest)
+        sources.append((source, predictions, metadata))
     args.output.mkdir(parents=True)
     val_ids=set(manifest["split_ids"]["val_ids"])
     validation=[s for s in samples if s.image_id in val_ids]
     thresholds=[.005,.01,.025,.05,.075,.1,.15,.2,.25,.3,.4,.5]
     selected,all_trials=[],[]
-    for model in ("A","B","C"):
-        folder=args.runs_root/(model+"_run01")
-        metadata=json.loads((folder/"run_config.json").read_text(encoding="utf-8"))
-        if metadata["split"]!="Development" or metadata["inner_split"]!=manifest["split_ids"]:
-            raise ValueError("Calibration runs must use the same Development split")
-        predictions=json.loads((folder/"predictions.json").read_text(encoding="utf-8"))
-        evaluate_detections(samples,predictions,**config["metrics"])
+    for source, predictions, metadata in sources:
+        model = source.model
         held_out=[p for p in predictions if p["image_id"] in val_ids]
         confidence,trials=select_confidence(validation,held_out,thresholds,config["metrics"])
         all_trials.extend({"model_id":model,**row} for row in trials)
@@ -163,7 +178,9 @@ def calibrate(args, config, samples, manifest):
                          "checkpoint":metadata["checkpoint"],
                          "checkpoint_sha256":metadata["checkpoint_sha256"],
                          "validation_ids":sorted(val_ids),
-                         "prediction_sha256":sha256((folder/"predictions.json").read_bytes()).hexdigest()})
+                         "prediction_sha256":metadata["prediction_sha256"]})
+    for source, _, metadata in sources:
+        verify_cache_inputs(source, metadata)
     write_csv(args.output/"thresholds.csv",all_trials)
     write_json(args.output/"selection.json",{
         "split":"Development inner_validation", "selection":"maximum micro F1; highest confidence on ties",
@@ -216,14 +233,59 @@ def draw_detection(image, sample, prediction, threshold):
     return overlay
 
 
-def assess(args, config, samples, manifest):
-    check_output(args.output, args.data_root, args.derived)
-    checkpoint = args.checkpoint.resolve()
-    if not checkpoint.is_file():
-        raise FileNotFoundError(checkpoint)
+def validate_p_training_metadata(training, split_ids):
+    """Use the same declaration checks for P inference and cached reports."""
+    if not isinstance(training, dict):
+        raise ValueError("P needs dictionary training metadata")
+    splits = [training[key] for key in ("inner_split", "split_ids") if key in training]
+    evaluation = [training[key] for key in ("evaluation_used", "evaluation_content_read") if key in training]
+    if (training.get("split", "Development") != "Development" or not splits
+            or any(value != split_ids for value in splits)
+            or not evaluation or any(value is not False for value in evaluation)):
+        raise ValueError("P needs consistent locked Development split and no-Evaluation declarations")
+    try:
+        json.dumps(training, allow_nan=False)
+    except (TypeError, ValueError) as error:
+        raise ValueError("P training metadata must be finite JSON data") from error
+    return training
+
+
+def load_p(checkpoint, split_ids):
+    checkpoint = development_path(checkpoint)
+    import torch
+    payload = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    if not isinstance(payload, dict) or payload.get("status") != "trained":
+        raise ValueError("technical_only or unsupported checkpoint is not trained P")
+    training = validate_p_training_metadata(payload.get("training_metadata"), split_ids)
+    if str(WORKSPACE) not in sys.path:
+        sys.path.insert(0, str(WORKSPACE))
+    from TV3.src.proposed_method import detector as p_source
+    detector = p_source.load_checkpoint(checkpoint)
+    settings = asdict(detector.config)
+    if not all(settings[key] for key in ("enable_c_block", "enable_clahe", "enable_ca")):
+        raise ValueError("Disabled CLAHE/CA is an ablation, not the full P comparison")
+    source = Path(p_source.__file__).resolve().parent
+    return detector, {
+        "provider": "TV3", "config": settings, "training_metadata": training,
+        "source_sha256": {name: sha256((source/name).read_bytes()).hexdigest()
+                          for name in ("detector.py", "preprocessing.py", "attention.py", "clahe.py")},
+        # shortcut: declarations do not prove training; verify Khôi's logs before B04 acceptance.
+        "training_provenance_verified": False,
+    }
+
+
+def load_predictor(model_id, checkpoint, config, split_ids):
+    """Load image-only inference shared by Development and the separate E1 executor."""
+    if model_id not in ("A", "B", "C", "P"):
+        raise ValueError("Unknown model_id")
+    checkpoint = development_path(checkpoint)
     import torch
     torch.set_num_threads(config["threads"])
-    if args.model == "C":
+    method = {}
+    if model_id == "P":
+        detector, method = load_p(checkpoint, split_ids)
+        predict = detector.predict
+    elif model_id == "C":
         from src.faster_rcnn_baseline import build_model, predict_faster
         model = build_model(None, min_size=config["faster"]["min_size"],
                             max_size=config["faster"]["max_size"])
@@ -234,15 +296,31 @@ def assess(args, config, samples, manifest):
         model = load_yolo(checkpoint)
         model._tv2_threads = config["threads"]
         predict = lambda image: predict_yolo(model,image,imgsz=config["yolo"]["imgsz"],
-                                             preprocess="clahe" if args.model == "B" else "raw")
+                                             preprocess="clahe" if model_id == "B" else "raw")
+    return predict, method
+
+
+def assess(args, config, samples, manifest):
+    check_output(args.output, args.data_root, args.derived)
+    checkpoint = development_path(args.checkpoint)
+    if not checkpoint.is_file():
+        raise FileNotFoundError(checkpoint)
+    checkpoint_hash = sha256(checkpoint.read_bytes()).hexdigest()
+    predict, method = load_predictor(args.model, checkpoint, config, manifest["split_ids"])
     predictions=[]
     for sample in samples:
         image=read_image(sample.image_path)
         predictions.append({"image_id":sample.image_id,**predict(image)})
+    if sha256(checkpoint.read_bytes()).hexdigest() != checkpoint_hash:
+        raise ValueError("Checkpoint changed during inference; output is incomplete")
     results = export_predictions(args, config, samples, manifest, predictions)
+    if sha256(checkpoint.read_bytes()).hexdigest() != checkpoint_hash:
+        raise ValueError("Checkpoint changed during export; output is incomplete")
     write_json(args.output/"run_config.json",{
         "status":"complete","split":"Development","model_id":args.model,
-        "checkpoint":str(checkpoint),"checkpoint_sha256":sha256(checkpoint.read_bytes()).hexdigest(),
+        "checkpoint":str(checkpoint),"checkpoint_sha256":checkpoint_hash,
+        "prediction_sha256":sha256((args.output/"predictions.json").read_bytes()).hexdigest(),
+        **({"method":method} if args.model == "P" else {}),
         "config":config,"inner_split":manifest["split_ids"],"python":platform.python_version(),
         "versions":{name:importlib.metadata.version(name) for name in
                     ("torch","torchvision","ultralytics","pycocotools","numpy","opencv-python")},
@@ -287,13 +365,7 @@ def export_predictions(args, config, samples, manifest, predictions):
 
 
 def load_prediction_cache(args, config, samples, manifest):
-    def approved(path):
-        path = Path(path).resolve()
-        if any(part.lower() == "evaluation" for part in path.parts):
-            raise ValueError("Evaluation paths are forbidden in this Development runner")
-        return path
-
-    predictions_path, metadata_path = approved(args.predictions), approved(args.provenance)
+    predictions_path, metadata_path = development_path(args.predictions), development_path(args.provenance)
     metadata_raw = metadata_path.read_bytes()
     metadata = json.loads(metadata_raw)
     if (not isinstance(metadata, dict) or metadata.get("split") != "Development"
@@ -310,7 +382,7 @@ def load_prediction_cache(args, config, samples, manifest):
     checkpoint_name = metadata.get("checkpoint")
     if not isinstance(checkpoint_name, str) or not checkpoint_name:
         raise ValueError("Cache needs a checkpoint path and SHA256")
-    checkpoint = approved(checkpoint_name)
+    checkpoint = development_path(checkpoint_name)
     if sha256(checkpoint.read_bytes()).hexdigest() != metadata.get("checkpoint_sha256"):
         raise ValueError("Cache checkpoint SHA256 differs")
     raw = predictions_path.read_bytes()
@@ -330,14 +402,19 @@ def load_prediction_cache(args, config, samples, manifest):
                                     "source_provenance_sha256": sha256(metadata_raw).hexdigest()}
 
 
+def verify_cache_inputs(args, metadata):
+    for path, key in ((args.predictions, "prediction_sha256"),
+                      (args.provenance, "source_provenance_sha256"),
+                      (metadata["checkpoint"], "checkpoint_sha256")):
+        if sha256(development_path(path).read_bytes()).hexdigest() != metadata[key]:
+            raise ValueError(f"Cache input changed during export: {path}; output is incomplete")
+
+
 def score_cache(args, config, samples, manifest):
     check_output(args.output, args.data_root, args.derived)
     predictions, metadata = load_prediction_cache(args, config, samples, manifest)
     result = export_predictions(args, config, samples, manifest, predictions)
-    for path, key in ((args.predictions, "prediction_sha256"),
-                      (args.provenance, "source_provenance_sha256")):
-        if sha256(path.read_bytes()).hexdigest() != metadata[key]:
-            raise ValueError(f"Cache input changed during export: {path}; output is incomplete")
+    verify_cache_inputs(args, metadata)
     write_json(args.output/"run_config.json", metadata | {
         "source_mode": "cached_predictions", "inference_performed": False,
         "source_predictions": str(args.predictions.resolve()),
@@ -363,13 +440,16 @@ def main():
     scoring.add_argument("--output",type=Path,required=True)
     for name in ("train","evaluate"):
         part=subs.add_parser(name)
-        part.add_argument("--model",choices=("A","B","C"),required=True)
+        part.add_argument("--model",choices=("A","B","C","P") if name=="evaluate" else ("A","B","C"),required=True)
         part.add_argument("--output",type=Path,required=True)
         if name=="evaluate":part.add_argument("--checkpoint",type=Path,required=True)
     args=parser.parse_args()
     try:
+        for name, value in vars(args).items():
+            if isinstance(value, Path):
+                setattr(args, name, development_path(value))
         config=load_config(args.config)
-        samples,manifest=ensure_data(args.data_root.resolve(),args.derived.resolve(),config)
+        samples,manifest=ensure_data(args.data_root,args.derived,config)
         if args.command=="prepare":result={"train":len(manifest["split_ids"]["train_ids"]),"validation":len(manifest["split_ids"]["val_ids"]),"source_unchanged":manifest["source_unchanged"]}
         elif args.command=="calibrate":result=calibrate(args,config,samples,manifest)
         elif args.command=="train":result=train(args,config,samples,manifest)

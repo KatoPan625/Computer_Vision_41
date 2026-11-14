@@ -1,25 +1,47 @@
-# Q02 — ghi chú bảo vệ TV2, bản nháp detector
+# Q02 câu hỏi bảo vệ phần TV2
 
-An cần tự giải thích bằng artifact thật. Các số hiện tại chỉ là Development/inner-validation, **chưa phải E1 chính thức**. Otsu là khảo sát phụ, không phải A/B/C.
+Bản hiện hành sau E1 ngày 09/11/2026. An luyện tập dựa trên [báo cáo](../reports/tv2_e1_20261109/report.md), [ca lỗi](../reports/tv2_e1_20261109/case_analysis.md) và [bộ Word/slide](../deliverables/tv2_e1_20261109/README.md).
 
-1. **A/B/C và P khác nhau thế nào?** A là YOLOv8-n ảnh gốc; B cùng YOLOv8-n nhưng CLAHE ở train và inference; C Faster R-CNN ResNet50-FPN. P nhóm chọn YOLOv8-s+CLAHE+Coordinate Attention, do Khôi bàn giao và chưa chạy trong project. A là mốc ảnh gốc chính; B/C là các baseline bổ sung.
+1. **A/B/C/P là gì?** A là YOLOv8-n ảnh gốc; B cùng YOLOv8-n thêm CLAHE; C là Faster R-CNN ResNet50-FPN; P là YOLOv8-s, CLAHE và Coordinate Attention tại P3. A và P còn khác kích thước mô hình/cách train, nên chưa tách riêng tác dụng CLAHE/CA.
 
-2. **Vì sao không dùng weights COCO nguyên bản để kết luận phát hiện nứt?** COCO là khởi tạo đặc trưng, chưa có head cho D00/D10/D20. Đã fine-tune từ weights COCO chính thức trên 45 ảnh inner-train, thay head/mapping phù hợp. Nguồn/hash ở `weights/pretrained/sources.json`; không dùng weights RDD không rõ đã học ảnh Evaluation hay chưa.
+2. **Vì sao bounding box?** XML có box, chưa có mask từng nét. Class chuẩn D00/D10/D20 là 0/1/2; Torchvision dùng 1/2/3 rồi adapter đổi lại. Box không thay cho mask-GT.
 
-3. **Ba lớp và tọa độ được quy ước thế nào?** Class chuẩn/YOLO D00/D10/D20=0/1/2; Torchvision dành 0 cho background nên dùng 1/2/3 rồi adapter đổi về chuẩn. Box xuất XYXY half-open trên ảnh gốc, kèm score. Loader đang giả định VOC 1-based inclusive→0-based half-open; giả định này công khai để Đạt/Tiến xác nhận.
+3. **Tọa độ XML ra sao?** Đạt xác nhận VOC 1-based inclusive, gốc trên trái. Đổi một lần sang 0-based half-open bằng `(xmin-1,ymin-1,xmax,ymax)`. Không trừ thêm xmax/ymax và không crop theo GT.
 
-4. **CLAHE tác động lên đại lượng nào? Có chắc giúp không?** CLAHE cân bằng histogram cục bộ với giới hạn tương phản; B áp trên L của LAB, clip 2.0, grid 8×8 trước tiền xử lý model, đúng một lần. Nó có thể làm nổi nét nứt nhưng cũng tăng kết cấu/nhiễu. Lần validation này B AP50 thấp hơn A, nên chưa có bằng chứng CLAHE giúp với cấu hình/ngân sách đã dùng; không suy rộng thành kết luận cho mọi cấu hình hoặc cho P.
+4. **Chọn epoch và cutoff thế nào?** Development 63 ảnh chia 45 train/18 validation, seed 42. Chọn common COCO AP50 lớn nhất, hòa lấy epoch sớm: A12/B5/C3/P20. Cutoff chọn theo micro-F1, hòa lấy ngưỡng cao hơn: .15/.05/.10/.30; mỗi model dùng chung mọi tầng. Không chọn lại bằng Evaluation.
 
-5. **mAP50, mAP50–95 khác F1 thế nào?** AP dùng xếp hạng confidence để tổng hợp precision–recall theo từng lớp; mAP lấy mean AP của các lớp có GT theo backend. mAP50 dùng IoU .5; mAP50–95 gộp mười mức .50:.05:.95. P/R/F1 phụ là một điểm tại cutoff confidence và IoU đã khóa. Vì vậy có AP khác 0 nhưng F1=0 ở cutoff .25 không mâu thuẫn.
+5. **E1 khác inner-validation thế nào?** 18 ảnh đã dùng chọn tham số nên điểm là chẩn đoán phát triển. E1 dùng 27 ảnh giữ riêng, sau quyền của An và khóa cấu hình. Evaluation đã mở ngày 09/11; thí nghiệm sau phải công bố tập này đã được xem.
 
-6. **Vì sao mọi model dùng một evaluator?** YOLO, Faster R-CNN và P cần cùng quy ước class, IoU, max detections và lớp không GT. Dùng pycocotools COCO bbox chung; không ghép AP native YOLO với một phép F1 greedy cũ. AP tính lại trên tập ảnh từng tầng hoặc toàn tập, không lấy trung bình AP từng ảnh/ba mAP tầng. Lớp không GT ghi N/A; ảnh âm vẫn tham gia và có thể tạo FP.
+6. **Metric chung là gì?** pycocotools 2.0.11 COCO bbox; AP50 chính, AP50–95 và P/R/F1 phụ. Floor .001, NMS .5, cap 100/ảnh; matching cùng lớp một-một, IoU≥.5. AP dùng mọi score sau floor, F1 dùng cutoff. Overall tính từ tập gộp; lớp không GT ghi N/A; giữ ảnh âm.
 
-7. **Chọn checkpoint và confidence ra sao?** Development 63 ảnh tạo manifest 45 train/18 validation theo tầng, seed 42; không đổi split gốc. Chọn checkpoint bằng common COCO AP50 lớn nhất, hòa lấy epoch sớm: A12, B5, C3; native best YOLO không phải selector. Cutoff P/R/F1 chọn trên cùng validation bằng micro-F1, hòa lấy cutoff cao hơn: A=.15/B=.05/C=.10; mọi tầng cùng cutoff của model. Không chọn bằng Evaluation.
+7. **Kết quả E1 ra sao?** AP50 A/B/C/P là 4.2939%/7.8375%/2.1475%/3.2656%. B dẫn đầu nhưng có TP8/FP109/FN34 và 24 FP trên ảnh âm. P có TP2/FP4/FN40, recall 4.7619%; chưa vượt A/B. Không dùng điểm validation cao hơn thay E1.
 
-8. **Điểm hiện tại có phải độ chính xác trên dữ liệu mới?** Chưa. Inner-validation AP50 A=.253881, B=.096671, C=.168588 là kết quả đã dùng để chọn checkpoint; confidence cũng chọn trên đó, nên có thiên lệch tuning. Tập chỉ có 18 ảnh/16 GT, khác tỷ lệ lớp/âm giữa tầng. `all_development` gồm cả ảnh train; không được gọi là đánh giá độc lập hoặc E1.
+8. **Vì sao tầng thấp F1=0 mà AP>0?** Cả bốn TP0/FN17 ở cutoff đã khóa; AP vẫn xét box score thấp. FP A/B/C/P là 0/17/10/0. Tầng thấp không có D20, tầng cao có 6 D20 và 5 ảnh âm; không quy riêng chênh lệch theo tầng cho tương phản.
 
-9. **So A với P có chứng minh CLAHE/attention chịu lực không?** Không tách được vì A dùng n, P dùng s, lại thay cả CLAHE/attention. E3 phải giữ YOLOv8-s và điều kiện còn lại cố định khi bỏ từng thành phần; Khôi/Đạt chủ trì, Tiến hỗ trợ đo. Việc gọi một model đóng gói không tự thành đóng góp riêng theo đề 41; phải giải thích cơ chế và phần thích nghi của nhóm.
+9. **Tầng tương phản có khách quan chưa?** Đạt chia thủ công theo sáng/màu và ranh giới: thấp gần nền, trung bình thấy nhưng chưa nổi, cao rõ. Chưa có chỉ số/ngưỡng định lượng; nhãn cấp ảnh không bảo đảm mọi box có độ rõ giống nhau. Giữ nguyên tầng.
 
-10. **TV2 còn thiếu gì và có thể kết luận C chưa?** A/B/C Development đã chạy, nhưng P chưa bàn giao để tích hợp thật, Evaluation chưa được cho chạy và chưa có ≥3 ca lỗi E1. Dữ liệu hiện chưa kiểm soát riêng loại nứt, nền, ánh sáng/tỷ lệ; chưa đủ quy thất bại riêng cho tương phản thấp. An cần trình bày đúng giới hạn, nhận P, khóa protocol nhóm rồi xin quyền chạy E1; không tự làm P/E2–E4 thay các bạn.
+10. **Ba ca lỗi nói được gì?** Japan_000072 có một D00 đạt IoU .575029 nhưng score .004774; các GT khác còn lỗi định vị. Japan_000100 có FP D00 score .347258, IoU 0; B có 1 TP kèm 15 FP. Japan_000240 vẫn bỏ sót 5 GT ở tầng cao. Nền, lớp, phối cảnh và kích thước cùng gây nhiễu; đây chưa phải chứng minh nhân quả.
 
-Nguồn kiểm tra: [protocol](detector_protocol.md), [hướng dẫn bàn giao](detector_handoff.md), [kế hoạch E1](e1_run_plan.md); `results/detector_training/*_run01/training_config.json`, `results/detector_calibration/run01/`, `results/detector_development/*_calibrated01/`. Các câu trả lời là ghi chú luyện tập, không thay diễn tập Q02 hoặc xác nhận nghiệm thu.
+11. **Số liệu đã kiểm thế nào?** Trước E1 có 104 test TV2 đạt. Audit đọc lại XML, so TV4 primary COCO và matching riêng: 1.948 giá trị, sai số lớn nhất 2.78e-17. 153 đầu vào, 18 bản sao và 54 file Evaluation giữ hash. Chưa cài sạch hoặc tái huấn luyện toàn bộ; metadata khai báo không thay bằng chứng lịch sử train.
+
+12. **Đã tích hợp ablation chưa?** Đã kiểm 18 predict trên 3 ảnh Development với full, CLAHE OFF, CA OFF, both OFF, master OFF và reset full. API là `PDetector.set_ablation()` rồi `predict(raw_bgr)`; E1 CLI giữ full P. Đạt chạy E3 với cùng YOLOv8-s/weights/cutoff .30, không dùng A(n) thay both OFF. Đây là ablation inference, chưa đo hiệu ứng train lại khi bỏ khối. [Gói E3](../deliverables/TV2_to_Dat_E3_20261109/README.md).
+
+13. **CLAHE của P áp ở đâu?** Raw BGR được xử lý LAB/L clip 2, grid 8 trước LetterBox 640, đúng một lần. Checkpoint train bằng OpenCV; source NumPy hiện tại khớp pixel 63 ảnh Development ở default. Không suy mọi ảnh/cấu hình đều bit-exact. Tắt CLAHE giữ raw, tắt CA là identity.
+
+14. **TV2 còn gì?** Code, tích hợp, E1, bảng, 3 ca lỗi, Word và slide đã có sản phẩm. An còn diễn tập Q02; nhóm duyệt và ghép báo cáo. E2/E3/E4 thuộc các chủ nhiệm; bản chia sẻ TV2 ở nhánh `tv2/tv3-integration`.
+
+## Câu hỏi phản biện bổ sung — 10/11/2026
+
+Số liệu lấy từ [e1_results.csv](../reports/tv2_e1_20261109/e1_results.csv), [dataset_summary.csv](../reports/tv2_e1_20261109/dataset_summary.csv), [báo cáo Development](../reports/tv2_development/report.md) và [biên nhận P](P_HANDOFF_RECEIPT_2026-11-08.md).
+
+15. **Vì sao P không vượt A/B trên E1?** Ngay trên 18 ảnh inner-validation, P (AP50 0.230040) đã thấp hơn A (0.253881), nên E1 không phải lần đầu P yếu hơn A. Trên E1, P chỉ có TP2/FP4/FN40: cutoff .30 cho rất ít box, precision 33.3% nhưng recall 4.76%. P khác A cùng lúc ở kích thước mô hình (s/n), CLAHE, CA và cách train, nên không tách được nguyên nhân cho từng khối; E3 (ablation inference) mới trả lời một phần. P có AP50 cao nhất ở tầng trung bình (15.68% so với A/B/C 7.43/12.81/5.27%) nhưng thấp nhất ở tầng thấp và cao. Với 42 GT, chênh lệch vài TP đủ đảo thứ hạng, nên chỉ nói "chưa vượt", không nói "kém hơn có ý nghĩa".
+
+16. **Vì sao tầng thấp TP=0 ở cả 4 tuyến?** Ở cutoff đã khóa, A/P không ra box nào ở tầng thấp, B ra 17 box và C 10 box nhưng đều sai (FP), nên cả bốn TP0/FN17. AP50 tầng thấp vẫn >0 (A/B/C/P 2.01/3.90/0.19/0.06%) vì AP xét cả box score thấp dưới cutoff. Trong inner-validation, tầng thấp chỉ có 3 GT (đều D10), nên mô hình và cutoff gần như không được chọn theo ca khó này. Tầng thấp E1 có 9 D00/8 D10/0 D20, khác thành phần lớp các tầng khác, nên không quy toàn bộ cho độ tương phản. Đây là giới hạn chính cần nói thẳng: chưa phương pháp nào giải được ca tương phản thấp trên dữ liệu này.
+
+17. **Vì sao B tốt nhất trên Evaluation nhưng kém nhất trên Development?** Trên 18 ảnh validation (16 GT), B có AP50 0.096671, thấp nhất trong A/B/C/P; trên E1, B cao nhất với 7.8375%. Cả hai tập đều rất nhỏ nên thứ hạng không ổn định: B đạt 8 TP so với A 1 TP, chênh lệch nằm trong vài box. Cutoff .05 của B làm ra nhiều box (117 box, 109 FP, 24 FP trên ảnh âm), nên recall cao hơn nhưng precision chỉ 6.84%. Phân bố lớp/tầng giữa validation và Evaluation cũng khác (ví dụ E1 có 11 D20 ở tầng trung bình/cao). Kết luận đúng: chưa có tuyến nào thắng ổn định; không chọn B "sau khi thấy" Evaluation.
+
+18. **E1 chạy trước E2 có làm rò rỉ dữ liệu không?** Bản thân E1 không rò rỉ: source/config/checkpoint/cutoff được khóa hash trước khi đọc Evaluation và không đổi sau khi có kết quả. Rủi ro chỉ phát sinh nếu E2 (Tiến) hoặc P04 (Khôi) đổi tham số P sau khi đã thấy số E1, vì khi đó Evaluation thành tập chọn mô hình. Nhóm đang chốt một trong hai phương án: (A, đề xuất) khóa P hiện tại làm bản cuối, E2 chỉ khảo sát trên Development, E1 giữ nguyên; (B) cho đổi tham số rồi chạy lại E1 và ghi rõ Evaluation đã bị xem. E3 dùng lại cùng 27 ảnh cũng phải ghi rõ tập này đã mở. Trạng thái chốt: **chưa xác minh** tại thời điểm viết.
+
+19. **Tầng tương phản được xác định ra sao, giới hạn là gì?** Đạt gán thủ công theo cấp ảnh (sáng/màu và độ rõ ranh giới vết nứt so với nền), mỗi tầng 9 ảnh Evaluation. Chưa có chỉ số định lượng (ví dụ chênh lệch cường độ trong/ngoài box) hay ngưỡng, và chưa đo độ đồng thuận giữa người gán. Nhãn cấp ảnh không bảo đảm mọi box trong ảnh có cùng độ rõ. Tầng thấp không có D20, nên so sánh giữa tầng lẫn với hiệu ứng lớp. Nhóm giữ nguyên tầng, không sửa theo điểm mô hình; tiêu chí định lượng là việc cần bổ sung (Đạt).
+
+20. **42 GT có đủ để kết luận không?** Không đủ cho kết luận thống kê mạnh: mỗi TP chiếm khoảng 2.4% recall, mỗi tầng chỉ 10–17 GT. Nhóm chưa tính khoảng tin cậy (ví dụ bootstrap theo ảnh), nên không khẳng định chênh lệch giữa tuyến là có ý nghĩa. Điều chắc chắn được: cả bốn tuyến đều yếu (AP50 < 8%) và đều TP0 ở tầng thấp tại cutoff đã khóa. Kết quả nên trình bày như nghiên cứu khả thi trên tập nhỏ, kèm ca lỗi cụ thể thay cho tuyên bố tổng quát.
