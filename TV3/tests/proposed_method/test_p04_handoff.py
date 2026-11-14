@@ -25,7 +25,7 @@ def support():
 
 
 def test_registry_expands_one_factor_surveys_and_same_checkpoint_toggles(support):
-    registry = json.loads((ROOT / 'TV3/configs/p04_variants.json').read_text())
+    registry = json.loads((ROOT / 'TV3/configs/p04_variants.json').read_text(encoding='utf-8'))
     configs = support.expand_variants(registry)
     assert len(configs) == 8
     base = asdict(configs['full'])
@@ -42,7 +42,7 @@ def test_registry_expands_one_factor_surveys_and_same_checkpoint_toggles(support
 
 
 def test_registry_rejects_confounded_survey(support):
-    registry = json.loads((ROOT / 'TV3/configs/p04_variants.json').read_text())
+    registry = json.loads((ROOT / 'TV3/configs/p04_variants.json').read_text(encoding='utf-8'))
     registry['variants']['clip_1']['reduction'] = 4
     with pytest.raises(ValueError, match='one factor'):
         support.expand_variants(registry)
@@ -83,7 +83,8 @@ def test_source_inventory_automatically_includes_new_pipeline_modules(support, t
 
 
 @pytest.mark.parametrize('target', ['source_folder', 'optional_handoff'])
-def test_inventory_rejects_alias_before_listing_target(support, tmp_path, monkeypatch, target):
+def test_inventory_rejects_alias_before_listing_target(
+        support, tmp_path, monkeypatch, target, symlink_or_skip):
     """Chỉ tạo checkout/Evaluation giả; inventory không đi xuyên alias."""
     import os
     for path in support.source_files():
@@ -98,12 +99,12 @@ def test_inventory_rejects_alias_before_listing_target(support, tmp_path, monkey
         for item in folder.iterdir():
             item.unlink()  # Chỉ xóa placeholder fixture vừa tạo.
         folder.rmdir()
-        folder.symlink_to(sealed, target_is_directory=True)
+        symlink_or_skip(folder, sealed, target_is_directory=True)
     else:
         (sealed / 'handoff.md').write_text('')
         alias = tmp_path / 'TV3/docs/proposed_method/P04_handoff.md'
         alias.unlink()
-        alias.symlink_to(sealed / 'handoff.md')
+        symlink_or_skip(alias, sealed / 'handoff.md')
     monkeypatch.setattr(support, 'REPO', tmp_path)
     monkeypatch.setattr(support, 'TV3', tmp_path / 'TV3')
     link = (tmp_path / 'TV3/src/proposed_method' if target == 'source_folder'
@@ -132,8 +133,8 @@ def test_inventory_rejects_alias_before_listing_target(support, tmp_path, monkey
 def test_historical_training_cannot_create_candidate_for_changed_core_source(support, tmp_path):
     """The old OpenCV checkpoint is evidence of its original source, not the new pipeline."""
     output = tmp_path / 'candidate'
-    config = json.loads((TRAINING / 'training_config.json').read_text())
-    result = json.loads((TRAINING / 'training_result.json').read_text())
+    config = json.loads((TRAINING / 'training_config.json').read_text(encoding='utf-8'))
+    result = json.loads((TRAINING / 'training_result.json').read_text(encoding='utf-8'))
     assert result['status'] == 'trained_development'
     assert result['best_sha256'] == support.digest(TRAINING / 'best.pt') == \
         '972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e'
@@ -149,7 +150,7 @@ def test_historical_training_cannot_create_candidate_for_changed_core_source(sup
     for relative in ('TV3/src/proposed_method/preprocessing.py',
                      'TV3/src/proposed_method/training.py'):
         assert support.digest(ROOT / relative) != config['source_sha256'][relative]
-    external = json.loads((ROOT / 'TV3/configs/p04_integration_contract.json').read_text())
+    external = json.loads((ROOT / 'TV3/configs/p04_integration_contract.json').read_text(encoding='utf-8'))
     assert external['m04']['selected_variant'] is None
     assert external['e4']['protocol_reference'] is None
     with pytest.raises(ValueError, match='Trained core source changed:'):
@@ -159,34 +160,38 @@ def test_historical_training_cannot_create_candidate_for_changed_core_source(sup
 
 def test_candidate_rejects_technical_and_unsafe_input_before_writing(support, tmp_path):
     output = tmp_path / 'candidate'
+    archive = tmp_path / 'training_source'
+    archive.mkdir()
+    fake_training = tmp_path / 'technical_training'
+    fake_training.mkdir()
     with pytest.raises(ValueError):
-        support.create_candidate(ROOT / 'TV2', ARCHIVE, output)
+        support.create_candidate(ROOT / 'TV2', archive, output)
     assert not output.exists()
     with pytest.raises(ValueError):
-        support.create_candidate(TRAINING, ARCHIVE, ROOT / 'TV3/docs/forbidden_output')
+        support.create_candidate(fake_training, archive, ROOT / 'TV3/docs/forbidden_output')
     assert not (ROOT / 'TV3/docs/forbidden_output').exists()
     from TV3.src.proposed_method.detector import PModel, save_checkpoint
     from TV3.src.proposed_method.preprocessing import PConfig
-    fake_training = tmp_path / 'technical_training'
-    fake_training.mkdir()
     save_checkpoint(fake_training / 'best.pt', PModel(PConfig(imgsz=64)))
     (fake_training / 'training_config.json').write_text('{}')
     (fake_training / 'training_result.json').write_text(json.dumps({
         'status': 'trained_development', 'best_sha256': support.digest(fake_training / 'best.pt')}))
     with pytest.raises(ValueError, match='technical_only'):
-        support.create_candidate(fake_training, ARCHIVE, output)
+        support.create_candidate(fake_training, archive, output)
     assert not output.exists()
 
 
 @pytest.mark.parametrize('argument', ['training', 'training_source', 'output'])
 @pytest.mark.parametrize('kind', ['lexical', 'alias'])
-def test_candidate_inputs_reject_evaluation_before_metadata(support, tmp_path, monkeypatch, argument, kind):
+def test_candidate_inputs_reject_evaluation_before_metadata(
+        support, tmp_path, monkeypatch, argument, kind, symlink_or_skip):
     """Entry point P04 không resolve trước guard; chỉ dùng Evaluation giả."""
     import os
     sealed = tmp_path / 'Evaluation'
     sealed.mkdir()
     alias = tmp_path / 'alias'
-    alias.symlink_to(sealed, target_is_directory=True)
+    if kind == 'alias':
+        symlink_or_skip(alias, sealed, target_is_directory=True)
     protected = sealed if kind == 'lexical' else alias
     values = {'training': tmp_path / 'training', 'training_source': tmp_path / 'archive',
               'output': tmp_path / 'candidate'}

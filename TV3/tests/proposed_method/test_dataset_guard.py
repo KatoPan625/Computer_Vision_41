@@ -65,16 +65,16 @@ def image_reads(monkeypatch):
 
 
 @pytest.mark.parametrize('alias', ['image_symlink', 'directory_symlink', 'hardlink', 'list'])
-def test_rejects_alias_before_any_image_bytes(discovery, toy, image_reads, alias):
+def test_rejects_alias_before_any_image_bytes(discovery, toy, image_reads, alias, symlink_or_skip):
     images, image, sealed = toy
     image.unlink()
     if alias in ('image_symlink', 'list'):
-        image.symlink_to(sealed)
+        symlink_or_skip(image, sealed)
     elif alias == 'hardlink':
         image.hardlink_to(sealed)
     else:
         images.rmdir()
-        images.symlink_to(sealed.parent, target_is_directory=True)
+        symlink_or_skip(images, sealed.parent, target_is_directory=True)
     source = images
     if alias == 'list':
         source = images.parent.parent / 'train.txt'
@@ -102,10 +102,10 @@ def test_rejects_forbidden_lexical_path_before_metadata(discovery, tmp_path, mon
     assert touched == [], 'Lexical blocker must run before resolve/stat'
 
 
-def test_preflights_entire_input_list_before_any_image_read(discovery, toy, image_reads):
+def test_preflights_entire_input_list_before_any_image_read(discovery, toy, image_reads, symlink_or_skip):
     images, image, sealed = toy
     unsafe = images / 'zz_alias.png'
-    unsafe.symlink_to(sealed)
+    symlink_or_skip(unsafe, sealed)
     with pytest.raises(ValueError):
         discovery.get_img_files([str(image), str(unsafe)])
     assert image_reads == []
@@ -120,10 +120,11 @@ def test_unknown_cache_directory_is_not_a_development_whitelist(discovery, toy, 
 
 
 @pytest.mark.parametrize('buffered', [False, True])
-def test_load_image_rechecks_alias_even_before_ram_buffer(discovery, toy, image_reads, buffered):
+def test_load_image_rechecks_alias_even_before_ram_buffer(discovery, toy, image_reads, buffered,
+                                                        symlink_or_skip):
     _, image, sealed = toy
     image.unlink()
-    image.symlink_to(sealed)
+    symlink_or_skip(image, sealed)
     discovery.im_files = [str(image)]
     discovery.ims = [np.zeros((4, 4, 3), np.uint8) if buffered else None]
     discovery.im_hw0 = discovery.im_hw = [(4, 4)]
@@ -276,11 +277,12 @@ def test_list_entry_is_lexically_blocked_before_target_metadata(discovery, toy, 
 
 
 @pytest.mark.parametrize('namespace', ['Evaluation', 'rawdata'])
-def test_symlink_target_is_never_resolved_or_statted(discovery, toy, monkeypatch, namespace):
+def test_symlink_target_is_never_resolved_or_statted(discovery, toy, monkeypatch, namespace,
+                                                  symlink_or_skip):
     images, image, _ = toy
     image.unlink()
     target = images.parents[1] / namespace / 'absent.png'
-    image.symlink_to(target)
+    symlink_or_skip(image, target)
     original_stat, original_lstat = os.stat, os.lstat
     touched = []
 
@@ -333,18 +335,18 @@ def build_synthetic_dataset(images):
 
 
 @pytest.mark.parametrize('alias', ['label_directory', 'label_file', 'cache_file'])
-def test_label_namespace_is_checked_before_upstream_reads(toy, image_reads, alias):
+def test_label_namespace_is_checked_before_upstream_reads(toy, image_reads, alias, symlink_or_skip):
     images, _, sealed = toy
     root = images.parents[1]
     labels = root / 'labels/train'
     labels.mkdir(parents=True)
     if alias == 'label_directory':
         labels.rmdir()
-        labels.symlink_to(sealed.parent, target_is_directory=True)
+        symlink_or_skip(labels, sealed.parent, target_is_directory=True)
     elif alias == 'label_file':
-        (labels / 'sample.txt').symlink_to(sealed)
+        symlink_or_skip(labels / 'sample.txt', sealed)
     else:
-        (root / 'labels/train.cache').symlink_to(sealed)
+        symlink_or_skip(root / 'labels/train.cache', sealed)
     with pytest.raises(ValueError):
         build_synthetic_dataset(images)
     assert image_reads == []

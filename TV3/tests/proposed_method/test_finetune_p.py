@@ -144,12 +144,14 @@ def test_relocated_training_requires_fresh_yaml_before_model_or_output(runner, r
 
 @pytest.mark.parametrize('entry', ['verify_data', 'training_output'])
 @pytest.mark.parametrize('kind', ['lexical', 'alias'])
-def test_training_entry_rejects_evaluation_before_metadata(runner, tmp_path, monkeypatch, entry, kind):
+def test_training_entry_rejects_evaluation_before_metadata(runner, tmp_path, monkeypatch, entry, kind,
+                                                         symlink_or_skip):
     """Các đường vào CLI trainer cũng preflight trước metadata; chỉ dùng fixture."""
     sealed = tmp_path / 'Evaluation'
     sealed.mkdir()
     alias = tmp_path / 'alias'
-    alias.symlink_to(sealed, target_is_directory=True)
+    if kind == 'alias':
+        symlink_or_skip(alias, sealed, target_is_directory=True)
     protected = sealed if kind == 'lexical' else alias
     touched = []
     original = os.stat
@@ -290,7 +292,7 @@ def test_real_development_one_epoch_finetune_roundtrip(runner, monkeypatch):
         loaded = load_checkpoint(result['best_checkpoint'])
         assert loaded.status == 'trained'
         assert loaded.model.model[22].f == 15 and loaded.model.model[23].f == [22,18,21]
-        config = json.loads((output / 'training_config.json').read_text())
+        config = json.loads((output / 'training_config.json').read_text(encoding='utf-8'))
         assert config['selection']['tie_break'] == 'earliest epoch'
         assert config['train_options']['augmentations'] == [] and config['effective_threads'] == 4
         assert (output / 'last.pt').is_file() and (output / 'history.jsonl').is_file()
@@ -325,8 +327,8 @@ def test_cli_real_one_epoch_variant_preserves_config_and_strict_reload(runner, m
                                          '--output', str(output), '--epochs', '1', '--imgsz', '64', '--batch', '4',
                                          '--p-config', str(config_path)])
         runner.main()
-        record = json.loads((output / 'training_config.json').read_text())
-        result = json.loads((output / 'training_result.json').read_text())
+        record = json.loads((output / 'training_config.json').read_text(encoding='utf-8'))
+        result = json.loads((output / 'training_result.json').read_text(encoding='utf-8'))
         assert record['p_config'] == values
         assert result['status'] == 'trained_development' and result['epochs_completed'] == 1
         assert result['ca_updated'] and result['checkpoint_reload_predict_equal']
