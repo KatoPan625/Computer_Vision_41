@@ -29,6 +29,7 @@ TV1/
 ├── README.md
 ├── DATA_DOCUMENTATION_TV1_revised.md
 ├── CODE_GUIDE_TV1.md
+├── Bao_cao_ket_qua_E3_inference_time_ablation_D04.docx
 ├── run_e3_ablation.py
 ├── run_p_inner_validation.py
 └── results/
@@ -164,8 +165,7 @@ Cập nhật danh sách theo các file thực tế đã được đưa lên repo
 - [x] Script chạy E3 ablation (`run_e3_ablation.py`).
 - [x] Bảng tổng hợp kết quả E3 (`results/e3/evaluation/e3_comparison.csv`).
 - [x] Manifest và ngưỡng đã khóa (`results/e3/evaluation/e3_run_manifest.json`, `results/e3/selection_p.json`).
-- [ ] Biểu đồ so sánh mAP, Precision/Recall/F1 và TP/FP/FN.
-- [ ] Phần phân tích kết quả E3 trong báo cáo (D04).
+- [x] Báo cáo E3 D04 với bảng theo tầng tương phản và biểu đồ cột (`Bao_cao_ket_qua_E3_inference_time_ablation_D04.docx`).
 - [ ] Nội dung slide thuộc phạm vi TV1.
 
 Chỉ đánh dấu hoàn thành những mục đã có file thực tế và đã được thống
