@@ -12,9 +12,9 @@ Nguồn quyết định chính thức là [Issue #9 — Quyết định của le
 |---|---|
 | Tạo/công bố Issue #9 (`created_at`) | **13/11/2026 12:39:07 UTC+07:00** (`Asia/Ho_Chi_Minh`); giá trị API gốc `2026-11-13T05:39:07Z` |
 | Cập nhật Issue #9 (`updated_at`) | 13/11/2026 12:42:15 UTC+07:00; giá trị API gốc `2026-11-13T05:42:15Z` |
-| Ngày khóa có hiệu lực | **Chưa xác minh ngày xác nhận chính thức** |
+| Ngày khóa có hiệu lực | **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184) |
 
-`created_at` là mốc công bố nguồn quyết định; `updated_at` là metadata cập nhật issue, không xác định thời điểm chỉnh từng câu trong nội dung. Hai timestamp này không chứng minh ngày khóa có hiệu lực. Issue #9 không nêu riêng mốc hiệu lực; ngày run, ngày hồ sơ E1/E3, ngày cập nhật tài liệu và hạn 15/11 cũng không thay bằng chứng đó.
+Leader **KatoPan625** xác nhận trực tiếp ngày khóa có hiệu lực là **13/11/2026** trong [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184) tại Issue #11, theo quyết định Issue #9. Đây là bằng chứng cho mốc hiệu lực; `created_at` và `updated_at` ở bảng trên chỉ là metadata công bố/cập nhật issue. Không suy ngày khóa từ ngày run, hồ sơ E1/E3 hoặc hạn 15/11.
 
 Theo quyết định tại Issue #9:
 
@@ -49,7 +49,7 @@ Nguồn checkpoint là [run P02 ngày 07/11](../../reports/proposed_method/P02_f
 - [E3 run manifest](../../../TV1/results/e3/evaluation/e3_run_manifest.json): cùng SHA256 và `threshold=0.30`; bốn mode dùng cùng checkpoint, không train lại. Chỉ đối chiếu định danh/protocol đã lưu; không dùng metric Evaluation để chọn lại tham số.
 - [P config của E1](../../../TV2/deliverables/E1_confirmed_20261109/P_config.json) ghi clip2/grid8, input640, cutoff0.30 và điều kiện inference. Config đầy đủ của bundle ở bảng trên.
 
-Các hồ sơ này chứng minh checkpoint/cutoff đang được tích hợp E1/E3; ngày công bố nguồn quyết định được xác minh riêng bằng metadata Issue #9. Chúng không xác nhận ngày khóa có hiệu lực hoặc việc E4 đã chạy.
+Các hồ sơ này chứng minh checkpoint/cutoff đang được tích hợp E1/E3; ngày công bố nguồn quyết định được xác minh riêng bằng metadata Issue #9. Ngày khóa có hiệu lực được xác nhận riêng bằng comment của leader nêu trên; các hồ sơ E1/E3 không chứng minh E4 đã chạy.
 
 Đối chiếu [PR #5](https://github.com/KatoPan625/Computer_Vision_41/pull/5) ngày14/11: PR đã merge; mô tả B04 ghi hai lượt load/inference P khớp, E1 dùng cùng checkpoint/cutoff. Lượt TV3 hiện tại kiểm lại18 predictions Development mặc định clip2/CA ON khớp cache bàn giao09/11. Đây là đối chiếu kỹ thuật trong repository, chưa phải review/biên nhận công khai của Khôi hoặc nghiệm thu B04/P02/P03 trên Sheet. Không tự đăng review hoặc thay người kiểm tra đánh dấu.
 

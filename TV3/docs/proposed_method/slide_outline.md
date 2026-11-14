@@ -1,6 +1,6 @@
 # Nội dung trình bày P05
 
-Khôi, TV3, cập nhật 14/11/2026. Sáu slide tổng cộng, khổ 16:9. Nội dung dùng để ghép vào slide chung; kết luận E1–E4 cần chủ nhiệm xác nhận. Cập nhật Issue #11: production P đã khóa theo [P_LOCK](P_LOCK.md), cutoff 0.30; ngày khóa **Chưa xác minh ngày xác nhận chính thức**. **Khóa sau E1, không chọn lại theo Evaluation.** Nguồn số [1]–[5] theo `TV3/reports/proposed_method/references.md`.
+Khôi, TV3, cập nhật 15/11/2026. Sáu slide tổng cộng, khổ 16:9. Nội dung dùng để ghép vào slide chung; kết luận E1–E4 cần chủ nhiệm xác nhận. Cập nhật Issue #11: production P đã khóa theo [P_LOCK](P_LOCK.md), cutoff 0.30; ngày khóa **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184). **Khóa sau E1, không chọn lại theo Evaluation.** Nguồn số [1]–[5] theo `TV3/reports/proposed_method/references.md`.
 
 ## Slide 1 Bài toán và phương pháp P
 
@@ -84,7 +84,7 @@ Khôi, TV3, cập nhật 14/11/2026. Sáu slide tổng cộng, khổ 16:9. Nội
 **Thông điệp:** Giữ production đã khóa; tách phần kỹ thuật sẵn bàn giao với thực nghiệm và nghiệm thu còn thiếu.
 
 - Production **clip2 / grid8 / r8 / input640 / Full ON / cutoff 0.30**. Checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`.
-- **Khóa sau E1, không chọn lại theo Evaluation.** Ngày khóa: **Chưa xác minh ngày xác nhận chính thức**. Issue #9 do KatoPan625 tạo 13/11 lúc 12:39:07 +07 là mốc công bố.
+- **Khóa sau E1, không chọn lại theo Evaluation.** Ngày khóa: **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184). Issue #9 do KatoPan625 tạo 13/11 lúc 12:39:07 +07 là mốc công bố.
 - E2: sáu run Development inference-only, mỗi run 18 inner-validation; chưa có metric chất lượng, checkpoint r4/r16 hay khảo sát train/inference nhất quán. E4: chưa có protocol/alpha điểm gãy đã xác nhận.
 - P05 sẵn bàn giao kỹ thuật; nghiệm thu nhóm còn chờ. Sheet P05: Khôi, hạn 23/11, Chưa bắt đầu, Duyệt=false.
 

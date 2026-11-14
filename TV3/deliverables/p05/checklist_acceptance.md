@@ -1,8 +1,10 @@
 # Checklist nghiệm thu nội dung P05
 
-## Kiểm hiện hành — 14/11/2026
+## Kiểm hiện hành — 15/11/2026
 
-**P05 ĐẠT kỹ thuật trong phạm vi nội dung/đóng gói đã kiểm; CHỜ XÁC NHẬN nghiệm thu chính thức.** Cấu hình production đã khóa, không dùng trạng thái `P05_VERIFIED_DRAFT_PENDING_P04` lịch sử để nói còn chờ chọn P. Bản hiện hành dùng [P_LOCK](../../docs/proposed_method/P_LOCK.md), checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`, clip2/grid8/r8/input640, Full ON, cutoff 0.30. **Khóa sau E1, không chọn lại theo Evaluation.** Ngày khóa: **Chưa xác minh ngày xác nhận chính thức**.
+Bản sửa ngày khóa 15/11 đã xuất lại DOCX tám trang/PPTX sáu slide và xem toàn bộ ảnh render. Word có permalink comment xác nhận của leader; slide 6 ghi ngày hiệu lực 13/11/2026 và notes dẫn cùng permalink. Package/layout PPTX có 0 finding, 0 warning; không kiểm Microsoft Office desktop. Biên bản/hash mới ở `current_review_20261115` của inventory; các kiểm ngày 14/11 bên dưới giữ phạm vi và commit gốc.
+
+**P05 ĐẠT kỹ thuật trong phạm vi nội dung/đóng gói đã kiểm; CHỜ XÁC NHẬN nghiệm thu chính thức.** Cấu hình production đã khóa, không dùng trạng thái `P05_VERIFIED_DRAFT_PENDING_P04` lịch sử để nói còn chờ chọn P. Bản hiện hành dùng [P_LOCK](../../docs/proposed_method/P_LOCK.md), checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`, clip2/grid8/r8/input640, Full ON, cutoff 0.30. **Khóa sau E1, không chọn lại theo Evaluation.** Ngày khóa: **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184).
 
 | Tiêu chí P05 | Trạng thái kỹ thuật | Bằng chứng / giới hạn |
 |---|---|---|
@@ -32,7 +34,7 @@ Kiểm Markdown ngày 14/11: **108 link cục bộ hợp lệ, 0 link thiếu** 
 | B04 và nghiệm thu P01–P05 | An/người phụ trách/người kiểm tra xác nhận tiếp nhận độc lập; source snapshot portable không thay biên nhận hoặc tái lập sạch |
 | Source drift candidate lịch sử | Giữ guard/hash cũ; nhóm quyết định provenance riêng, không nới guard để ép PASS. Production đã khóa |
 
-Sheet live đọc trong rà soát 14/11: P01/P02/P03 hoàn thành, P04 đang làm, P05 chưa bắt đầu, tất cả Duyệt=false. Không sửa Sheet, tự tick Duyệt, stage/commit/push, tạo PR, merge hoặc đóng Issue. Bản thay đổi chỉ được đưa cho người dùng review.
+Sheet live đọc trong rà soát 14/11: P01/P02/P03 hoàn thành, P04 đang làm, P05 chưa bắt đầu, tất cả Duyệt=false. Không suy trạng thái Sheet hiện tại từ snapshot đó. Theo yêu cầu cập nhật ngày 15/11, bản sửa được đưa lên PR #20 để kiểm CI/review và bàn giao cho Đạt qua Issue #11; không sửa Sheet, tự tick Duyệt hoặc đóng Issue.
 
 ### File thay đổi của lượt hiện hành
 

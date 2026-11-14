@@ -2,7 +2,7 @@
 
 ## Trạng thái hiện tại sau Issue #11
 
-Leader **KatoPan625** đã khóa production P theo [Issue #9](https://github.com/KatoPan625/Computer_Vision_41/issues/9): checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`, clip2/grid8/r8/input640, CLAHE/CA ON, cutoff **0.30**. Hồ sơ chính thức: [P_LOCK.md](P_LOCK.md). **Khóa sau E1, không chọn lại theo Evaluation.** Ngày khóa có hiệu lực: **Chưa xác minh ngày xác nhận chính thức**; hạn 15/11 không phải ngày khóa.
+Leader **KatoPan625** đã khóa production P theo [Issue #9](https://github.com/KatoPan625/Computer_Vision_41/issues/9): checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`, clip2/grid8/r8/input640, CLAHE/CA ON, cutoff **0.30**. Hồ sơ chính thức: [P_LOCK.md](P_LOCK.md). **Khóa sau E1, không chọn lại theo Evaluation.** Ngày khóa có hiệu lực: **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184); hạn 15/11 không phải ngày khóa.
 
 Mốc công bố Issue #9 là **13/11/2026 12:39:07 UTC+07:00** (`created_at=2026-11-13T05:39:07Z`), không phải bằng chứng ngày khóa có hiệu lực. Quyết định yêu cầu E1/E3/E4 giữ cùng bản P, E2 chỉ khảo sát độ nhạy trên Development và không chọn lại P/chạy lại E1. Evaluation đã mở cho E1 ngày 09/11/2026; không lấy mốc này thay ngày khóa. Nguồn API và metadata cập nhật issue được ghi riêng trong P_LOCK.
 

@@ -583,5 +583,173 @@
       }
     ],
     "hash_scope": "SHA256 of every proposed changed/new TV3 file except this inventory itself; ignored QA/build outputs excluded from candidate commit. No self-hash."
+  },
+  "latest_review": "current_review_20261115",
+  "review_history_note": "current_review_20261114 and original 09/11 fields are preserved historical records; their hashes/status apply to those versions only.",
+  "current_review_20261115": {
+    "date": "2026-11-15",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "status": "TECHNICALLY_VERIFIED_PENDING_RECIPIENT_AND_FORMAL_ACCEPTANCE",
+    "base_review": "current_review_20261114",
+    "scope": "Leader-confirmed effective date and current handoff availability; Markdown/Office synchronization. No training, Evaluation rerun, model or cutoff/config changes.",
+    "production_lock": {
+      "reference": "TV3/docs/proposed_method/P_LOCK.md",
+      "official_decision": "https://github.com/KatoPan625/Computer_Vision_41/issues/9",
+      "decision_published_at_utc": "2026-11-13T05:39:07Z",
+      "decision_published_at_local": "2026-11-13T12:39:07+07:00",
+      "effective_lock_date": "2026-11-13",
+      "checkpoint_sha256": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+      "confidence_cutoff": 0.3,
+      "config": {
+        "clip_limit": 2.0,
+        "tile_grid_size": [
+          8,
+          8
+        ],
+        "reduction": 8,
+        "image_size": 640,
+        "clahe_enabled": true,
+        "ca_enabled": true
+      },
+      "policy": "Khóa sau E1, không chọn lại theo Evaluation",
+      "effective_lock_date_confirmation": "https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184"
+    },
+    "artifacts": {
+      "docx": {
+        "path": "TV3/deliverables/p05/TV3_P05_method.docx",
+        "bytes": 1727176,
+        "sha256": "112d979425c1677361b22c0eec053637df3edf0e2ac848ca061edef38c315e34",
+        "page_count": 8,
+        "native_omml_equations": 7,
+        "render_directory": "TV3/deliverables/p05/_qa/docx_20261115",
+        "all_pages_visually_inspected": true
+      },
+      "pptx": {
+        "path": "TV3/deliverables/p05/TV3_P05_slides.pptx",
+        "bytes": 2169589,
+        "sha256": "cf9ecc41a47ef12cc05bb2d8842cf8377d44dd4536f722a9496bec40042c7795",
+        "slide_count": 6,
+        "speaker_notes_count": 6,
+        "render_directory": "TV3/deliverables/p05/_qa/slides-1794678131494",
+        "all_slides_visually_inspected": true
+      }
+    },
+    "verification": {
+      "local_markdown_links_checked": 220,
+      "protected_files_hash_unchanged": 21,
+      "historical_p05_sections_unchanged": true,
+      "production_settings_unchanged": true,
+      "office_zip_crc_pass": true,
+      "pptx_package_findings": 0,
+      "pptx_layout_findings": 0,
+      "pptx_layout_warnings": 0,
+      "pptx_first_party_reimport_passed": true,
+      "pptx_validation_receipt": "TV3/deliverables/p05/_qa/slides-1794678131494/validation.json",
+      "native_microsoft_office_verified": false,
+      "local_full_unit_suite_rerun": false,
+      "ci_note": "GitHub PR20 checks apply only to their head SHA; see live PR for the latest pushed commit."
+    },
+    "pending": [
+      "Đạt confirms receipt, Office opening and suitability for report integration.",
+      "Formal P05 acceptance remains with the assigned reviewers.",
+      "E2 quality metrics/consistent-training reduction study and E4 protocol/results remain as described in P05 README."
+    ],
+    "changed_files_sha256": [
+      {
+        "path": "TV3/README.md",
+        "bytes": 49917,
+        "sha256": "10438c7802d984bd9da578e02fac7a6a25995c8c38f16ecbc6dd3c9c5b5d5aa9"
+      },
+      {
+        "path": "TV3/configs/p_finetune_requirements.json",
+        "bytes": 4680,
+        "sha256": "69310b29576fca570582a2c5150e42c62b1fba5ec27118505a65c617a86d7004"
+      },
+      {
+        "path": "TV3/deliverables/P02_CHECKPOINT_HANDOFF_20261109.md",
+        "bytes": 17614,
+        "sha256": "2c0b4f36ac57cfbd40e88ad6910600bc8ba4a449434133b91e24f5d1de166d57"
+      },
+      {
+        "path": "TV3/deliverables/TV3_to_TV2_20261108_BAN_GIAO.md",
+        "bytes": 13615,
+        "sha256": "49b33db9734ce09d8cc6401674bcb804c0de92e78de4e674722ddaf24f46d991"
+      },
+      {
+        "path": "TV3/deliverables/p05/README.md",
+        "bytes": 13331,
+        "sha256": "b30d0639ea8e5d3047a2de6fd0f1c66fe2d1469d5a9b74ea2fb42ca18bf174a1"
+      },
+      {
+        "path": "TV3/deliverables/p05/TV3_P05_method.docx",
+        "bytes": 1727176,
+        "sha256": "112d979425c1677361b22c0eec053637df3edf0e2ac848ca061edef38c315e34"
+      },
+      {
+        "path": "TV3/deliverables/p05/TV3_P05_slides.pptx",
+        "bytes": 2169589,
+        "sha256": "cf9ecc41a47ef12cc05bb2d8842cf8377d44dd4536f722a9496bec40042c7795"
+      },
+      {
+        "path": "TV3/deliverables/p05/checklist_acceptance.md",
+        "bytes": 14836,
+        "sha256": "26d4cc5ce0a69ec5ffb7b108329c7ccedda03dc93fe9c7c6de16ede7dda30c5b"
+      },
+      {
+        "path": "TV3/docs/proposed_method/P04_handoff.md",
+        "bytes": 13334,
+        "sha256": "86671fe3969336d1752e42dcb0c32b779e137a354b712725e7a8610f0a18052c"
+      },
+      {
+        "path": "TV3/docs/proposed_method/P04_plan.md",
+        "bytes": 5917,
+        "sha256": "d41d083ff2458f0f690f2fe8d0ba8a72b8006dde82474095a3f5590f7e8b02ce"
+      },
+      {
+        "path": "TV3/docs/proposed_method/P05_plan.md",
+        "bytes": 4347,
+        "sha256": "4930a3bdf903370b67339de84c2126c2c207bee28d463601307622472fa9a606"
+      },
+      {
+        "path": "TV3/docs/proposed_method/P_LOCK.md",
+        "bytes": 9210,
+        "sha256": "6ca277fe2439fd5a9b79236cf2c18a962c382b03b39b83876e85b48698d260ac"
+      },
+      {
+        "path": "TV3/docs/proposed_method/qna.md",
+        "bytes": 7056,
+        "sha256": "d186c88e126f4ab477da5a29966ad7318355951d36e889179fa941ce71cdeb51"
+      },
+      {
+        "path": "TV3/docs/proposed_method/slide_outline.md",
+        "bytes": 8534,
+        "sha256": "ed24f8fdae00a1f9dba7dd4a8ed57b9cc03d768965d5a09ca5d80bc2054f3169"
+      },
+      {
+        "path": "TV3/reports/proposed_method/development_observations.md",
+        "bytes": 5566,
+        "sha256": "afdf5fa348dd74f7a41eb0c8ade71959f9601fb89571b606378713f428c499a1"
+      },
+      {
+        "path": "TV3/reports/proposed_method/figures_manifest.md",
+        "bytes": 16965,
+        "sha256": "3fe189970b9e97dd3f24f1520a201dc93ddd0dc7f37cddc9c1531d6197ad3499"
+      },
+      {
+        "path": "TV3/reports/proposed_method/method_section.md",
+        "bytes": 19367,
+        "sha256": "2ef661114f13c1e04c06fbd46f39f5e447c506578578303aee20e8974f887f09"
+      },
+      {
+        "path": "TV3/reports/proposed_method/references.md",
+        "bytes": 8989,
+        "sha256": "30c69cdf3b377a04e0e74c211d4972e23b7da593e7b727090b1e7ffbd1b34a32"
+      },
+      {
+        "path": "TV3/scripts/proposed_method/build_p05_slides.mjs",
+        "bytes": 22419,
+        "sha256": "4d19952092ae40f35e7bc8bbe22541f18733ba5d937a6634cd78f92ec1731aa0"
+      }
+    ]
   }
 }

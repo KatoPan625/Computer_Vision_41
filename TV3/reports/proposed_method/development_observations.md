@@ -1,10 +1,10 @@
 # Quan sát Development dùng cho P05
 
-Cập nhật 14/11/2026. Bằng chứng Development, Evaluation và kiểm kỹ thuật được tách theo phạm vi dưới đây. P05 đọc kết quả đã xuất; không chạy lại Evaluation hoặc training.
+Cập nhật 15/11/2026. Bằng chứng Development, Evaluation và kiểm kỹ thuật được tách theo phạm vi dưới đây. P05 đọc kết quả đã xuất; không chạy lại Evaluation hoặc training.
 
 ## Trạng thái hiện hành ngày 14/11
 
-Production đã khóa **clip2/grid8/r8/input640/Full ON, cutoff 0.30**, checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e` theo [P_LOCK](../../docs/proposed_method/P_LOCK.md). Ngày khóa: **Chưa xác minh ngày xác nhận chính thức**. **Khóa sau E1, không chọn lại theo Evaluation.**
+Production đã khóa **clip2/grid8/r8/input640/Full ON, cutoff 0.30**, checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e` theo [P_LOCK](../../docs/proposed_method/P_LOCK.md). Ngày khóa: **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184). **Khóa sau E1, không chọn lại theo Evaluation.**
 
 Đã có sáu JSON Development inference-only `clip{1,2,4}_ca_{on,off}.json`, mỗi run 18 inner-validation, cùng weights. Không retraining, scoring, chọn cấu hình hoặc đọc Evaluation trong các run mới. Sáu output khác nhau; clip2/CA ON khớp nguyên predictions lịch sử `predictions_full_validation18.json`.
 
@@ -30,7 +30,7 @@ Các tổng trên ở **score floor 0.001**, là số prediction, không phải 
 
 Ảnh slide 2 là Japan_000087 thuộc train. Japan_000070 và Japan_000345 thuộc inner-validation đã dùng chọn epoch; không gọi là test độc lập. Feature hiển thị bằng mean(abs(feature), channel), cùng thang trước/sau trong mỗi ID; không so cường độ tuyệt đối giữa các ID có scale khác nhau. Không dùng diagnostic chọn epoch làm kết quả Evaluation.
 
-Đường cache trong bảng là provenance gốc. [Metadata portable](../../deliverables/p05/assets/P03_metadata_20261108.json), tám PNG cũ và bảy asset bổ sung đã nằm trong gói P05 chuẩn bị review. [Index bàn giao](../../deliverables/TV3_to_TV2_20261108_verification.json) ánh xạ tên/hash và chỉ số excerpt; không cần sửa metadata cũ. Các file mới chưa stage/commit, không tự khẳng định người nhận đã có trong clone.
+Đường cache trong bảng là provenance gốc. [Metadata portable](../../deliverables/p05/assets/P03_metadata_20261108.json), tám PNG cũ và bảy asset bổ sung đã nằm trong gói P05 chuẩn bị review. [Index bàn giao](../../deliverables/TV3_to_TV2_20261108_verification.json) ánh xạ tên/hash và chỉ số excerpt; không cần sửa metadata cũ. Các file bổ sung đã được commit trong PR #20; người nhận cần lấy đúng nhánh/commit bàn giao.
 
 ## Đối chiếu Evaluation đã xuất
 

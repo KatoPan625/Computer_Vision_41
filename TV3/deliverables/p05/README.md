@@ -1,10 +1,10 @@
 # Gói nội dung P05
 
-## Bản hiện hành — 14/11/2026
+## Bản hiện hành — 15/11/2026
 
 **Phần kỹ thuật P05 sẵn chuyển review/ghép báo cáo; chưa có nghiệm thu chính thức.** Bản hiện hành có lý thuyết/phương pháp, sơ đồ, ảnh trung gian và bảng E1/E3 có nguồn. Sáu run E2 Development đã xuất thật; chưa có metric chất lượng, checkpoint r4/r16 hoặc kết quả E4 đã xác nhận.
 
-Production theo [P_LOCK](../../docs/proposed_method/P_LOCK.md): **clip2/grid8/r8/input640, Full ON, cutoff 0.30**, checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`. Issue #9 do KatoPan625 tạo 13/11/2026 12:39:07 +07 (`2026-11-13T05:39:07Z`); ngày khóa có hiệu lực: **Chưa xác minh ngày xác nhận chính thức**. **Khóa sau E1, không chọn lại theo Evaluation.** Cấu hình/cutoff không còn chờ chọn lại M04.
+Production theo [P_LOCK](../../docs/proposed_method/P_LOCK.md): **clip2/grid8/r8/input640, Full ON, cutoff 0.30**, checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`. Issue #9 do KatoPan625 tạo 13/11/2026 12:39:07 +07 (`2026-11-13T05:39:07Z`); ngày khóa có hiệu lực: **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184). **Khóa sau E1, không chọn lại theo Evaluation.** Cấu hình/cutoff không còn chờ chọn lại M04.
 
 | Sản phẩm hiện hành | Nội dung / cách nhận |
 |---|---|
@@ -18,7 +18,7 @@ E1 AP50 của P=0.03265594, thấp hơn A=0.04293917 và B=0.07837485. E3 CLAHE 
 
 ### Nhận ảnh và source có thể truy cập
 
-Office nhúng ảnh để mở độc lập. [assets/](assets/) giữ tám PNG P03 cũ nguyên byte, thêm metadata nguyên byte, năm PNG Japan_000345 và NPZ excerpt thật; tổng 13 PNG P03 và hai sơ đồ SVG/PNG. Metadata giữ đường nguồn máy cũ và danh sách 30 artifact; gói nhỏ chỉ có tập con ánh xạ trong [verification bàn giao](../TV3_to_TV2_20261108_verification.json). Excerpt giữ full gates và một số lát cắt, không thay full tensor NPZ. Bảy asset mới đang là thay đổi chưa stage/commit, chưa tự đến clone người nhận.
+Office nhúng ảnh để mở độc lập. [assets/](assets/) giữ tám PNG P03 cũ nguyên byte, thêm metadata nguyên byte, năm PNG Japan_000345 và NPZ excerpt thật; tổng 13 PNG P03 và hai sơ đồ SVG/PNG. Metadata giữ đường nguồn máy cũ và danh sách 30 artifact; gói nhỏ chỉ có tập con ánh xạ trong [verification bàn giao](../TV3_to_TV2_20261108_verification.json). Excerpt giữ full gates và một số lát cắt, không thay full tensor NPZ. Bảy asset bổ sung đã được commit trong PR #20; người nhận cần lấy nhánh PR hoặc commit bàn giao để có đầy đủ file.
 
 [Nguồn train P02 portable](../p02_training_source_20261107/) gồm 11 file nguyên byte (tám source và ba metadata), cùng chỉ mục trong verification bàn giao. Run 07/11 dùng OpenCV CLAHE, production/preview NumPy được kiểm tương thích trên Development; không đổi provenance hoặc khẳng định đã tái lập training sạch trên máy nhận. Full tensor/log/dataset chưa nằm hết trong gói nhỏ; nhận riêng khi cần theo [bàn giao P02/P03](../TV3_to_TV2_20261108_BAN_GIAO.md). Dùng API `load_checkpoint/predict`, không dùng builder P05 để chạy P.
 
@@ -28,7 +28,13 @@ M04/E2 chờ Tiến xử lý fallback runner R1/R2 và chấm Development đúng
 
 Sheet live được rà soát ngày 14/11 ghi P01/P02/P03 hoàn thành, P04 đang làm, P05 chưa bắt đầu (Khôi, hạn 23/11), tất cả Duyệt=false. Gói kỹ thuật không thay Sheet hay nghiệm thu người kiểm tra. Windows native 315 passed, 0 failed/skipped/warnings chỉ thuộc commit `63a382d8032e40a712004cad1807a012f4a72cc2`, run `43591100828`, job `132435801271`; chưa kiểm các cập nhật hiện tại.
 
-Lượt P05 hiện tại chỉ đối chiếu kết quả lưu sẵn và đóng gói/render Office, không lặp Linux unit suite, training hoặc Evaluation. Không stage/commit/push, tạo PR, merge hoặc đóng Issue. Tái xuất theo hướng dẫn lịch sử bên dưới rồi render lại toàn bộ; môi trường xuất Office khác môi trường P. Không dùng verification/checksum 09/11 cho binary mới.
+Lượt cập nhật ngày 15/11 chỉ đối chiếu kết quả lưu sẵn và đóng gói/render Office, không chạy training hoặc Evaluation. Theo yêu cầu của Khôi, bản sửa được đưa lên PR #20 để kiểm CI/review và bàn giao cho Đạt qua Issue #11; không đóng Issue hay tự xác nhận nghiệm thu. Tái xuất theo hướng dẫn lịch sử bên dưới rồi render lại toàn bộ; môi trường xuất Office khác môi trường P. Không dùng verification/checksum 09/11 cho binary mới.
+
+### Bản cập nhật ngày khóa và bàn giao 15/11/2026
+
+Đã đồng bộ ngày khóa có hiệu lực **13/11/2026** theo comment của leader trong Markdown, Word và slide 6/notes. DOCX tám trang và PPTX sáu slide đã xuất lại, render và xem từng trang/slide; kiểm package/layout PPTX không có finding hoặc warning. Chưa kiểm bằng Microsoft Office desktop. Hash và phạm vi kiểm mới nằm ở `current_review_20261115` trong [inventory](evidence_inventory.json); hồ sơ 09/11 và 14/11 giữ nguyên để truy vết.
+
+Đạt nhận DOCX/PPTX ở bảng sản phẩm phía trên, nguồn Markdown trong `TV3/reports/proposed_method/`, outline/Q&A trong `TV3/docs/proposed_method/` và hình/sơ đồ trong `assets/`. Nhờ xác nhận đã nhận, mở được hai file Office và dùng được để ghép báo cáo. Trạng thái bàn giao/nghiệm thu cập nhật trong [Issue #11](https://github.com/KatoPan625/Computer_Vision_41/issues/11); nhận gói không tự đồng nghĩa nghiệm thu. Các phần còn chờ E2/E4 và xác nhận nhóm được liệt kê riêng phía trên.
 
 ## Hồ sơ gói và kiểm lịch sử ngày 09/11/2026
 

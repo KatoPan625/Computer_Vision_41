@@ -1,6 +1,6 @@
 # Phương pháp phát hiện vết nứt tương phản thấp
 
-Khôi, TV3, cập nhật 14/11/2026. Phần phương pháp và bằng chứng hiện có cho P05, sẵn chuyển Đạt ghép vào báo cáo chung. Production P đã khóa clip2, grid8, reduction8, input640, full ON và cutoff 0.30. E1 và E3 đã có kết quả Evaluation lưu sẵn, không hỗ trợ kết luận P vượt baseline. Phần đóng góp kỹ thuật TV3 sẵn bàn giao; nghiệm thu nhóm vẫn chờ xác nhận.
+Khôi, TV3, cập nhật 15/11/2026. Phần phương pháp và bằng chứng hiện có cho P05, sẵn chuyển Đạt ghép vào báo cáo chung. Production P đã khóa clip2, grid8, reduction8, input640, full ON và cutoff 0.30. E1 và E3 đã có kết quả Evaluation lưu sẵn, không hỗ trợ kết luận P vượt baseline. Phần đóng góp kỹ thuật TV3 sẵn bàn giao; nghiệm thu nhóm vẫn chờ xác nhận.
 
 ## 1 Bài toán và cơ sở đề xuất
 
@@ -84,7 +84,7 @@ Checkpoint production đã khóa là `TV3/results/p02_finetune/20261107T184550+0
 
 Run ngày 07/11 dùng CLAHE OpenCV. Source hiện tại dùng CLAHE NumPy; bằng chứng ngày 08/11 ghi L/BGR khớp từng pixel trên 63 Development với clip 1/2/4 và so sánh predict/feature ở ba ID. Đây là kiểm tương thích trong miền đã đo, không đổi provenance thành run train NumPy và không bảo đảm mọi ảnh/máy. Checkpoint chọn epoch bằng AP50 inner-validation của backend TV2; đó là tuning diagnostic, chưa phải metric nhóm nghiệm thu. P05 không dùng giá trị diagnostic này để xếp hạng P với baseline.
 
-Issue #9 do leader KatoPan625 tạo lúc 13/11/2026 05:39:07 UTC, tức 12:39:07 giờ Việt Nam. Đây là thời điểm tạo issue, không suy thành ngày hiệu lực khóa. Ngày xác nhận khóa: **Chưa xác minh ngày xác nhận chính thức**. **Khóa sau E1, không chọn lại theo Evaluation.** P05 giữ nguyên checkpoint, cutoff và cấu hình. Xem [P_LOCK](../../docs/proposed_method/P_LOCK.md).
+Issue #9 do leader KatoPan625 tạo lúc 13/11/2026 05:39:07 UTC, tức 12:39:07 giờ Việt Nam. Đây là thời điểm tạo issue. Ngày khóa có hiệu lực: **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184). **Khóa sau E1, không chọn lại theo Evaluation.** P05 giữ nguyên checkpoint, cutoff và cấu hình. Xem [P_LOCK](../../docs/proposed_method/P_LOCK.md).
 
 ## 6 Minh họa và bằng chứng thực nghiệm
 

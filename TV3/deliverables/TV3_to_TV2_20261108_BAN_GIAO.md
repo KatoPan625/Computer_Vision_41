@@ -8,7 +8,7 @@ SHA256 **`972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`**,
 **cutoff 0.30**, Full ON clip2/grid8/r8/input640. Hồ sơ E1/E3 ghi cùng
 checkpoint/cutoff; E4 phải dùng bản khóa khi có protocol, chưa xác nhận E4 đã
 chạy. **Khóa sau E1, không chọn lại theo Evaluation.** Ngày khóa có hiệu lực:
-**Chưa xác minh ngày xác nhận chính thức**. Các câu chưa có cutoff/còn chờ khóa
+**13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184). Các câu chưa có cutoff/còn chờ khóa
 ở hồ sơ 08/11 bên dưới là lịch sử và được cập nhật bởi mục này.
 
 **Checkpoint đã có trong Git** tại đường gốc được ghi bên dưới. Các mục khác
@@ -35,10 +35,9 @@ khớp 8/8; archive này là nguồn đối chiếu byte cho run 07/11. Đã sao
 byte chúng vào [snapshot source P02](p02_training_source_20261107/) cùng
 `training_metadata/{training_config.json,training_result.json,history.jsonl}`.
 **11 file/67,340 bytes**, giữ cấu trúc đường gốc và metadata lịch sử, đều
-không bị ignore; file mới chưa stage/commit. Verification JSON liệt kê từng
+không bị ignore và đã được commit trong PR #20. Verification JSON liệt kê từng
 đường/hash ở `current_review_20261114.training_source.files`. Source snapshot
-này có thể nhận cùng phần thay đổi đề xuất; chưa tuyên bố clone hiện tại có
-chúng hoặc đã có biên nhận từ người nhận.
+này nhận được khi lấy đúng nhánh/commit bàn giao; chưa có biên nhận từ người nhận.
 Source hiện tại khác ở launcher `finetune_p.py`, `preprocessing.py`,
 `training.py` và dependency `TV2/src/dataset.py`; không dùng checkout revision
 đơn lẻ để khẳng định đã tái lập source train. Training dùng CLAHE OpenCV,
@@ -51,8 +50,8 @@ ngoài tám file vẫn cần kiểm trên máy nhận trước lượt train đ�
 Tám PNG P03 hiện đã được Git theo dõi ở
 [assets của gói P05](p05/assets/), gồm raw/output `Japan_000070`, L trước/sau
 `Japan_000087` và raw/output/P3 trước/sau `Japan_000345`. Các file bổ sung
-cùng thư mục dưới đây chuẩn bị để review/đưa vào Git sau này; **hiện chưa
-stage/commit**, không tuyên bố đã có trong clone của người nhận:
+cùng thư mục dưới đây **đã được commit trong PR #20**; người nhận cần lấy
+đúng nhánh/commit bàn giao để có đầy đủ:
 
 | File trong `TV3/deliverables/p05/assets/` | Nội dung và giới hạn |
 |---|---|

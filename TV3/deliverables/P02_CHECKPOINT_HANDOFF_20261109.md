@@ -6,7 +6,7 @@
 Quyết định production hiện hành ở [P_LOCK](../docs/proposed_method/P_LOCK.md):
 leader khóa **cùng checkpoint dưới đây và cutoff 0.30** cho E1/E3/E4. E1/E3 đã
 có hồ sơ ghi cùng hash/cutoff; chỉ đạo E4 không chứng minh E4 đã chạy.
-Ngày khóa có hiệu lực **chưa xác minh ngày xác nhận chính thức**. Các câu
+Ngày khóa có hiệu lực **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184). Các câu
 “calibration bị chặn”, “chưa có cutoff”, “chưa chạy E3” trong phần 09/11 bên
 dưới chỉ mô tả thời điểm đó; không dùng chúng làm trạng thái hiện tại hoặc
 chạy lại calibration/chọn lại P. **Khóa sau E1, không chọn lại theo Evaluation.**
@@ -48,7 +48,8 @@ Run 07/11 dùng **CLAHE OpenCV**; production hiện tại dùng **CLAHE NumPy** 
 kiểm tương đương trên Development. Giữ nguyên phân biệt này và guard source
 mismatch của `p04_handoff.py`; không sửa snapshot/hash để ép PASS.
 
-Archive source, log/manifest/dataset và ZIP lịch sử **không có trong Git**.
+Full archive, log/manifest/dataset và ZIP lịch sử **không có đầy đủ trong Git**;
+snapshot source/metadata nhỏ bên dưới đã được commit trong PR #20.
 Bản ZIP hiện có `TV3/deliverables/TV3_to_TV2_20261108.zip` là 118,205,901 bytes,
 SHA256 `0c7f1a1848ecbf9efc82adf0608dbe493fd7611cfebbf2dd5bf7f5f27e83ccb2`;
 trong ZIP, source nằm dưới
@@ -57,8 +58,8 @@ trong ZIP, source nằm dưới
 vào [snapshot source P02](p02_training_source_20261107/), giữ đường tương đối
 `TV3/`/`TV2/`, và ba file gốc
 `training_metadata/{training_config.json,training_result.json,history.jsonl}`.
-Cả **11 file/67,340 bytes** khớp bản gốc, không bị ignore; đây là file mới
-chưa stage/commit, chưa có trong clone hiện hành. Đường/hash từng file ở
+Cả **11 file/67,340 bytes** khớp bản gốc, không bị ignore và đã được commit
+trong PR #20; người nhận cần lấy đúng nhánh/commit bàn giao. Đường/hash từng file ở
 `current_review_20261114.training_source.files` của verification JSON. Snapshot
 nhỏ này không thay toàn bộ ZIP, dataset hoặc môi trường lịch sử.
 
@@ -76,8 +77,8 @@ và trường `current_review_20261114.p03_shareable` trong
 [verification JSON](TV3_to_TV2_20261108_verification.json) để biết đường file,
 SHA256, cách đọc tensor và giới hạn gói nhỏ. Tám PNG P03 đã theo dõi nằm tại
 `TV3/deliverables/p05/assets/`; metadata/bước/gate/tensor bổ sung cùng thư mục
-chỉ lấy từ export đã có, không chạy inference mới. Các file bổ sung chưa
-stage/commit trong lượt này; chưa tuyên bố clone hiện tại có chúng.
+chỉ lấy từ export đã có, không chạy inference mới. Các file bổ sung đã được
+commit trong PR #20; người nhận cần lấy đúng nhánh/commit bàn giao.
 
 Kiểm Windows native đã được báo cáo **315 passed, 0 failed, 0 skipped** tại
 commit **`63a382d`**; chỉ áp dụng commit đó, không phải kết quả chạy lại cho

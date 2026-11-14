@@ -2,9 +2,9 @@
 
 ## Danh mục hiện hành — 14/11/2026
 
-**P05 sẵn review kỹ thuật, chưa nghiệm thu chính thức.** Production đã khóa theo [P_LOCK](../../docs/proposed_method/P_LOCK.md): clip2/grid8/r8/input640, Full ON, cutoff 0.30, checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`. Ngày khóa: **Chưa xác minh ngày xác nhận chính thức**. **Khóa sau E1, không chọn lại theo Evaluation.** Trạng thái chờ khóa ở mục lịch sử bên dưới đã được thay thế.
+**P05 sẵn review kỹ thuật, chưa nghiệm thu chính thức.** Production đã khóa theo [P_LOCK](../../docs/proposed_method/P_LOCK.md): clip2/grid8/r8/input640, Full ON, cutoff 0.30, checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`. Ngày khóa: **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184). **Khóa sau E1, không chọn lại theo Evaluation.** Trạng thái chờ khóa ở mục lịch sử bên dưới đã được thay thế.
 
-Tám PNG A01–A08 giữ nguyên byte/hash của preview 08/11. Gói hiện có thêm metadata nguyên byte, năm PNG Japan_000345 và một NPZ excerpt. Tổng cộng **13 PNG P03**; bảy file bổ sung chưa stage/commit. Không chạy lại model/export để tạo minh chứng. Đọc [bàn giao P02/P03](../../deliverables/TV3_to_TV2_20261108_BAN_GIAO.md) và [index ánh xạ/hash](../../deliverables/TV3_to_TV2_20261108_verification.json), trường `current_review_20261114.p03_shareable`.
+Tám PNG A01–A08 giữ nguyên byte/hash của preview 08/11. Gói hiện có thêm metadata nguyên byte, năm PNG Japan_000345 và một NPZ excerpt. Tổng cộng **13 PNG P03**; bảy file bổ sung đã được commit trong PR #20. Không chạy lại model/export để tạo minh chứng. Đọc [bàn giao P02/P03](../../deliverables/TV3_to_TV2_20261108_BAN_GIAO.md) và [index ánh xạ/hash](../../deliverables/TV3_to_TV2_20261108_verification.json), trường `current_review_20261114.p03_shareable`.
 
 Metadata chia sẻ: [P03_metadata_20261108.json](../../deliverables/p05/assets/P03_metadata_20261108.json), SHA256 `8cd75f0cbef506de10aa6e1607e0fcb83f0188fbc6496286f4c8d21643d87c03`. Metadata vẫn giữ đường máy xuất và liệt kê cả 30 artifact lịch sử; không có nghĩa tất cả được kèm gói nhỏ. Khi nhận/biên tập dùng đường `assets/` dưới đây, không dựa vào cache riêng.
 

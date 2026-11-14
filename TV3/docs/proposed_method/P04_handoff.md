@@ -1,6 +1,6 @@
 # P04 — hỗ trợ E2–E4 và bản khóa production P
 
-Leader **KatoPan625** đã khóa checkpoint/config/cutoff P theo [Issue #9](https://github.com/KatoPan625/Computer_Vision_41/issues/9); [P_LOCK.md](P_LOCK.md) là hồ sơ chính thức. **Khóa sau E1, không chọn lại theo Evaluation.** Ngày khóa có hiệu lực: **Chưa xác minh ngày xác nhận chính thức**. Không dùng hạn 15/11, ngày train hoặc ngày hồ sơ E1/E3 làm ngày khóa.
+Leader **KatoPan625** đã khóa checkpoint/config/cutoff P theo [Issue #9](https://github.com/KatoPan625/Computer_Vision_41/issues/9); [P_LOCK.md](P_LOCK.md) là hồ sơ chính thức. **Khóa sau E1, không chọn lại theo Evaluation.** Ngày khóa có hiệu lực: **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184). Không dùng hạn 15/11, ngày train hoặc ngày hồ sơ E1/E3 làm ngày khóa.
 
 Issue #9 được tạo/công bố lúc **13/11/2026 12:39:07 UTC+07:00** (`created_at=2026-11-13T05:39:07Z`). Đây là mốc công bố nguồn quyết định, không đồng nhất với ngày khóa có hiệu lực. Leader yêu cầu E1/E3/E4 dùng cùng checkpoint/cutoff; E2 chỉ khảo sát trên Development, không dùng kết quả để chọn lại P hoặc chạy lại E1. Evaluation đã mở cho E1 ngày 09/11/2026; mốc mở Evaluation không xác định ngày khóa.
 
