@@ -28,6 +28,7 @@ Cấu trúc TV1 trong nhánh sạch:
 TV1/
 ├── README.md
 ├── DATA_DOCUMENTATION_TV1_revised.md
+├── CODE_GUIDE_TV1.md
 ├── run_e3_ablation.py
 ├── run_p_inner_validation.py
 └── results/
@@ -119,6 +120,10 @@ inner-validation và sử dụng ở mức `0.30` cho phép so sánh tại ngư�
     riêng từng cấu hình.
 
 ## 5. Script và cách chạy
+
+Giải thích chi tiết luồng hoạt động, các file đầu vào/đầu ra và cách
+chạy lại an toàn được ghi trong
+[`CODE_GUIDE_TV1.md`](CODE_GUIDE_TV1.md).
 
 Các script E3 có thể phụ thuộc vào source của TV3, công cụ của TV4, dữ
 liệu và split file do các thành viên quản lý. Chạy lệnh từ thư mục gốc
