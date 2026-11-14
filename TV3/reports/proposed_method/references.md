@@ -1,8 +1,18 @@
 # Nguồn tham khảo P05
 
-Kiểm ngày 09/11/2026. Số [1]–[5] thống nhất với phần báo cáo và notes trong slide. Không coi tài liệu website mới nhất là chứng cứ cho graph/runtime lịch sử.
+Nguồn công khai đã được kiểm ngày 09/11/2026; nguồn nội bộ cập nhật ngày 14/11/2026. Lượt cập nhật nội bộ không được ghi thành lần đọc lại website. Số [1]–[5] thống nhất với phần báo cáo và notes trong slide. Không coi tài liệu website mới nhất là chứng cứ cho graph/runtime lịch sử.
 
-## Nguồn công khai
+## Nguồn hiện hành ngày 14/11/2026
+
+- [P_LOCK](../../docs/proposed_method/P_LOCK.md): SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`, clip2/grid8/r8/input640, Full ON, cutoff 0.30. Issue #9 do KatoPan625 tạo `2026-11-13T05:39:07Z` = 13/11/2026 12:39:07 +07. Ngày hiệu lực: **Chưa xác minh ngày xác nhận chính thức**. **Khóa sau E1, không chọn lại theo Evaluation.**
+- [E1 CSV](../../../TV2/reports/tv2_e1_20261109/e1_results.csv), [replay manifest](../../../TV2/reports/tv2_e1_20261109/e1_replay_manifest.json), [authorized protocol](../../../TV2/deliverables/E1_authorized_20261109/authorized_protocol.json): E1 ALL 27 ảnh / 42 GT, pycocotools 2.0.11, An cho phép mở 09/11, cutoff A/B/C/P = 0.15/0.05/0.10/0.30. P chưa vượt A/B; E1 không chứng minh M04/E2 hoàn tất.
+- [E3 manifest](../../../TV1/results/e3/evaluation/e3_run_manifest.json): full/clahe_off/ca_off/both_off dùng cùng checkpoint, 27 Evaluation / 42 GT và cutoff 0.30, không retraining. CLAHE OFF có AP50 cao hơn Full nhưng P/R/F1 tại cutoff đều bằng 0. Đây là runtime ablation, không phải bốn model train độc lập.
+- [E2 Development JSON](../../deliverables/e2_development_20261114/), [P04_handoff](../../docs/proposed_method/P04_handoff.md#e2-development-inference-only): sáu prediction run inference-only ngày 14/11, mỗi run 18 inner-validation; chưa có metric chất lượng, checkpoint r4/r16 hoặc kết luận tối ưu.
+- [P03 metadata portable](../../deliverables/p05/assets/P03_metadata_20261108.json), [bàn giao P02/P03](../../deliverables/TV3_to_TV2_20261108_BAN_GIAO.md), [index hash](../../deliverables/TV3_to_TV2_20261108_verification.json): metadata nguyên byte và ánh xạ asset chia sẻ, không phụ thuộc đường cache riêng để đọc gói nhỏ. Metadata liệt kê cả artifact lịch sử chưa có trong gói nhỏ; tensor excerpt không thay full NPZ.
+- [Snapshot source train 07/11](../../deliverables/p02_training_source_20261107/): 11 file gồm tám source nguyên byte và ba metadata. Run gốc dùng OpenCV CLAHE, không đổi thành NumPy hoặc tuyên bố tái lập sạch trên máy nhận.
+- [Sheet](https://docs.google.com/spreadsheets/d/1U3eKPJvzB_JJO3hENR_-Q1INyRrexBu0mec9x0Op7AE/edit), live được rà soát ngày 14/11: P01/P02/P03 hoàn thành, P04 đang làm, P05 chưa bắt đầu; tất cả Duyệt=false. P05 thuộc Khôi, hạn 23/11. Không sửa Sheet hoặc snapshot 09/11.
+
+## Nguồn công khai — kiểm lịch sử ngày 09/11/2026
 
 | Số | Thông tin thư mục có thể kiểm chứng | Hỗ trợ nội dung | Kiểm nguồn |
 |---|---|---|---|
@@ -14,17 +24,17 @@ Kiểm ngày 09/11/2026. Số [1]–[5] thống nhất với phần báo cáo v�
 
 Không thêm DOI/trang hội nghị chưa đối chiếu. P05 không thay R01/R04 hoặc tự nhận đã hoàn thành tổng quan ≥3 công trình của TV5. Các tài liệu này đủ kiểm chứng cơ chế đang viết, không tự đáp ứng mọi số lượng nguồn của báo cáo chung.
 
-## Nguồn nội bộ và thứ tự ưu tiên
+## Nguồn nội bộ nền và snapshot lịch sử
 
 - [P01_theory.md](../../docs/proposed_method/P01_theory.md): lý thuyết, H1–H4 và đề xuất E4 gốc. Giữ nguyên toàn file và marker preregistration; các câu trạng thái 04–05/11 là lịch sử.
 - [Biên bản kỹ thuật 08/11](technical_acceptance_20261108.md): phân biệt NumPy hiện tại/run OpenCV cũ, test lịch sử, tình trạng P01/YC06/P04 và giới hạn nghiệm thu.
 - [P04_handoff.md](../../docs/proposed_method/P04_handoff.md), [P04_support](P04_support_20261108.md): danh mục khảo sát và công tắc; không lấy candidate lịch sử làm khóa source hiện tại.
-- [Cấu hình P](../../configs/p03_default.json), [registry](../../configs/p04_variants.json), [contract chờ xác nhận](../../configs/p04_integration_contract.json), [run requirements](../../configs/p_finetune_requirements.json).
+- [Cấu hình P](../../configs/p03_default.json), [registry](../../configs/p04_variants.json), [contract tích hợp](../../configs/p04_integration_contract.json), [run requirements](../../configs/p_finetune_requirements.json).
 - [Fine-tune](P02_finetune_20261107.md) và [verification](p02_finetune_verification_20261107.json): nguồn train/checkpoint, 20 epoch, split45/18, selector diagnostic. Không lấy các AP này làm Evaluation.
-- [Dataset audit](dataset_audit.md) là số liệu lịch sử; P05 không chạy lại full audit, không mở Evaluation.
+- [Dataset audit](dataset_audit.md) là số liệu lịch sử; P05 không chạy lại full audit; cập nhật14/11 chỉ đọc kết quả Evaluation đã xuất.
 - [TV2 protocol](../../../TV2/docs/detector_protocol.md), [contract P](../../../TV2/docs/p_handoff_contract.md), [TV4 protocol](../../../TV4/docs/evaluation_and_matching_protocol.md): giao diện và nguồn đánh giá cần chủ nhiệm xác nhận.
 - [Gói TV3→TV2](../../deliverables/TV3_to_TV2_20261108_BAN_GIAO.md): có gói source/weights/bằng chứng, chưa chứng minh An tiếp nhận B04.
-- [Sheet](https://docs.google.com/spreadsheets/d/1U3eKPJvzB_JJO3hENR_-Q1INyRrexBu0mec9x0Op7AE/edit), đọc live `Công việc!A9:K29` ngày09/11: P03 hoàn thành chưa duyệt, P04 đang làm, M03/M04/R02 chưa bắt đầu, B04 đang vướng, P05 chưa bắt đầu. Snapshot đọc trong P05 lưu ở [sheet_snapshot_20261109.json](../../deliverables/p05/sheet_snapshot_20261109.json); không sửa Sheet.
+- [Sheet](https://docs.google.com/spreadsheets/d/1U3eKPJvzB_JJO3hENR_-Q1INyRrexBu0mec9x0Op7AE/edit), snapshot đọc live `Công việc!A9:K29` ngày 09/11 (lịch sử): P03 hoàn thành chưa duyệt, P04 đang làm, M03/M04/R02 chưa bắt đầu, B04 đang vướng, P05 chưa bắt đầu. Snapshot đọc trong P05 lưu ở [sheet_snapshot_20261109.json](../../deliverables/p05/sheet_snapshot_20261109.json); không sửa Sheet.
 
 Khi trạng thái mâu thuẫn, dùng code/metadata thật cho mô tả implementation, dùng mốc ngày của báo cáo cho kết quả lịch sử và dùng Sheet live cho tiến độ nhóm. Tài liệu đặc tả ứng viên không thay quyết định CLAHE+CA đã triển khai.
 

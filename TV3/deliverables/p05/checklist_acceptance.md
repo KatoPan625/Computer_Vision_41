@@ -1,5 +1,47 @@
 # Checklist nghiệm thu nội dung P05
 
+## Kiểm hiện hành — 14/11/2026
+
+**P05 ĐẠT kỹ thuật trong phạm vi nội dung/đóng gói đã kiểm; CHỜ XÁC NHẬN nghiệm thu chính thức.** Cấu hình production đã khóa, không dùng trạng thái `P05_VERIFIED_DRAFT_PENDING_P04` lịch sử để nói còn chờ chọn P. Bản hiện hành dùng [P_LOCK](../../docs/proposed_method/P_LOCK.md), checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`, clip2/grid8/r8/input640, Full ON, cutoff 0.30. **Khóa sau E1, không chọn lại theo Evaluation.** Ngày khóa: **Chưa xác minh ngày xác nhận chính thức**.
+
+| Tiêu chí P05 | Trạng thái kỹ thuật | Bằng chứng / giới hạn |
+|---|---|---|
+| Lý thuyết C/F/P, công thức CLAHE/CA, pipeline và kế thừa/đóng góp | ĐẠT | method_section, references và source đã đối chiếu; không tự nhận thuật toán mới/YC06 |
+| Checkpoint/config/cutoff/nguồn quyết định đồng bộ | ĐẠT | P_LOCK, P04_handoff và Office/Markdown; mốc tạo Issue #9 13/11 12:39:07 +07 khác mốc hiệu lực chưa xác minh |
+| Bảng E1/E3 có nguồn, kết luận đúng giới hạn | ĐẠT | CSV/manifest thật; P chưa vượt A/B, CLAHE OFF AP50 cao hơn Full nhưng P/R/F1=0 tại 0.30; không chọn lại P |
+| Ảnh/sơ đồ/caption và đường nhận artifact | ĐẠT | 8 PNG cũ giữ nguyên, 7 file bổ sung portable; index P02/P03 ghi hash/shape/lát cắt; excerpt không là full NPZ |
+| DOCX/PPTX chỉnh sửa được và nhất quán với Markdown | Kiểm tại mục Office hiện hành | Hai sản phẩm Office, builders, render/QA hiện hành trong inventory; kiểm 09/11 bên dưới chỉ là lịch sử |
+| Nguồn tham khảo kiểm chứng được | ĐẠT trong phạm vi phương pháp | Năm nguồn sơ cấp [1]–[5] đã kiểm 09/11; không tự hoàn thành yêu cầu ≥3 related works của TV5 |
+| Q&A/phân tích lỗi và giới hạn H1–H4 | ĐẠT trong phạm vi biên soạn | Không dựng matching, alpha gãy hoặc chứng cứ trước-code; chưa thay Q03 hay nghiệm thu H3/E4 |
+| Nghiệm thu chính thức P05 | CHỜ XÁC NHẬN | Khôi/Đạt/người kiểm tra; Sheet vẫn Chưa bắt đầu, hạn 23/11, Duyệt=false |
+
+### Kiểm Office và tài liệu ngày 14/11
+
+[Inventory hiện hành](evidence_inventory.json), trường `current_review_20261114`, ghi kiểm/hash bản DOCX/PPTX mới; đọc kết quả đó cùng mục hiện hành này. Không sửa [verification_20261109.json](verification_20261109.json), [snapshot Sheet 09/11](sheet_snapshot_20261109.json) hoặc các SHA provenance để ép khớp source mới. Chỉ chạy kiểm nội dung/link/hash/package/render cần thiết; **không chạy lại Linux unit suite**. Windows native **315 passed, 0 failed, 0 skipped, 0 warnings** chỉ áp dụng commit `63a382d8032e40a712004cad1807a012f4a72cc2`, run `43591100828`, job `132435801271`; chưa kiểm thay đổi hiện tại.
+
+Kiểm Markdown ngày 14/11: **108 link cục bộ hợp lệ, 0 link thiếu** trong chín tài liệu hỗ trợ; đủ đúng sáu heading slide. `git diff --check` cho chín file exit 0. P01, snapshot Sheet và verification 09/11 khớp nguyên byte với HEAD; toàn nội dung lịch sử README/checklist 09/11 được giữ dưới nhãn lịch sử. Không dùng các kiểm này thay kết quả render Office hoặc test mô hình.
+
+### Các phần còn chờ, không chặn việc chuyển P05 review
+
+| Phần còn thiếu | Chủ nhiệm / điều kiện xác nhận |
+|---|---|
+| Metric sáu run E2 Development | Tiến xử lý fallback TV4 R1/R2, xác nhận evaluator/protocol rồi chấm; JSON hiện có là inference-only 18 ảnh/run, box count không là metric |
+| E2 train/inference nhất quán và reduction | Cần checkpoint r4/r16 hợp lệ cùng ngân sách/provenance; hiện chưa có, không train mới trong lượt này |
+| Protocol E4/H3, rubric C/ΔL/lưới mức/tiêu chí gãy | Huy, Tiến, Đạt xác nhận trước run; chưa có alpha gãy được duyệt, không tự điền kết quả |
+| P01 trước-code và YC06 | Người phụ trách xác nhận giới hạn Git: commit 05/11 thêm P01 và code cùng lúc; chỉ chứng minh trước train 07/11, không tạo chứng cứ hồi tố |
+| B04 và nghiệm thu P01–P05 | An/người phụ trách/người kiểm tra xác nhận tiếp nhận độc lập; source snapshot portable không thay biên nhận hoặc tái lập sạch |
+| Source drift candidate lịch sử | Giữ guard/hash cũ; nhóm quyết định provenance riêng, không nới guard để ép PASS. Production đã khóa |
+
+Sheet live đọc trong rà soát 14/11: P01/P02/P03 hoàn thành, P04 đang làm, P05 chưa bắt đầu, tất cả Duyệt=false. Không sửa Sheet, tự tick Duyệt, stage/commit/push, tạo PR, merge hoặc đóng Issue. Bản thay đổi chỉ được đưa cho người dùng review.
+
+### File thay đổi của lượt hiện hành
+
+Các Markdown hiện có được cập nhật tại `docs/proposed_method/{P05_plan,slide_outline,qna}.md`, `reports/proposed_method/{method_section,references,development_observations,failure_analysis,figures_manifest}.md` và `deliverables/p05/{README,checklist_acceptance}.md`; builders, Office và `evidence_inventory.json` được đồng bộ theo bản hiện hành. Bảy asset P03 bổ sung được liệt kê chính xác trong [verification bàn giao](../TV3_to_TV2_20261108_verification.json). Không có sản phẩm audit/handoff mới ngoài gói cần thiết, không xóa artifact cũ. Danh sách file Git cuối cùng phải lấy từ `git status/diff` tại lúc bàn giao; danh sách tạo mới 09/11 bên dưới không phải danh sách Git hiện tại.
+
+## Checklist và bằng chứng lịch sử ngày 09/11/2026
+
+Các mục 1–6 dưới đây giữ số kiểm, trạng thái Sheet và danh sách file của bản 09/11. Những hàng chờ cấu hình/cutoff, protocol E3 hoặc thiếu E1/E3 đã được cập nhật ở phần hiện hành; không suy nghiệm thu nhóm từ các dấu [x] lịch sử.
+
 Khôi, 09/11/2026, nhánh TV3. Trạng thái **P05_VERIFIED_DRAFT_PENDING_P04**. Có thể chuyển báo cáo/slide cho Đạt biên tập; chưa đủ điều kiện tự đánh dấu P05 hoàn tất hoặc tick Duyệt trên Sheet.
 
 ## 1 Nội dung đã thực hiện

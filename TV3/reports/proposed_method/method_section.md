@@ -1,6 +1,6 @@
 # Phương pháp phát hiện vết nứt tương phản thấp
 
-Khôi, TV3, 09/11/2026. Phần lý thuyết và phương pháp cho P05, có thể ghép vào báo cáo chung. Cấu hình dưới đây là cấu hình đã triển khai và đã fine-tune trên Development, chưa phải cấu hình cuối được chọn ở M04. Chưa có kết quả Evaluation hoặc kết luận P vượt baseline.
+Khôi, TV3, cập nhật 14/11/2026. Phần phương pháp và bằng chứng hiện có cho P05, sẵn chuyển Đạt ghép vào báo cáo chung. Production P đã khóa clip2, grid8, reduction8, input640, full ON và cutoff 0.30. E1 và E3 đã có kết quả Evaluation lưu sẵn, không hỗ trợ kết luận P vượt baseline. Phần đóng góp kỹ thuật TV3 sẵn bàn giao; nghiệm thu nhóm vẫn chờ xác nhận.
 
 ## 1 Bài toán và cơ sở đề xuất
 
@@ -8,7 +8,7 @@ Nhóm xét phát hiện bounding box cho D00 nứt dọc, D10 nứt ngang và D2
 
 Tương phản thấp, nhiễu, chiếu sáng không đều và mờ là các yếu tố khác nhau. Phép tăng tương phản có thể giãn chênh mức còn tồn tại, nhưng không đảo được toàn bộ blur hoặc phục hồi chi tiết đã nhập cùng mã mức sáng. Resize cũng có thể trộn một cấu trúc mảnh với nền. Với dữ liệu chỉ có bbox, phần nền trong hộp không cho phép suy ra trực tiếp tương phản hay bề rộng thật của đường nứt; nhóm chưa dùng trung bình trong/ngoài bbox làm phép đo C đã nghiệm thu.
 
-Phương pháp P kết hợp CLAHE trên kênh L với Coordinate Attention (CA) ở nhánh P3 của YOLOv8-s. CLAHE tác động ở miền pixel; CA điều chỉnh feature đã học theo hai hướng không gian [1]–[5]. Giả thuyết của nhóm là phép phối hợp này có thể giúp biểu diễn tín hiệu nứt yếu trong nền có texture. Đây là giả thuyết cần thí nghiệm E2–E4, không phải kết luận nguyên nhân từ ảnh minh họa.
+Phương pháp P kết hợp CLAHE trên kênh L với Coordinate Attention (CA) ở nhánh P3 của YOLOv8-s. CLAHE tác động ở miền pixel; CA điều chỉnh feature đã học theo hai hướng không gian [1]–[5]. Giả thuyết của nhóm là phép phối hợp này có thể giúp biểu diễn tín hiệu nứt yếu trong nền có texture. E1/E3 dưới đây cho bằng chứng có giới hạn về cấu hình đã chạy. Ảnh minh họa không xác lập nguyên nhân, còn E2 train nhất quán và E4 chưa đủ bằng chứng nghiệm thu.
 
 ## 2 CLAHE và cách triển khai trên kênh L
 
@@ -63,15 +63,15 @@ Nhóm đặt CA tại P3 vì feature này có độ phân giải cao hơn P4/P5 
 
 P dùng YAML scale s của Ultralytics 8.4.201, nc=3. Code kiểm graph trước khi thêm CA. Các node 0–21 giữ nguyên; CA node22 lấy feature node15, Detect chuyển thành node23 với inputs [22,18,21]. Đường PAN node15→16 giữ nguyên; CA không chèn nối tiếp vào mọi nhánh backbone/neck. Với input [1,3,640,640], P3/P4/P5 lần lượt có shape [1,128,80,80], [1,256,40,40], [1,512,20,20]. Đây là shape đã lưu/đối chiếu cho runtime này, không suy index cho mọi phiên bản YOLO [5].
 
-Inference áp CLAHE trước LetterBox 640×640 (`auto=False`), đổi BGR thành RGB, CHW, float32/255 và thêm batch. Model chạy eval với inference_mode. NMS class-aware dùng score floor 0.001, IoU 0.5 và max_det=100; box được scale về ảnh gốc đúng một lần. Floor 0.001 phục vụ xuất scores cho bộ chấm, không phải cutoff P cho Precision/Recall/F1 đã chọn ở M04.
+Inference áp CLAHE trước LetterBox 640×640 (`auto=False`), đổi BGR thành RGB, CHW, float32/255 và thêm batch. Model chạy eval với inference_mode. NMS class-aware dùng score floor 0.001, IoU 0.5 và max_det=100; box được scale về ảnh gốc đúng một lần. Floor 0.001 phục vụ xuất scores cho bộ chấm, khác cutoff P=0.30 cho Precision/Recall/F1 theo protocol đã lưu.
 
 `load_checkpoint(path)` dựng lại đúng PModel rồi nạp state_dict strict; bundle P không dùng trực tiếp bằng `YOLO(best.pt)`. `predict(image_bgr)` không nhận XML/GT và trả `boxes`, `class_ids`, `scores`, có thể cùng rỗng. Box là XYXY float, 0-based half-open trên ảnh gốc; class 0/1/2 tương ứng D00/D10/D20. Caller gắn image_id. Giao diện này theo contract TV2; runner score cache chưa tự chứng minh đã tích hợp suy luận P.
 
-## 5 Cấu hình và nguồn gốc checkpoint
+## 5 Cấu hình khóa và nguồn gốc checkpoint
 
 | Thành phần | Giá trị đã triển khai | Phạm vi diễn giải |
 |---|---|---|
-| CLAHE | clip_limit 2.0; tile_grid_size (8,8) | Cấu hình xuất phát, chưa tối ưu M04 |
+| CLAHE | clip_limit 2.0; tile_grid_size (8,8) | Production đã khóa, chưa chứng minh tối ưu |
 | CA | Một CA P3; reduction 8; bottleneck 16 | Input/output 128 kênh |
 | Input | imgsz 640; cả hai khối ON | CLAHE trước resize |
 | Dữ liệu fine-tune | Development 45 train / 18 inner-validation, seed 42 | Theo split chung; inner-validation không là Evaluation |
@@ -80,11 +80,13 @@ Inference áp CLAHE trước LetterBox 640×640 (`auto=False`), đổi BGR thàn
 | Augmentation lịch sử | Tất cả augmentation ngẫu nhiên OFF | Theo resolved config của run |
 | Runtime ghi nhận | Python 3.13; torch 2.15.0+cpu; Ultralytics 8.4.201; NumPy 2.5.3; OpenCV 5.0.0.93 | Môi trường run/preview đã lưu, không là cam kết máy khác |
 
-Checkpoint tham chiếu là `TV3/results/p02_finetune/20261107T184550+0700/training/best.pt`, status trained, 44,774,115 byte, SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`. Weights khởi tạo YOLOv8-s đến từ Ultralytics assets v8.4.0, có provenance và hash riêng. Backbone/neck và head được ánh xạ; classifier khác số lớp được ghi nhận, CA được khởi tạo mới rồi fine-tune cùng detector.
+Checkpoint production đã khóa là `TV3/results/p02_finetune/20261107T184550+0700/training/best.pt`, status trained, 44,774,115 byte, SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`. Weights khởi tạo YOLOv8-s đến từ Ultralytics assets v8.4.0, có provenance và hash riêng. Backbone/neck và head được ánh xạ; classifier khác số lớp được ghi nhận, CA được khởi tạo mới rồi fine-tune cùng detector.
 
 Run ngày 07/11 dùng CLAHE OpenCV. Source hiện tại dùng CLAHE NumPy; bằng chứng ngày 08/11 ghi L/BGR khớp từng pixel trên 63 Development với clip 1/2/4 và so sánh predict/feature ở ba ID. Đây là kiểm tương thích trong miền đã đo, không đổi provenance thành run train NumPy và không bảo đảm mọi ảnh/máy. Checkpoint chọn epoch bằng AP50 inner-validation của backend TV2; đó là tuning diagnostic, chưa phải metric nhóm nghiệm thu. P05 không dùng giá trị diagnostic này để xếp hạng P với baseline.
 
-## 6 Minh họa và kế hoạch đối chứng
+Issue #9 do leader KatoPan625 tạo lúc 13/11/2026 05:39:07 UTC, tức 12:39:07 giờ Việt Nam. Đây là thời điểm tạo issue, không suy thành ngày hiệu lực khóa. Ngày xác nhận khóa: **Chưa xác minh ngày xác nhận chính thức**. **Khóa sau E1, không chọn lại theo Evaluation.** P05 giữ nguyên checkpoint, cutoff và cấu hình. Xem [P_LOCK](../../docs/proposed_method/P_LOCK.md).
+
+## 6 Minh họa và bằng chứng thực nghiệm
 
 ![L trước CLAHE](../../deliverables/p05/assets/Japan_000087_l_before.png)
 ![L sau CLAHE](../../deliverables/p05/assets/Japan_000087_l_after.png)
@@ -96,7 +98,7 @@ Run ngày 07/11 dùng CLAHE OpenCV. Source hiện tại dùng CLAHE NumPy; bằn
 
 *Hình 3. Feature P3 trước/sau CA của Japan_000345, Development inner-validation, chế độ full ON. Hiển thị mean(abs(feature), channel), cùng thang tuyến tính trong một ID. Feature không phải ảnh đường được khôi phục hay mask nứt. Metadata còn lưu tensor/gate để đối chiếu.*
 
-E2 dự kiến khảo sát clip 1/2/4 khi r=8 và r=4/8/16 khi clip=2, gồm năm cấu hình duy nhất có chung cấu hình gốc. Đổi clip cho E2 cần fine-tune nhất quán train/inference; đổi reduction cần kiến trúc/checkpoint tương thích. Chỉ đổi clip lúc inference là một stress test khác. Registry hiện có không chứng minh M04 đã chạy hay chọn cấu hình.
+Khảo sát E2 theo P01 gồm clip1/2/4 khi r=8 và r=4/8/16 khi clip=2, năm cấu hình duy nhất. Đổi clip cần fine-tune nhất quán train/inference, đổi r cần checkpoint tương thích. Ngày 14/11 đã xuất sáu JSON suy luận Development clip1/2/4 × CA ON/OFF trên cùng 18 inner-validation, cùng weights. Đây là khảo sát inference-only, không train lại hay chọn production. Clip2/CA ON khớp nguyên predictions lịch sử trên 18 ảnh. Chưa tính metric chất lượng cho sáu run do các vấn đề fallback evaluator TV4 R1/R2 chưa giải quyết; số box không phải TP hay accuracy. Chưa có checkpoint r4/r16. Xem [P04_handoff](../../docs/proposed_method/P04_handoff.md) và [sáu JSON](../../deliverables/e2_development_20261114/).
 
 | Mã toggle | Registry | CLAHE | CA |
 |---|---|---|---|
@@ -105,11 +107,33 @@ E2 dự kiến khảo sát clip 1/2/4 khi r=8 và r=4/8/16 khi clip=2, gồm nă
 | P01 | clahe_off | OFF | ON |
 | P00 | both_off | OFF | OFF |
 
-Mã P01 trong bảng biểu thị toggle, khác nhiệm vụ lý thuyết P01. E3 giữ cùng checkpoint đã train, YOLOv8-s, dữ liệu, resize, NMS và cutoff đã khóa. Master enable_c_block=False bypass cả hai thành phần. Các ảnh Hình 2–3 là full ON, không phải ảnh của bốn biến thể. Toggle đã được kiểm kỹ thuật, chưa có bảng E3 chính thức. Vì checkpoint train ON, inference OFF có thể lệch phân bố; không suy thành hiệu ứng của bốn mô hình được train riêng. P00 vẫn là YOLOv8-s, không đổi thành baseline YOLOv8-n.
+Mã P01 trong bảng biểu thị toggle, khác nhiệm vụ lý thuyết P01. Master enable_c_block=False bypass cả hai thành phần. Hình 2–3 chỉ minh họa full ON trên Development. P00 giữ YOLOv8-s, khác baseline A dùng YOLOv8-n.
+
+E1 đã được An cho phép mở Evaluation ngày 09/11 theo authorized_protocol.json. Bảng sau lấy hàng ALL của e1_results.csv: 27 ảnh, 42 GT, COCO bbox AP qua pycocotools 2.0.11. AP dùng scores theo protocol, P/R/F1 dùng cutoff của mỗi model. Các số AP dưới đây nằm trong [0,1], không phải phần trăm.
+
+| Model | AP50 | AP50 đến 95 | Cutoff P/R/F1 |
+|---|---|---|---|
+| A | 0.04293917 | 0.01946002 | 0.15 |
+| B | 0.07837485 | 0.02565932 | 0.05 |
+| C | 0.02147457 | 0.00745375 | 0.10 |
+| P | 0.03265594 | 0.01611587 | 0.30 |
+
+Nguồn: TV2/reports/tv2_e1_20261109/e1_results.csv, e1_replay_manifest.json và TV2/deliverables/E1_authorized_20261109/authorized_protocol.json. AP50 của P thấp hơn A và B, cao hơn C trong run này. P dùng scale s còn A/B dùng scale n, nên so sánh này chưa tách riêng tác động của CLAHE/CA.
+
+E3 lấy trực tiếp từ TV1/results/e3/evaluation/e3_run_manifest.json. Bốn chế độ giữ cùng SHA checkpoint production, 27 Evaluation, 42 GT, cutoff 0.30, không retraining. Manifest ghi evaluator TV4.src.metrics.evaluate_detections và pycocotools 2.0.11.
+
+| Chế độ | AP50 | Precision | Recall | F1 | TP / FP / FN |
+|---|---|---|---|---|---|
+| full | 0.03265594 | 0.333333 | 0.047619 | 0.083333 | 2 / 4 / 40 |
+| clahe_off | 0.06911711 | 0 | 0 | 0 | 0 / 1 / 42 |
+| ca_off | 0.00790084 | 0.025210 | 0.071429 | 0.037267 | 3 / 116 / 39 |
+| both_off | 0.00869752 | 0 | 0 | 0 | 0 / 191 / 42 |
+
+CLAHE OFF có AP50 cao nhất trong E3 nhưng P/R/F1 bằng 0 tại cutoff 0.30. AP tích hợp thứ hạng scores theo protocol, khác một điểm vận hành cố định. Không chọn lại cutoff hoặc production theo kết quả này. Vì checkpoint train full ON, inference OFF có thể lệch phân bố; E3 không tương đương bốn model train độc lập. Kết quả chưa chứng minh cơ chế nào gây từng lỗi hay P tốt hơn baseline.
 
 ## 7 Dự đoán điểm gãy và cách phân tích
 
-Các giả thuyết dưới đây diễn giải lại P01 để trình bày; không sửa preregistration gốc và không tạo bằng chứng thời điểm mới. Git hiện chưa chứng minh dự đoán đã lưu trước lúc viết code. H1 dự đoán AP50(P11)>AP50(P00) trên inner-validation tầng thấp với điều kiện E3 giữ nguyên; nếu chênh lệch ≤0 thì giả thuyết này không được hỗ trợ. H2 dự đoán clip4 tạo nhiều FP ảnh âm hơn clip1 trong khảo sát train/inference nhất quán; nếu FP4≤FP1 thì không được hỗ trợ. Cả hai chưa có kết quả được nghiệm thu.
+Các giả thuyết dưới đây diễn giải lại P01 để trình bày; không sửa preregistration gốc và không tạo bằng chứng thời điểm mới. Git hiện chưa chứng minh dự đoán đã lưu trước lúc viết code. H1 dự đoán AP50(P11)>AP50(P00) trên inner-validation tầng thấp với điều kiện E3 giữ nguyên; nếu chênh lệch ≤0 thì giả thuyết này không được hỗ trợ. H2 dự đoán clip4 tạo nhiều FP ảnh âm hơn clip1 trong khảo sát train/inference nhất quán; nếu FP4≤FP1 thì không được hỗ trợ. E3 trên Evaluation không thay kiểm định H1 đúng miền, H2 chưa có khảo sát train/inference nhất quán được nghiệm thu.
 
 H3 gắn điểm gãy với sự nhập mức sáng 8-bit khi nén tương phản. P01 đề xuất nén L quanh trung bình ảnh rồi lượng tử hóa; phép stress, lưới mức và tiêu chí vẫn chờ Huy/nhóm. Không có alpha gãy đã xác nhận. Trước lượng tử hóa, affine giảm cả chênh mức và nhiễu cùng hệ số, nên không suy SNR/AP giảm tuyến tính theo alpha. Ở alpha=0 chỉ L hằng, a,b còn giữ; không bảo đảm BGR hằng hoặc AP=0. H4 dự đoán khó giữ recall khi bề rộng sau resize dưới một pixel so với nhóm từ hai pixel, với điều kiện có phép đo vết nứt thật được xác định trước; không lấy cạnh bbox làm bề rộng hay stride8 làm ngưỡng phát hiện cứng.
 
@@ -119,7 +143,7 @@ Khi có run được xác nhận, phân tích phải ghi image_id, cấu hình, 
 
 Nhóm kế thừa YOLOv8, CLAHE và CA, có trích nguồn [1]–[5]. Phần triển khai của TV3 là CLAHE NumPy, nối preprocessing nhất quán train/inference, CA riêng trên nhánh P3, kiểm API/checkpoint và toggle có metadata. Phần thiết kế cần kiểm chứng là cách phối hợp hai mức xử lý để ứng phó C, phạm vi tham số và dự đoán thất bại. Tự cài CLAHE không tự chứng minh thuật toán mới hoặc đủ điều kiện học thuật YC06.
 
-P đã fine-tune và có minh họa kiểm chứng kỹ thuật trên Development. Mẫu nhỏ, inner-validation dùng để chọn epoch và P khác scale với baseline A/B nên chưa cho phép kết luận khái quát hay tách riêng đóng góp nhân quả của CLAHE/CA. Bản phương pháp này có thể chuyển cho Đạt biên tập; cấu hình cuối, cutoff/evaluator, B04, provenance/candidate P04 và kết quả E2–E4 còn chờ chủ nhiệm xác nhận. P05 là bản nháp có kiểm chứng, chưa nghiệm thu bàn giao cuối.
+P đã fine-tune, có minh họa Development và bảng E1/E3 có nguồn. Mẫu nhỏ, inner-validation dùng để chọn epoch và P khác scale với A/B giới hạn khả năng khái quát và quy tác động cho riêng CLAHE/CA. Phần kỹ thuật P05 sẵn chuyển Đạt biên tập. Nghiệm thu chính thức P01–P05, YC06 và kết luận khoa học còn cần người phụ trách xác nhận. E2 train nhất quán/đổi reduction và protocol E4/alpha điểm gãy còn thiếu. Khóa production không thay việc nghiệm thu hoặc giải quyết strict guard source drift của candidate lịch sử.
 
 ## Tài liệu tham khảo
 

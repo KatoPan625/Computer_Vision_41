@@ -1,5 +1,39 @@
 # Gói nội dung P05
 
+## Bản hiện hành — 14/11/2026
+
+**Phần kỹ thuật P05 sẵn chuyển review/ghép báo cáo; chưa có nghiệm thu chính thức.** Bản hiện hành có lý thuyết/phương pháp, sơ đồ, ảnh trung gian và bảng E1/E3 có nguồn. Sáu run E2 Development đã xuất thật; chưa có metric chất lượng, checkpoint r4/r16 hoặc kết quả E4 đã xác nhận.
+
+Production theo [P_LOCK](../../docs/proposed_method/P_LOCK.md): **clip2/grid8/r8/input640, Full ON, cutoff 0.30**, checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`. Issue #9 do KatoPan625 tạo 13/11/2026 12:39:07 +07 (`2026-11-13T05:39:07Z`); ngày khóa có hiệu lực: **Chưa xác minh ngày xác nhận chính thức**. **Khóa sau E1, không chọn lại theo Evaluation.** Cấu hình/cutoff không còn chờ chọn lại M04.
+
+| Sản phẩm hiện hành | Nội dung / cách nhận |
+|---|---|
+| [DOCX](TV3_P05_method.docx) | Phần phương pháp, công thức native, pipeline, cặp ảnh L/P3 thật, E1/E3 và giới hạn có nguồn |
+| [PPTX](TV3_P05_slides.pptx) | Đúng sáu slide 16:9, sơ đồ/table native và speaker notes; slide 5 là hai bảng E1/E3, slide 6 là khóa/giới hạn |
+| [Markdown phương pháp](../../reports/proposed_method/method_section.md), [outline slide](../../docs/proposed_method/slide_outline.md), [Q&A](../../docs/proposed_method/qna.md) | Nguồn biên tập, kết quả và lời trình bày; Q&A chưa là Q03 đã diễn tập |
+| [Nguồn](../../reports/proposed_method/references.md), [danh mục hình](../../reports/proposed_method/figures_manifest.md), [quan sát](../../reports/proposed_method/development_observations.md), [phân tích lỗi](../../reports/proposed_method/failure_analysis.md) | Phân biệt cơ chế, giả thuyết và kết quả; năm nguồn sơ cấp không tự hoàn thành tổng quan ≥3 công trình của TV5 |
+| [Checklist](checklist_acceptance.md), [inventory](evidence_inventory.json) | Kiểm hiện hành ngày 14/11 và phần còn chờ; biên bản/snapshot 09/11 giữ riêng như lịch sử |
+
+E1 AP50 của P=0.03265594, thấp hơn A=0.04293917 và B=0.07837485. E3 CLAHE OFF AP50=0.06911711 cao hơn Full=0.03265594 nhưng P/R/F1 tại cutoff 0.30 đều bằng 0. AP dùng thứ hạng scores qua nhiều mức, khác một điểm vận hành. Bảng đủ và đường CSV/manifest ở method_section; không chọn lại P/cutoff theo các số này.
+
+### Nhận ảnh và source có thể truy cập
+
+Office nhúng ảnh để mở độc lập. [assets/](assets/) giữ tám PNG P03 cũ nguyên byte, thêm metadata nguyên byte, năm PNG Japan_000345 và NPZ excerpt thật; tổng 13 PNG P03 và hai sơ đồ SVG/PNG. Metadata giữ đường nguồn máy cũ và danh sách 30 artifact; gói nhỏ chỉ có tập con ánh xạ trong [verification bàn giao](../TV3_to_TV2_20261108_verification.json). Excerpt giữ full gates và một số lát cắt, không thay full tensor NPZ. Bảy asset mới đang là thay đổi chưa stage/commit, chưa tự đến clone người nhận.
+
+[Nguồn train P02 portable](../p02_training_source_20261107/) gồm 11 file nguyên byte (tám source và ba metadata), cùng chỉ mục trong verification bàn giao. Run 07/11 dùng OpenCV CLAHE, production/preview NumPy được kiểm tương thích trên Development; không đổi provenance hoặc khẳng định đã tái lập training sạch trên máy nhận. Full tensor/log/dataset chưa nằm hết trong gói nhỏ; nhận riêng khi cần theo [bàn giao P02/P03](../TV3_to_TV2_20261108_BAN_GIAO.md). Dùng API `load_checkpoint/predict`, không dùng builder P05 để chạy P.
+
+### Phần còn chờ và cách cập nhật
+
+M04/E2 chờ Tiến xử lý fallback runner R1/R2 và chấm Development đúng protocol; chưa có weights r4/r16 hoặc khảo sát train/inference nhất quán. E4 chờ Huy/Tiến/Đạt xác nhận rubric C, ΔL, phép tạo mức/lưới và quy tắc gãy trước run. An/người phụ trách xác nhận tiếp nhận và nghiệm thu B04/P01–P05/YC06 riêng. Nguồn Git P01 chỉ chứng minh có trước training 07/11, chưa chứng minh trước viết code; không sửa dự đoán/hash/timestamp để lấp khoảng trống.
+
+Sheet live được rà soát ngày 14/11 ghi P01/P02/P03 hoàn thành, P04 đang làm, P05 chưa bắt đầu (Khôi, hạn 23/11), tất cả Duyệt=false. Gói kỹ thuật không thay Sheet hay nghiệm thu người kiểm tra. Windows native 315 passed, 0 failed/skipped/warnings chỉ thuộc commit `63a382d8032e40a712004cad1807a012f4a72cc2`, run `43591100828`, job `132435801271`; chưa kiểm các cập nhật hiện tại.
+
+Lượt P05 hiện tại chỉ đối chiếu kết quả lưu sẵn và đóng gói/render Office, không lặp Linux unit suite, training hoặc Evaluation. Không stage/commit/push, tạo PR, merge hoặc đóng Issue. Tái xuất theo hướng dẫn lịch sử bên dưới rồi render lại toàn bộ; môi trường xuất Office khác môi trường P. Không dùng verification/checksum 09/11 cho binary mới.
+
+## Hồ sơ gói và kiểm lịch sử ngày 09/11/2026
+
+Các mô tả sáu trang, bảy PNG trong PPTX, chưa có E1/E3 hoặc còn chờ khóa bên dưới chỉ thuộc phiên bản 09/11. Bản hiện hành và điều kiện còn chờ được nêu ở trên; giữ lịch sử để truy vết.
+
 Khôi, TV3, 09/11/2026. **Bản nháp có kiểm chứng, sẵn chuyển biên tập phần phương pháp; chưa nghiệm thu bàn giao cuối P05.** Cấu hình cuối và kết luận thực nghiệm còn phụ thuộc P04/M04/B04 và protocol nhóm.
 
 ## Sản phẩm để nhận và ghép

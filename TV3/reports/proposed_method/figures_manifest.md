@@ -1,5 +1,40 @@
 # Danh mục hình P05 và nguồn minh chứng
 
+## Danh mục hiện hành — 14/11/2026
+
+**P05 sẵn review kỹ thuật, chưa nghiệm thu chính thức.** Production đã khóa theo [P_LOCK](../../docs/proposed_method/P_LOCK.md): clip2/grid8/r8/input640, Full ON, cutoff 0.30, checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`. Ngày khóa: **Chưa xác minh ngày xác nhận chính thức**. **Khóa sau E1, không chọn lại theo Evaluation.** Trạng thái chờ khóa ở mục lịch sử bên dưới đã được thay thế.
+
+Tám PNG A01–A08 giữ nguyên byte/hash của preview 08/11. Gói hiện có thêm metadata nguyên byte, năm PNG Japan_000345 và một NPZ excerpt. Tổng cộng **13 PNG P03**; bảy file bổ sung chưa stage/commit. Không chạy lại model/export để tạo minh chứng. Đọc [bàn giao P02/P03](../../deliverables/TV3_to_TV2_20261108_BAN_GIAO.md) và [index ánh xạ/hash](../../deliverables/TV3_to_TV2_20261108_verification.json), trường `current_review_20261114.p03_shareable`.
+
+Metadata chia sẻ: [P03_metadata_20261108.json](../../deliverables/p05/assets/P03_metadata_20261108.json), SHA256 `8cd75f0cbef506de10aa6e1607e0fcb83f0188fbc6496286f4c8d21643d87c03`. Metadata vẫn giữ đường máy xuất và liệt kê cả 30 artifact lịch sử; không có nghĩa tất cả được kèm gói nhỏ. Khi nhận/biên tập dùng đường `assets/` dưới đây, không dựa vào cache riêng.
+
+| Mã bổ sung | File tại `TV3/deliverables/p05/assets/` | Ngữ nghĩa |
+|---|---|---|
+| A09 | `Japan_000345_l_before.png` | L uint8 gốc, 600×600, Development inner-validation |
+| A10 | `Japan_000345_l_after.png` | L sau CLAHE, cùng thang uint8, 600×600 |
+| A11 | `Japan_000345_letterbox_bgr.png` | BGR sau LetterBox, 640×640, trước RGB/CHW/float01 |
+| A12 | `Japan_000345_gate_h.png` | Trung bình kênh gate theo H, thang [0,1] → [0,255] |
+| A13 | `Japan_000345_gate_w.png` | Trung bình kênh gate theo W, cùng quy tắc hiển thị |
+| T01 | `Japan_000345_tensor_excerpt.npz` | Array thật giữ dtype từ NPZ 08/11: full gates và lát cắt input/P3/P4/P5/LAB; không phải full tensor NPZ |
+
+T01 SHA256 `e6fe95320e343d8abb7284c6adec2a87fb7a5d20a51bb90daa8a0388ef5c745b`. Chỉ số lát cắt, shape, dtype và equality với source có trong index bàn giao; mở bằng `numpy.load(..., allow_pickle=False)`. Không suy tensor/gate thành mask nứt, chất lượng detection hoặc giải thích nhân quả.
+
+| Nơi dùng hiện hành | Nội dung |
+|---|---|
+| DOCX | Pipeline, cặp L A03/A04 và cặp P3 A07/A08; feature vẫn có caption giới hạn |
+| PPTX slide 1 | Raw A01 |
+| PPTX slide 2 | L A03/A04 |
+| PPTX slide 3/4 | Sơ đồ CA/pipeline native, chỉnh sửa được |
+| PPTX slide 5 | Hai bảng E1/E3 native từ CSV/manifest đã có; thay bố cục preview 09/11 |
+| PPTX slide 6 | Cấu hình khóa, thời điểm quyết định và phần còn chờ |
+| Assets để biên tập | A02, A05/A06 và A09–A13/T01 giữ để truy vết; không tự coi là ảnh matching Evaluation |
+
+[Checklist hiện hành](../../deliverables/p05/checklist_acceptance.md) và `current_review_20261114` trong [inventory](../../deliverables/p05/evidence_inventory.json) ghi kiểm Office/hash hiện tại. [verification_20261109.json](../../deliverables/p05/verification_20261109.json) bên dưới chỉ là biên bản 09/11, không dùng checksum cũ để xác nhận Office mới.
+
+## Danh mục và kiểm lịch sử ngày 09/11/2026
+
+Các mục 1–5 dưới đây giữ nguồn/hash/caption đã ghi ngày 09/11. Vị trí slide 5 và số ảnh nhúng của bản đó là lịch sử; dùng bảng hiện hành ở trên khi ghép bản mới.
+
 Khôi, TV3, 09/11/2026. Danh mục phục vụ ghép báo cáo và sáu slide; trạng thái `P05_VERIFIED_DRAFT_PENDING_P04`. Mã hình dưới đây dùng để truy vết, độc lập với số hình cuối do Đạt biên tập. Nguồn máy đọc được là [evidence_inventory.json](../../deliverables/p05/evidence_inventory.json).
 
 ## 1 Phạm vi và nguồn chung
@@ -18,18 +53,18 @@ Input của P là raw BGR uint8 H×W×3; đầu ra detection là bbox XYXY 0-bas
 
 | Trường | Giá trị của preview | Miền / cách hiểu |
 |---|---|---|
-| clip_limit | 2.0 | Hữu hạn >0; miền E2 dự kiến 1/2/4, chưa chọn tối ưu |
+| clip_limit | 2.0 | Hữu hạn >0; production khóa2; khảo sát inference1/2/4 chưa chứng minh tối ưu |
 | tile_grid_size | (8,8) | Hai số nguyên dương, số ô mỗi chiều; không phải ô8×8pixel |
 | reduction | 8 | Số nguyên >0; với P3 C=128, m=max(8,128//r)=16; đổi r cần checkpoint tương thích |
 | imgsz | 640 | Số nguyên ≥32, chia hết32; P3/P4/P5 80/40/20 tại input này |
 | enable_c_block / enable_clahe / enable_ca | true / true / true | Cả tám hình thuộc full ON, không minh họa bốn chế độ E3 |
-| Inference contract | floor0.001, class-aware NMS IoU0.5, max100 | Không dùng các hình để suy TP/FP/FN; floor khác cutoff P/R/F1 còn chờ |
+| Inference contract | floor0.001, class-aware NMS IoU0.5, max100 | Không dùng các hình để suy TP/FP/FN; floor khác cutoff P/R/F1 đã khóa0.30 |
 
 Japan_000087 thuộc train, 1024×1024. Japan_000070 và Japan_000345 thuộc val, 600×600; đây là inner-validation đã dùng chọn epoch, không phải tập test độc lập. Japan_000345 là zero-target đối với D00/D10/D20 theo báo cáo P02; không có nghĩa ảnh không có bất kỳ hư hỏng nào.
 
 ## 3 Từng PNG, đường nguồn và SHA256
 
-Kiểm ngày09/11: cả tám asset P05 và tám PNG preview nguồn đều khớp SHA256 trong inventory; không ghi lại hoặc sửa ảnh nguồn. Kích thước pixel PNG cũng được đọc từ header. `original_shape` trong inventory là kích thước ảnh đầu vào, không phải shape của mọi stage.
+Kiểm lịch sử ngày09/11: cả tám asset P05 và tám PNG preview nguồn đều khớp SHA256 trong inventory; không ghi lại hoặc sửa ảnh nguồn. Kích thước pixel PNG cũng được đọc từ header. `original_shape` trong inventory là kích thước ảnh đầu vào, không phải shape của mọi stage.
 
 ### A01 — Japan_000070 / raw_bgr
 
@@ -119,4 +154,4 @@ SVG là sơ đồ do tác giả dựng, PNG là bản render để ghép tài li
 
 Không tái dùng contact sheet cũ ở `TV3/results/p03_review/20261107T174258+0700/final/` làm feature đã học: các contact sheet đó dựa trên checkpoint technical_only. Danh mục này chỉ dùng tám PNG trained preview08/11 có truy vết ở trên.
 
-Nguồn diễn giải: [method_section.md](method_section.md), [development_observations.md](development_observations.md), [references.md](references.md), [P02 fine-tune](P02_finetune_20261107.md), [biên bản kỹ thuật08/11](technical_acceptance_20261108.md). B04, M04/evaluator/cutoff, protocol E3/E4 và khóa source/provenance P04 vẫn là giới hạn bàn giao; hình không thay các xác nhận đó.
+Nguồn diễn giải: [method_section.md](method_section.md), [development_observations.md](development_observations.md), [references.md](references.md), [P02 fine-tune](P02_finetune_20261107.md), [biên bản kỹ thuật08/11](technical_acceptance_20261108.md). Production/cutoff đã khóa theo P_LOCK và E1/E3 đã có kết quả lưu sẵn. Nghiệm thu nhóm, E2 train nhất quán/reduction, protocol E4 và source drift candidate lịch sử vẫn cần giải quyết riêng. Hình không thay các xác nhận đó.
