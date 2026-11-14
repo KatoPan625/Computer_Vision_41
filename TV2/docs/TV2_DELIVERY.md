@@ -2,7 +2,7 @@
 
 > Chạy các lệnh thực nghiệm từ **gốc repo** `Computer_Vision_41`. Code/config ở `TV2/`; dữ liệu, weights, results, derived và `.venv` ở gốc repo. Riêng test dùng `Push-Location TV2` như ví dụ bên dưới.
 
-Đây là bản hiện hành sau E1 ngày 09/11/2026. An đã cho phép mở Evaluation; A/B/C/P đã chạy xong trên 27 ảnh, giữ cấu hình đã khóa. Có bảng tổng/tầng/lớp/từng ảnh, audit độc lập, 3 ca lỗi thật, Word 6 trang và slide 9 trang. Xem [kết quả và minh chứng](TV2_E1_RESULTS_2026-11-09.md), [bộ bàn giao E1](../deliverables/tv2_e1_20261109/README.md) và [gói tích hợp E3 cho Đạt](../deliverables/TV2_to_Dat_E3_20261109/README.md). Bản chia sẻ TV2 ở nhánh `tv2/tv3-integration`; xem `GITHUB_HANDOFF.md` để lấy về nhánh riêng trước khi PR ghép vào main. Diễn tập Q02 và nghiệm thu/ghép nhóm được ghi riêng; E2/E3/E4 vẫn thuộc chủ nhiệm tương ứng. Các đoạn dưới ghi lịch sử Development và snapshot cũ.
+Đây là bản hiện hành sau E1 ngày 09/11/2026. An đã cho phép mở Evaluation; A/B/C/P đã chạy xong trên 27 ảnh, giữ cấu hình đã khóa. Có bảng tổng/tầng/lớp/từng ảnh, audit độc lập, 3 ca lỗi thật, Word 6 trang và slide 9 trang. Xem [kết quả và minh chứng](TV2_E1_RESULTS_2026-11-09.md), [bộ bàn giao E1](../deliverables/tv2_e1_20261109/README.md) và [gói tích hợp E3 cho Đạt](../deliverables/TV2_to_Dat_E3_20261109/README.md). Cập nhật 14/11: TV2 đã ghép vào `main` qua PR #5; lấy bản mới bằng `git pull` trên `main`. Diễn tập Q02 và nghiệm thu/ghép nhóm được ghi riêng; E2/E3/E4 vẫn thuộc chủ nhiệm tương ứng. Các đoạn dưới ghi lịch sử Development và snapshot cũ.
 
 Sau dọn code04/11: code/test Otsu, tài liệu đã thay thế và draft cũ nằm trong `archive/legacy_20261104.zip`, có manifest/hash. Lượt cleanup có68 test đạt; sau sắp xếp repo04/11 có71 test đạt, gồm3 test mới bảo vệ đường dẫn/phạm vi thành viên. 51 test thuộc luồng cũ được lưu trữ cùng luồng đó; các test I/O/IoU còn cần được giữ ở module dùng chung. Xem `CLEANUP_2026-11-04.md`.
 
@@ -30,7 +30,7 @@ Sản phẩm hiện hành: [Word và PowerPoint E1](../deliverables/tv2_e1_20261
 | B03: khảo sát Development | `baseline_development.md`, `results/detector_summary/clean_20261104/` | Đã tick Sheet: có bảng theo tầng/class và ba ca lỗi; pycocotools chung đã đối chiếu, nhóm chọn runner An |
 | B04: lệnh baseline/P | `TV2/run_detectors.py evaluate/score`, `p_handoff_contract.md` | Đã nhận checkpoint/log, strict-load và suy luận lặp đủ 63 ảnh; An chuyển lại quyết định dùng runner An/checkpoint P, chưa tự nghiệm thu toàn bộ B04/M03 |
 | B05: E1 chính thức | `TV2_E1_RESULTS_2026-11-09.md` | **Đã chạy** 27 ảnh, có audit và 3 ca lỗi thật, giữ nguyên cấu hình |
-| B06: phần viết, hình, slide | `TV2/deliverables/tv2_e1_20261109/` | Đã có Word 6 trang, slide 9 trang, bảng/hình/ca lỗi E1; nhóm duyệt khi ghép |
+| B06: phần viết, hình, slide | `TV2/deliverables/tv2_e1_20261109/` | Đã có Word 6 trang, slide 9 trang, bảng/hình/ca lỗi E1, đã lên `main` (PR #5); chờ Đạt ghép vào báo cáo chung (D05) |
 | Q02: bảo vệ | `q02_defense_notes.md`, `TV2_presentation_notes.md` | Có nội dung luyện tập; chưa thể nhận An đã diễn tập/được nhóm nghiệm thu |
 
 Phân công đã đọc lại từ `Công việc!A4:K37` ngày 04/11: B04 phụ thuộc P02/M03; B05 phụ thuộc B04/P04; B06 phụ thuộc B05. Không làm P hoặc E2–E4 thay tác giả, không tự đổi phân công.

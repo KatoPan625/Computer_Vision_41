@@ -2,7 +2,7 @@
 
 Cập nhật sau E1 ngày09/11: **đã chạy xong A/B/C/P trên27 ảnh Evaluation**, sau quyền rõ ràng của An và khóa cấu hình. Có [báo cáo/CSV/3ca lỗi](reports/tv2_e1_20261109/report.md), [Word6trang và slide9trang](deliverables/tv2_e1_20261109/README.md), 104test TV2 và audit độc lập. AP50 A/B/C/P=4.2939%/7.8375%/2.1475%/3.2656%; P chưa vượtA/B và cảbốnTP0/FN17 tầngthấp.
 
-Xem [kết quả và trạng thái bàn giao](docs/TV2_E1_RESULTS_2026-11-09.md). [Gói cho Đạt làm E3](deliverables/TV2_to_Dat_E3_20261109/README.md) gồm APIablation đãkiểm18predict, manifest27ảnh vàthôngsố. E3chưa chạy bởiTV2. BảnWord/PPTX04/11 vàcác báo cáoDevelopment giữnguyên. Bản chia sẻ ở nhánh `tv2/tv3-integration`; Q02 còn An diễn tập.
+Xem [kết quả và trạng thái bàn giao](docs/TV2_E1_RESULTS_2026-11-09.md). [Gói cho Đạt làm E3](deliverables/TV2_to_Dat_E3_20261109/README.md) gồm APIablation đãkiểm18predict, manifest27ảnh vàthôngsố. E3chưa chạy bởiTV2. BảnWord/PPTX04/11 vàcác báo cáoDevelopment giữnguyên. TV2 đã ghép vào `main` qua PR #5 ngày 14/11; E3 do Đạt chạy, có trong `TV1/` (PR #14, #15). Q02 còn An diễn tập.
 
 ## Vị trí file và thư mục chạy
 
@@ -35,6 +35,16 @@ Pop-Location
 Test dùng fixture, không cần tải dataset hoặc checkpoint thật. Môi trường trên máy An hiện kế thừa system-site-packages; chưa kiểm chứng cài sạch trên máy khác. Việc chạy test từ bản source tách biệt không thay kiểm tra cài sạch.
 
 **Nếu gặp `ModuleNotFoundError: No module named 'torch'` khi thu thập test:** Python đang chạy test chưa có dependency detector. `requirements.txt` chỉ đủ cho luồng dữ liệu/replay; toàn bộ test cần `requirements-detectors.txt`. Cài và chạy test bằng cùng executable `.venv\Scripts\python.exe` như lệnh trên, thay vì cài bằng một `pip` rồi chạy bằng `python` của môi trường khác. Không bỏ qua các test YOLO/Faster R-CNN. Xem [cách xử lý khi đang ở trong TV2](docs/GITHUB_HANDOFF.md#loi-thieu-torch-khi-chay-test).
+
+## Tính lại metric E1 (replay)
+
+Chạy từ repo root; `--output` là bắt buộc và phải là thư mục con **chưa tồn tại** trong `results/`:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -B TV2\replay_e1.py --output results\e1_replay_new
+```
+
+Replay chỉ đọc predictions/GT JSON đã công bố trong `TV2/reports/tv2_e1_20261109/`, không mở ảnh/XML Evaluation, không chạy model. Kết quả đạt khi manifest ghi `published_CSVs_match: true` và `source_inputs_unchanged: true`. Xem [biên bản cài sạch](docs/TV2_CLEAN_INSTALL_CHECK.md).
 
 ## Xem sản phẩm ngay trên GitHub
 

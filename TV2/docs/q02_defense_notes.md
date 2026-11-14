@@ -28,7 +28,7 @@ Bản hiện hành sau E1 ngày 09/11/2026. An luyện tập dựa trên [báo c
 
 13. **CLAHE của P áp ở đâu?** Raw BGR được xử lý LAB/L clip 2, grid 8 trước LetterBox 640, đúng một lần. Checkpoint train bằng OpenCV; source NumPy hiện tại khớp pixel 63 ảnh Development ở default. Không suy mọi ảnh/cấu hình đều bit-exact. Tắt CLAHE giữ raw, tắt CA là identity.
 
-14. **TV2 còn gì?** Code, tích hợp, E1, bảng, 3 ca lỗi, Word và slide đã có sản phẩm. An còn diễn tập Q02; nhóm duyệt và ghép báo cáo. E2/E3/E4 thuộc các chủ nhiệm; bản chia sẻ TV2 ở nhánh `tv2/tv3-integration`.
+14. **TV2 còn gì?** Code, tích hợp, E1, bảng, 3 ca lỗi, Word và slide đã có sản phẩm. An còn diễn tập Q02; nhóm duyệt và ghép báo cáo. E2/E3/E4 thuộc các chủ nhiệm; TV2 đã ghép vào `main` qua PR #5 (14/11).
 
 ## Câu hỏi phản biện bổ sung — 10/11/2026
 
@@ -40,8 +40,18 @@ Số liệu lấy từ [e1_results.csv](../reports/tv2_e1_20261109/e1_results.cs
 
 17. **Vì sao B tốt nhất trên Evaluation nhưng kém nhất trên Development?** Trên 18 ảnh validation (16 GT), B có AP50 0.096671, thấp nhất trong A/B/C/P; trên E1, B cao nhất với 7.8375%. Cả hai tập đều rất nhỏ nên thứ hạng không ổn định: B đạt 8 TP so với A 1 TP, chênh lệch nằm trong vài box. Cutoff .05 của B làm ra nhiều box (117 box, 109 FP, 24 FP trên ảnh âm), nên recall cao hơn nhưng precision chỉ 6.84%. Phân bố lớp/tầng giữa validation và Evaluation cũng khác (ví dụ E1 có 11 D20 ở tầng trung bình/cao). Kết luận đúng: chưa có tuyến nào thắng ổn định; không chọn B "sau khi thấy" Evaluation.
 
-18. **E1 chạy trước E2 có làm rò rỉ dữ liệu không?** Bản thân E1 không rò rỉ: source/config/checkpoint/cutoff được khóa hash trước khi đọc Evaluation và không đổi sau khi có kết quả. Rủi ro chỉ phát sinh nếu E2 (Tiến) hoặc P04 (Khôi) đổi tham số P sau khi đã thấy số E1, vì khi đó Evaluation thành tập chọn mô hình. Nhóm đang chốt một trong hai phương án: (A, đề xuất) khóa P hiện tại làm bản cuối, E2 chỉ khảo sát trên Development, E1 giữ nguyên; (B) cho đổi tham số rồi chạy lại E1 và ghi rõ Evaluation đã bị xem. E3 dùng lại cùng 27 ảnh cũng phải ghi rõ tập này đã mở. Trạng thái chốt: **chưa xác minh** tại thời điểm viết.
+18. **E1 chạy trước E2 có làm rò rỉ dữ liệu không?** Bản thân E1 không rò rỉ: source/config/checkpoint/cutoff được khóa hash trước khi đọc Evaluation và không đổi sau khi có kết quả. Rủi ro chỉ phát sinh nếu E2 (Tiến) hoặc P04 (Khôi) đổi tham số P sau khi đã thấy số E1, vì khi đó Evaluation thành tập chọn mô hình. Nhóm đang chốt một trong hai phương án: (A, đề xuất) khóa P hiện tại làm bản cuối, E2 chỉ khảo sát trên Development, E1 giữ nguyên; (B) cho đổi tham số rồi chạy lại E1 và ghi rõ Evaluation đã bị xem. E3 dùng lại cùng 27 ảnh cũng phải ghi rõ tập này đã mở. Cập nhật 13/11: leader chốt phương án A (issue #9): khóa P, E2 chỉ chạy trên Development, không chạy lại E1.
 
 19. **Tầng tương phản được xác định ra sao, giới hạn là gì?** Đạt gán thủ công theo cấp ảnh (sáng/màu và độ rõ ranh giới vết nứt so với nền), mỗi tầng 9 ảnh Evaluation. Chưa có chỉ số định lượng (ví dụ chênh lệch cường độ trong/ngoài box) hay ngưỡng, và chưa đo độ đồng thuận giữa người gán. Nhãn cấp ảnh không bảo đảm mọi box trong ảnh có cùng độ rõ. Tầng thấp không có D20, nên so sánh giữa tầng lẫn với hiệu ứng lớp. Nhóm giữ nguyên tầng, không sửa theo điểm mô hình; tiêu chí định lượng là việc cần bổ sung (Đạt).
 
 20. **42 GT có đủ để kết luận không?** Không đủ cho kết luận thống kê mạnh: mỗi TP chiếm khoảng 2.4% recall, mỗi tầng chỉ 10–17 GT. Nhóm chưa tính khoảng tin cậy (ví dụ bootstrap theo ảnh), nên không khẳng định chênh lệch giữa tuyến là có ý nghĩa. Điều chắc chắn được: cả bốn tuyến đều yếu (AP50 < 8%) và đều TP0 ở tầng thấp tại cutoff đã khóa. Kết quả nên trình bày như nghiên cứu khả thi trên tập nhỏ, kèm ca lỗi cụ thể thay cho tuyên bố tổng quát.
+
+## Câu hỏi bổ sung về E3 — 14/11/2026
+
+Số liệu lấy từ [e3_comparison.csv](../../TV1/results/e3/evaluation/e3_comparison.csv), báo cáo D04 `TV1/Bao_cao_ket_qua_E3_inference_time_ablation_D04.docx` và [hồ sơ dữ liệu TV1](../../TV1/DATA_DOCUMENTATION_TV1_revised.md).
+
+21. **E3 cho thấy khối nào giúp ích?** E3 bật/tắt CLAHE và CA lúc suy luận trên cùng checkpoint P, cùng 27 ảnh và cutoff .30. AP50 full/CLAHE OFF/CA OFF/both OFF là 3.27/6.91/0.79/0.87%; TP/FP/FN lần lượt 2/4/40, 0/1/42, 3/116/39, 0/191/42. Full khớp P của E1. Tắt CA làm FP tăng mạnh vì cutoff .30 được chọn cho bản full, còn tắt CA lúc suy luận làm phân bố score đổi. Vì không train lại, E3 không tách được tác dụng thật của từng khối; chỉ nói được rằng mô hình đã train phụ thuộc vào CA.
+
+22. **Tắt CLAHE thì AP50 tăng, vậy CLAHE có hại không?** AP50 tăng từ 3.27% lên 6.91%, nhưng ở cutoff .30 CLAHE OFF có TP0 và chỉ 1 box (FP trên ảnh âm). AP tăng nhờ thứ hạng các box score thấp, chủ yếu ở tầng trung bình (18.31% so với 15.68%). Kết luận đúng: "E3 không chứng minh được CLAHE giúp ích", không phải "tắt CLAHE tốt hơn".
+
+23. **Tầng tương phản có được số đo xác nhận không?** Chưa. Đạt đo ΔL (chênh lệch trung bình kênh L trong và ngoài box) trên 90 ảnh: trung vị tầng thấp/trung bình/cao là 36.50/32.41/16.31, ngược với tên tầng. Box chứa cả nền nên ΔL chỉ là proxy, nhưng đủ để nói nhãn tầng thủ công chưa được số đo xác nhận. Nhóm không chia lại tầng sau khi có kết quả; kết quả "theo tầng" chỉ đúng với nhãn gán thủ công.
