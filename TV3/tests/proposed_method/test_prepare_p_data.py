@@ -317,7 +317,10 @@ tool.prepare_dataset(*map(Path, sys.argv[1:5]), imgsz=64)
 '''
     result = subprocess.run([sys.executable, '-O', '-B', '-c', code,
                              str(inputs['data']), str(inputs['split']), str(inputs['audit']),
-                             str(inputs['out']), str(xml)], cwd=ROOT, capture_output=True, text=True)
+                             str(inputs['out']), str(xml)], cwd=ROOT, capture_output=True,
+                            text=True, encoding='utf-8',
+                            env=dict(os.environ, PYTHONIOENCODING='utf-8'))
+    assert isinstance(result.stdout, str), 'Child stdout was lost to a reader-thread decoding error'
     assert result.returncode != 0, 'Optimized Python silently accepted changed source'
     assert 'Source changed during verification' in result.stderr
     assert json.loads((inputs['out'] / 'manifest.json').read_text(encoding='utf-8'))['status'] == 'verification_failed'
