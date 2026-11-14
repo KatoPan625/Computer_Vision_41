@@ -167,14 +167,14 @@ def test_export_real_development_steps_hashes_and_no_overwrite(exporter, tmp_pat
         np.testing.assert_array_equal(final, preprocess(pixels, PConfig()))
         for relative, expected in row['sha256'].items():
             assert sha256((output / relative).read_bytes()).hexdigest() == expected
-    assert json.loads((output / 'metadata.json').read_text()) == record
+    assert json.loads((output / 'metadata.json').read_text(encoding='utf-8')) == record
     with pytest.raises(FileExistsError):
         exporter.export_preview(data, output, image_ids=['Japan_000070'])
 
 
 # Trước đọc pixel/khởi tạo output phải chặn split/ID/hash và đường output nguy hiểm.
 @pytest.mark.parametrize('kind', ['unknown_id', 'wrong_split', 'bad_hash', 'unsafe_output', 'evaluation_alias'])
-def test_export_rejects_unsafe_or_changed_data_before_output(exporter, tmp_path, kind):
+def test_export_rejects_unsafe_or_changed_data_before_output(exporter, tmp_path, kind, symlink_or_skip):
     from hashlib import sha256
     data = tmp_path / 'derived'
     data.mkdir()
@@ -184,7 +184,7 @@ def test_export_rejects_unsafe_or_changed_data_before_output(exporter, tmp_path,
     cv2.imwrite(str(image), np.zeros((16, 16, 3), np.uint8))
     manifest = {'split': 'Development', 'status': 'ready_data_only', 'p_input_stage': 'raw',
                 'source_inputs_unchanged': True, 'classes': ['D00', 'D10', 'D20'],
-                'split_ids': json.loads((ROOT / 'TV2/reports/tv2_development/split.json').read_text()),
+                'split_ids': json.loads((ROOT / 'TV2/reports/tv2_development/split.json').read_text(encoding='utf-8')),
                 'samples': [{'image_id': image_id, 'partition': 'val', 'derived_image': f'images/val/{image_id}.png'}],
                 'derived_sha256': {f'images/val/{image_id}.png': sha256(image.read_bytes()).hexdigest()}}
     manifest['split_ids'] = {k: manifest['split_ids'][k] for k in ('train_ids', 'val_ids')}
@@ -203,7 +203,7 @@ def test_export_rejects_unsafe_or_changed_data_before_output(exporter, tmp_path,
         evaluation.mkdir()
         target = evaluation / 'sample.png'
         target.write_bytes(b'never open this')
-        image.symlink_to(target)
+        symlink_or_skip(image, target)
     (data / 'manifest.json').write_text(json.dumps(manifest))
     messages = {'unknown_id': 'Unknown Development', 'wrong_split': 'Expected audited',
                 'bad_hash': 'Derived raw image changed', 'unsafe_output': 'Output must',
@@ -270,13 +270,15 @@ def test_cli_rejects_evaluation_config_before_read(exporter, tmp_path, monkeypat
 
 
 @pytest.mark.parametrize('kind', ['evaluation_target', 'ancestor_alias', 'lexical_evaluation'])
-def test_safe_artifact_path_rejects_aliases_before_target_metadata(exporter, tmp_path, monkeypatch, kind):
+def test_safe_artifact_path_rejects_aliases_before_target_metadata(exporter, tmp_path, monkeypatch, kind,
+                                                                symlink_or_skip):
     """Resolve trước guard hoặc chỉ kiểm symlink ở leaf sẽ làm ca này đỏ."""
     target = tmp_path / ('Evaluation' if kind == 'evaluation_target' else 'Development')
     target.mkdir()
     (target / 'config.json').write_text('{}')
     alias = tmp_path / ('eVaLuAtIoN' if kind == 'lexical_evaluation' else 'alias')
-    alias.symlink_to(target, target_is_directory=True)
+    if kind != 'lexical_evaluation':
+        symlink_or_skip(alias, target, target_is_directory=True)
     real_lstat, real_stat = os.lstat, os.stat
 
     def guard_metadata(operation):
@@ -297,14 +299,14 @@ def test_safe_artifact_path_rejects_aliases_before_target_metadata(exporter, tmp
     ('data', False), ('data', True), ('output', False), ('output', True),
 ])
 def test_export_rejects_evaluation_entry_paths_before_metadata(exporter, tmp_path, monkeypatch,
-                                                              argument, alias_target):
+                                                              argument, alias_target, symlink_or_skip):
     """Preflight phải chạy trước resolve/existence, kể cả output chưa tồn tại."""
     evaluation = tmp_path / 'Evaluation'
     evaluation.mkdir()
     unsafe = evaluation
     if alias_target:
         unsafe = tmp_path / 'alias'
-        unsafe.symlink_to(evaluation, target_is_directory=True)
+        symlink_or_skip(unsafe, evaluation, target_is_directory=True)
     data, output = tmp_path / 'unused_data', tmp_path / 'output'
     if argument == 'data':
         data = unsafe

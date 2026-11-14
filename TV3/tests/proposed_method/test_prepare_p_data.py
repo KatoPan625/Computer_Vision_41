@@ -87,7 +87,7 @@ def test_export_preserves_split_raw_pixels_and_all_three_class_ids(tool, inputs)
     assert r['summary']['val']['boxes_by_class'] == {'D00':4,'D10':4,'D20':4}
     assert r['errors'] == []
     for c in range(3):
-        row=(inputs['out']/f'labels/train/fixture_{c}_001.txt').read_text().split()
+        row=(inputs['out']/f'labels/train/fixture_{c}_001.txt').read_text(encoding='utf-8').split()
         assert row[0] == str(c)
         np.testing.assert_allclose(list(map(float,row[1:])),[.22,17/60,.36,11/30],atol=1e-10)
     assert (inputs['out']/'labels/train/fixture_0_000.txt').read_bytes()==b''
@@ -101,7 +101,7 @@ def test_inspect_relocated_audit_uses_only_current_development(tool, inputs, mon
     current = inputs['root'] / 'clone/TV3/Du_lieu_thu_nghiem'
     shutil.copytree(inputs['data'] / 'Chia_tap_du_lieu/Development',
                     current / 'Chia_tap_du_lieu/Development')
-    audit = json.loads(inputs['audit'].read_text())
+    audit = json.loads(inputs['audit'].read_text(encoding='utf-8'))
     audit['data_root'] = str(recorded)
     inputs['audit'].write_text(json.dumps(audit))
     original_bytes = inputs['audit'].read_bytes()
@@ -130,7 +130,7 @@ def test_inspect_relocated_audit_uses_only_current_development(tool, inputs, mon
 
 # Một ID bị trộn vào cả hai tập phải chặn trước khi tạo output, không tự chia lại.
 def test_overlap_in_published_split_is_rejected(tool, inputs):
-    split=json.loads(inputs['split'].read_text());split['val_ids'][0]=split['train_ids'][0]
+    split=json.loads(inputs['split'].read_text(encoding='utf-8'));split['val_ids'][0]=split['train_ids'][0]
     inputs['split'].write_text(json.dumps(split))
     with pytest.raises(ValueError):
         tool.prepare_dataset(inputs['data'],inputs['split'],inputs['audit'],inputs['out'],verify=False)
@@ -146,8 +146,8 @@ def test_source_errors_prevent_export(tool, inputs, case, code):
     xml=inputs['data']/row['annotation_path'];image=inputs['data']/row['image_path']
     if case=='missing':xml.unlink()
     elif case=='malformed':xml.write_bytes(b'<annotation>')
-    elif case=='box':xml.write_text(xml.read_text().replace('<xmin>3</xmin>','<xmin>0</xmin>'))
-    elif case=='size':xml.write_text(xml.read_text().replace('<width>50</width>','<width>51</width>'))
+    elif case=='box':xml.write_text(xml.read_text(encoding='utf-8').replace('<xmin>3</xmin>','<xmin>0</xmin>'))
+    elif case=='size':xml.write_text(xml.read_text(encoding='utf-8').replace('<width>50</width>','<width>51</width>'))
     else:image.write_bytes(b'broken image')
     with pytest.raises(tool.PreparationError) as error:
         tool.prepare_dataset(inputs['data'],inputs['split'],inputs['audit'],inputs['out'],verify=False)
@@ -166,9 +166,10 @@ def test_changed_source_since_audit_is_rejected(tool, inputs):
 
 # Alias trỏ Evaluation phải bị chặn trước khi mở; thử cả symlink và hardlink.
 @pytest.mark.parametrize('kind',['symlink','hardlink'])
-def test_source_alias_is_rejected_without_opening_evaluation(tool, inputs, monkeypatch, kind):
+def test_source_alias_is_rejected_without_opening_evaluation(tool, inputs, monkeypatch, kind,
+                                                           symlink_or_skip):
     path=inputs['data']/inputs['rows'][0]['image_path'];path.unlink()
-    if kind=='symlink':path.symlink_to(inputs['sealed'])
+    if kind=='symlink':symlink_or_skip(path, inputs['sealed'])
     else:path.hardlink_to(inputs['sealed'])
     original=builtins.open
     original_path_open=Path.open
@@ -198,11 +199,12 @@ def test_converter_never_opens_evaluation(tool, inputs, monkeypatch):
     tool.prepare_dataset(inputs['data'],inputs['split'],inputs['audit'],inputs['out'],verify=False)
 
 
-def test_source_symlink_is_rejected_before_evaluation_target_metadata(tool, inputs, monkeypatch):
+def test_source_symlink_is_rejected_before_evaluation_target_metadata(tool, inputs, monkeypatch,
+                                                                    symlink_or_skip):
     """Chỉ dùng Evaluation giả; guard không được resolve/stat đích alias."""
     image = inputs['data'] / inputs['rows'][0]['image_path']
     image.unlink()
-    image.symlink_to(inputs['sealed'])
+    symlink_or_skip(image, inputs['sealed'])
     original_stat, original_lstat = os.stat, os.lstat
     touched = []
 
@@ -240,7 +242,7 @@ def test_output_safety(tool, inputs):
     inputs['out'].mkdir();(inputs['out']/'keep.txt').write_text('keep')
     with pytest.raises(FileExistsError):
         tool.prepare_dataset(inputs['data'],inputs['split'],inputs['audit'],inputs['out'],verify=False)
-    assert (inputs['out']/'keep.txt').read_text()=='keep'
+    assert (inputs['out']/'keep.txt').read_text(encoding='utf-8')=='keep'
     with pytest.raises(ValueError):
         tool.prepare_dataset(inputs['data'],inputs['split'],inputs['audit'],inputs['data']/'derived',verify=False)
 
@@ -256,11 +258,12 @@ def test_actual_training_geometry_and_clahe_order(tool, inputs):
 
 
 # Khóa cả thư mục Development symlink sang Evaluation, không chỉ alias tại từng ảnh.
-def test_development_directory_alias_is_blocked_before_reading_content(tool, inputs, monkeypatch):
+def test_development_directory_alias_is_blocked_before_reading_content(tool, inputs, monkeypatch,
+                                                                     symlink_or_skip):
     dev=inputs['data']/'Chia_tap_du_lieu/Development'
     hidden=inputs['data']/'Chia_tap_du_lieu/Evaluation/hidden_development'
     dev.rename(hidden)
-    dev.symlink_to(hidden, target_is_directory=True)
+    symlink_or_skip(dev, hidden, target_is_directory=True)
     original=Path.open
     # Bảo vệ đường resolve thực: ảnh gắn tên Development cũng không được lách vào Evaluation.
     def guarded_open(path,*args,**kwargs):
@@ -280,8 +283,8 @@ def test_jpeg_repair_cannot_silently_change_exported_raw(tool, inputs):
     jpg.write_bytes(encoded.tobytes()+b'trailing bytes to trigger upstream JPEG repair')
     old.unlink()
     xml=inputs['data']/row['annotation_path']
-    xml.write_text(xml.read_text().replace(old.name,jpg.name))
-    audit=json.loads(inputs['audit'].read_text())
+    xml.write_text(xml.read_text(encoding='utf-8').replace(old.name,jpg.name))
+    audit=json.loads(inputs['audit'].read_text(encoding='utf-8'))
     entry=next(r for r in audit['development_manifest'] if r['image_id']==row['image_id'])
     entry.update(image_path=jpg.relative_to(inputs['data']).as_posix(),
                  image_sha256=sha256(jpg.read_bytes()).hexdigest(),
@@ -291,7 +294,7 @@ def test_jpeg_repair_cannot_silently_change_exported_raw(tool, inputs):
     with pytest.raises(ValueError,match='Derived raw image changed'):
         tool.prepare_dataset(inputs['data'],inputs['split'],inputs['audit'],inputs['out'],verify=True,imgsz=64)
     assert sha256(jpg.read_bytes()).hexdigest()==source_hash
-    assert json.loads((inputs['out']/'manifest.json').read_text())['status']=='verification_failed'
+    assert json.loads((inputs['out']/'manifest.json').read_text(encoding='utf-8'))['status']=='verification_failed'
 
 
 # Python -O không được tắt hàng rào phát hiện nguồn bị đổi sau QA hình học thật.
@@ -317,4 +320,4 @@ tool.prepare_dataset(*map(Path, sys.argv[1:5]), imgsz=64)
                              str(inputs['out']), str(xml)], cwd=ROOT, capture_output=True, text=True)
     assert result.returncode != 0, 'Optimized Python silently accepted changed source'
     assert 'Source changed during verification' in result.stderr
-    assert json.loads((inputs['out'] / 'manifest.json').read_text())['status'] == 'verification_failed'
+    assert json.loads((inputs['out'] / 'manifest.json').read_text(encoding='utf-8'))['status'] == 'verification_failed'

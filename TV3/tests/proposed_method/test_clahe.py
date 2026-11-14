@@ -67,7 +67,7 @@ def test_production_sources_have_no_packaged_clahe_call():
     violations = []
     for folder in ('src/proposed_method', 'scripts/proposed_method'):
         for path in (tv3 / folder).glob('*.py'):
-            tree = ast.parse(path.read_text())
+            tree = ast.parse(path.read_text(encoding='utf-8'))
             for node in ast.walk(tree):
                 if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
                     if node.func.attr == 'createCLAHE':
@@ -260,8 +260,8 @@ def test_development_clahe_checkpoint_comparison(tmp_path, monkeypatch):
     root = Path(__file__).resolve().parents[3]
     tv3 = root / 'TV3'
     data = tv3 / 'derived/p02_development_v1'
-    manifest = json.loads((data / 'manifest.json').read_text())
-    common = json.loads((root / 'TV2/reports/tv2_development/split.json').read_text())
+    manifest = json.loads((data / 'manifest.json').read_text(encoding='utf-8'))
+    common = json.loads((root / 'TV2/reports/tv2_development/split.json').read_text(encoding='utf-8'))
     assert manifest['split'] == 'Development' and manifest['p_input_stage'] == 'raw'
     assert manifest['status'] == 'ready_data_only' and manifest['source_inputs_unchanged'] is True
     assert manifest['classes'] == ['D00', 'D10', 'D20']
@@ -319,8 +319,8 @@ def test_development_clahe_checkpoint_comparison(tmp_path, monkeypatch):
             'timing_samples_ms_per_image': times}
 
     training = tv3 / 'results/p02_finetune/20261107T184550+0700/training'
-    result = json.loads((training / 'training_result.json').read_text())
-    config_record = json.loads((training / 'training_config.json').read_text())
+    result = json.loads((training / 'training_result.json').read_text(encoding='utf-8'))
+    config_record = json.loads((training / 'training_config.json').read_text(encoding='utf-8'))
     checkpoint = training / 'best.pt'
     checkpoint_hash = sha256(checkpoint.read_bytes()).hexdigest()
     assert checkpoint_hash == result['best_sha256'] and result['optimizer_steps'] == 240
@@ -328,7 +328,7 @@ def test_development_clahe_checkpoint_comparison(tmp_path, monkeypatch):
     archived_preprocess = archive / 'TV3/src/proposed_method/preprocessing.py'
     assert sha256(archived_preprocess.read_bytes()).hexdigest() == config_record[
         'source_sha256']['TV3/src/proposed_method/preprocessing.py']
-    assert 'cv2.createCLAHE(' in archived_preprocess.read_text()
+    assert 'cv2.createCLAHE(' in archived_preprocess.read_text(encoding='utf-8')
     detector = detector_module.load_checkpoint(checkpoint)
     initial_state = {k: v.clone() for k, v in detector.model.state_dict().items()}
     checks = []

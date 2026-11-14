@@ -12,3 +12,6 @@ pytest==9.2.0
 
 # Imported directly by TV2/build_detector_report.py.
 matplotlib==3.11.2
+
+# ZoneInfo needs an IANA database on Windows.
+tzdata==2026.6
