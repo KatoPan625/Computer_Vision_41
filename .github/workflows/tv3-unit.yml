@@ -1,0 +1,45 @@
+name: TV3 unit tests
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: TV3 unit / ${{ matrix.os }} / Python 3.13
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # Fetching every branch collides on Windows: TV3 vs tv3/fix-issue-11.
+          fetch-depth: 1
+          # The private repository needs read-only auth for the scoped fetch below.
+          # checkout removes its temporary credentials during post-job cleanup.
+          persist-credentials: true
+      - name: Fetch complete PR history without unrelated branch refs
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: git fetch --no-tags --no-recurse-submodules --unshallow origin "+$BASE_SHA:refs/tv3-ci/base" "+$HEAD_SHA:refs/tv3-ci/head"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Reject new tracked weights across pull request commits
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python -B TV3/scripts/check_new_weights.py --base "$BASE_SHA" --head "$HEAD_SHA"
+      - name: Install TV3 CPU unit dependencies
+        run: python -m pip install -r TV3/requirements.txt
+      - name: Run TV3 unit tests
+        run: python -B -m pytest TV3/tests -m unit -q -rs -W error::pytest.PytestUnhandledThreadExceptionWarning -p no:cacheprovider

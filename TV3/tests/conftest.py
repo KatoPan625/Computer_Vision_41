@@ -5,6 +5,7 @@ checkpoints. Integration tests declare their required artifacts in their modules
 selecting them with missing inputs must fail rather than skip or fabricate data.
 """
 
+import errno
 from pathlib import Path
 import tempfile
 
@@ -13,6 +14,22 @@ import pytest
 
 TV3 = Path(__file__).resolve().parents[1]
 CACHE = TV3 / '.cache'
+
+
+@pytest.fixture
+def symlink_or_skip():
+    """Create a real link; skip this test only for missing support/privilege."""
+    def create(link, target, *, target_is_directory=False):
+        try:
+            link.symlink_to(target, target_is_directory=target_is_directory)
+        except NotImplementedError as error:
+            pytest.skip(f'Symlink unavailable: {error}')
+        except OSError as error:
+            if error.errno in {errno.EACCES, errno.EPERM, errno.ENOSYS,
+                               errno.ENOTSUP, errno.EOPNOTSUPP} or getattr(error, 'winerror', None) == 1314:
+                pytest.skip(f'Symlink unavailable: {error}')
+            raise
+    return create
 
 
 def pytest_configure(config):

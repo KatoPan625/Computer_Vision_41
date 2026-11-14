@@ -241,13 +241,14 @@ def test_real_development_manifest_matches_the_frozen_population():
 
 # Cho Evaluation trỏ symlink/hardlink tới ảnh gốc dưới tên khác để kiểm chặn theo file identity.
 @pytest.mark.parametrize("link_kind", ["symlink", "hardlink"])
-def test_evaluation_alias_with_another_name_cannot_expose_original_content(dataset, monkeypatch, link_kind):
+def test_evaluation_alias_with_another_name_cannot_expose_original_content(
+        dataset, monkeypatch, link_kind, symlink_or_skip):
     tool = load_tool()
     original = dataset / TIERS[0] / "dev.jpg"
     alias = dataset / "Chia_tap_du_lieu/Evaluation" / TIERS[0] / "sealed.jpg"
     alias.unlink()
     if link_kind == "symlink":
-        alias.symlink_to(original)
+        symlink_or_skip(alias, original)
     else:
         alias.hardlink_to(original)
     original_open = Path.open
@@ -263,14 +264,39 @@ def test_evaluation_alias_with_another_name_cannot_expose_original_content(datas
     assert result["error_count"] > 0
 
 
-# Tạo hai XML cùng stem để kiểm ghép mơ hồ phải báo lỗi và manifest thiếu không được coi là thành công.
-def test_ambiguous_xml_pairing_is_an_error_and_not_an_empty_success(dataset):
+# Hai XML thật cùng stem ở hai thư mục tránh va chạm dev.xml/dev.XML trên Windows.
+def test_ambiguous_xml_pairing_is_an_error_and_not_an_empty_success(dataset, monkeypatch):
     tool = load_tool()
     xml = dataset / "Chia_tap_du_lieu/Development/XML_tuong_ung" / TIERS[0] / "dev.xml"
-    xml.with_suffix(".XML").write_bytes(xml.read_bytes())
+    duplicate = xml.parent / "second_candidate" / "dev.xml"
+    duplicate.parent.mkdir()
+    duplicate.write_bytes(xml.read_bytes())
+    assert not xml.samefile(duplicate)
+    assert xml.stem == duplicate.stem == "dev"
+    assert xml.read_bytes() == duplicate.read_bytes()
+
+    # Discovery is shallow, so inject only the additional candidate at its boundary.
+    # Parsing, candidate matching and both error branches remain real audit code.
+    baseline = tool.audit_dataset(dataset)
+    assert "ambiguous_development_annotation" not in codes(baseline)
+    assert len(baseline["development_manifest"]) == 1
+    original_iterdir = Path.iterdir
+
+    def candidates(path):
+        yield from original_iterdir(path)
+        if path == xml.parent:
+            yield duplicate
+
+    monkeypatch.setattr(Path, "iterdir", candidates)
     result = tool.audit_dataset(dataset)
     assert "ambiguous_development_annotation" in codes(result)
     assert "incomplete_development_manifest" in codes(result)
+    ambiguity, = [issue for issue in result["issues"]
+                  if issue["code"] == "ambiguous_development_annotation"]
+    assert ambiguity["image_id"] == "dev"
+    assert set(ambiguity["paths"]) == {
+        xml.relative_to(dataset).as_posix(), duplicate.relative_to(dataset).as_posix()}
+    assert result["development_manifest"] == []
 
 
 # Tạo ID DEV/dev giữa hai split để kiểm phát hiện giao nhau không phân biệt hoa/thường.
