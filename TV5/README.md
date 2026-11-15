@@ -32,7 +32,7 @@ TV5/
 | **R01** | Đọc và phân tích $\ge 3$ công trình liên quan | **08/11/2026** | **Đã hoàn thành** | [`docs/related_work/R01_related_work.md`](docs/related_work/R01_related_work.md) (4 công trình IEEE/CVPR, phân tích cơ chế, giới hạn, kế thừa/làm khác; file Word docx đã bàn giao trực tiếp qua Zalo cho TV1). |
 | **R02** | Thiết kế E4 và tiêu chí thất bại / điểm gãy | **15/11/2026** | **Đã hoàn thành trước hạn** | [`docs/e4_failure_stress/R02_e4_design.md`](docs/e4_failure_stress/R02_e4_design.md) (Chuẩn hóa công thức nén $L_\alpha$, phê duyệt đề xuất P01 của Khôi, xác lập tiêu chí $M(\alpha^*) < 0.5 M(1)$). |
 | **R03** | Chạy E4 và đối chiếu điểm gãy | 23/11/2026 | Sẵn sàng triển khai | Code sinh stress test sẵn sàng tại [`scripts/stress_contrast.py`](scripts/stress_contrast.py), chờ runner M03 từ Tiến và model P từ Khôi. |
-| **R04** | Hoàn thiện tổng quan và nguồn IEEE ($\ge 5$ nguồn) | 23/11/2026 | Đã có dự thảo | Đã tổng hợp 6 nguồn chuẩn IEEE có DOI tại Mục 4 của `R01_related_work.md`. |
+| **R04** | Hoàn thiện tổng quan và nguồn IEEE ($\ge 5$ nguồn) | 23/11/2026 | **Đã hoàn thành trước hạn** | [`docs/references/R04_ieee_references.md`](docs/references/R04_ieee_references.md) (6 bài báo quốc tế chuẩn IEEE có DOI & phân tích vai trò) & file BibTeX [`docs/references/references.bib`](docs/references/references.bib). |
 | **R05** | Viết README và kiểm tra chạy lại toàn bộ | 26/11/2026 | Chưa bắt đầu | Theo dõi sau khi tích hợp toàn bộ pipeline. |
 | **Q05** | Diễn tập và trả lời Q&A phần E4 & liên quan | 28/11/2026 | Chưa bắt đầu | Chuẩn bị slide và kịch bản bảo vệ. |
 
