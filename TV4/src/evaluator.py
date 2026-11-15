@@ -32,124 +32,8 @@ def _get_field(obj: Any, name: str, default: Any = None) -> Any:
     return default
 
 
-def _calculate_ap_101_point(recalls: np.ndarray, precisions: np.ndarray) -> float:
-    """Calculate AP using 101-point interpolation standard (COCO standard)."""
-    recall_levels = np.linspace(0.0, 1.0, 101)
-    interpolated_precisions = np.zeros(101)
-
-    for i, r_level in enumerate(recall_levels):
-        mask = recalls >= r_level
-        if np.any(mask):
-            interpolated_precisions[i] = np.max(precisions[mask])
-        else:
-            interpolated_precisions[i] = 0.0
-
-    return float(np.mean(interpolated_precisions))
-
-
-def _compute_class_ap(
-    gt_records: list[dict],
-    pred_records: list[dict],
-    iou_thresh: float,
-) -> float | None:
-    """Compute AP for a single class at a specific IoU threshold across pooled images."""
-    total_gts = sum(len(rec["boxes"]) for rec in gt_records)
-    if total_gts == 0:
-        return None  # No ground truth for this class -> AP undefined
-
-    # Flatten all predictions across images for this class
-    all_preds = []
-    for rec in pred_records:
-        img_id = rec["image_id"]
-        for b, score in zip(rec["boxes"], rec["scores"]):
-            all_preds.append({"image_id": img_id, "box": b, "score": score})
-
-    if not all_preds:
-        return 0.0
-
-    # Sort descending by score
-    all_preds.sort(key=lambda x: -x["score"])
-
-    # Prepare tracking of matched GTs per image
-    matched_gt = {rec["image_id"]: [False] * len(rec["boxes"]) for rec in gt_records}
-    gt_map = {rec["image_id"]: rec["boxes"] for rec in gt_records}
-
-    tp_flags = np.zeros(len(all_preds))
-    fp_flags = np.zeros(len(all_preds))
-
-    for idx, p in enumerate(all_preds):
-        img_id = p["image_id"]
-        boxes = gt_map.get(img_id, [])
-        matched = matched_gt.get(img_id, [])
-
-        best_iou = 0.0
-        best_gt_idx = -1
-        for gt_idx, gt_box in enumerate(boxes):
-            iou = box_iou(p["box"], gt_box)
-            if iou > best_iou:
-                best_iou = iou
-                best_gt_idx = gt_idx
-
-        if best_gt_idx >= 0 and best_iou >= iou_thresh:
-            if not matched[best_gt_idx]:
-                tp_flags[idx] = 1.0
-                matched[best_gt_idx] = True
-            else:
-                # Duplicate detection on already matched GT -> False Positive
-                fp_flags[idx] = 1.0
-        else:
-            fp_flags[idx] = 1.0
-
-    cum_tp = np.cumsum(tp_flags)
-    cum_fp = np.cumsum(fp_flags)
-
-    recalls = cum_tp / total_gts
-    precisions = cum_tp / (cum_tp + cum_fp)
-
-    return _calculate_ap_101_point(recalls, precisions)
-
-
-def _compute_fallback_map(samples: list[Any], predictions: dict[str, dict]) -> tuple[float | None, float | None, list[tuple[float | None, float | None]]]:
-    """Pure Python/NumPy calculation of COCO-style mAP@0.5 and mAP@0.5:0.95."""
-    iou_thresholds = np.linspace(0.5, 0.95, 10)
-    per_class_results = []
-
-    for c_id, c_name in enumerate(CLASSES):
-        # Extract GTs and preds for this class
-        class_gts = []
-        class_preds = []
-        for sample in samples:
-            img_id = sample.image_id if hasattr(sample, "image_id") else sample["image_id"]
-            boxes = sample.boxes if hasattr(sample, "boxes") else sample["boxes"]
-            labels = sample.labels if hasattr(sample, "labels") else sample["labels"]
-
-            c_boxes = [b for b, l in zip(boxes, labels) if l == c_name]
-            class_gts.append({"image_id": img_id, "boxes": c_boxes})
-
-            pred = predictions[img_id]
-            p_boxes = [b for b, cid in zip(pred["boxes"], pred["class_ids"]) if cid == c_id]
-            p_scores = [s for s, cid in zip(pred["scores"], pred["class_ids"]) if cid == c_id]
-            class_preds.append({"image_id": img_id, "boxes": p_boxes, "scores": p_scores})
-
-        # Calculate AP at each IoU threshold
-        aps = [_compute_class_ap(class_gts, class_preds, thresh) for thresh in iou_thresholds]
-        ap50 = aps[0]
-        valid_aps = [a for a in aps if a is not None]
-        map_range = float(np.mean(valid_aps)) if valid_aps else None
-        per_class_results.append((ap50, map_range))
-
-    # Mean over classes with defined GT
-    valid_ap50 = [r[0] for r in per_class_results if r[0] is not None]
-    valid_range = [r[1] for r in per_class_results if r[1] is not None]
-
-    mean_ap50 = float(np.mean(valid_ap50)) if valid_ap50 else None
-    mean_map_range = float(np.mean(valid_range)) if valid_range else None
-
-    return mean_ap50, mean_map_range, per_class_results
-
-
 def _compute_coco_map(samples: list[Any], predictions: dict[str, dict], max_dets: int = 100):
-    """Compute mAP via pycocotools if available, otherwise use standardized fallback."""
+    """Compute mAP via pycocotools 2.0.11."""
     if not samples:
         return None, None, [(None, None)] * len(CLASSES)
 
@@ -158,7 +42,7 @@ def _compute_coco_map(samples: list[Any], predictions: dict[str, dict], max_dets
         return None, None, [(None, None)] * len(CLASSES)
 
     if not importlib.util.find_spec("pycocotools"):
-        return _compute_fallback_map(samples, predictions)
+        raise ImportError("Cần pycocotools 2.0.11")
 
     from pycocotools.coco import COCO
     from pycocotools.cocoeval import COCOeval

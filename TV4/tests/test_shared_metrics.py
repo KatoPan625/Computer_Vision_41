@@ -371,6 +371,22 @@ class InputValidationAndGuardsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluate_detections(samples, [{"image_id": "img_a", "boxes": [[1, 1, 700, 10]], "class_ids": [0], "scores": [0.9]}])
 
+    def test_missing_pycocotools_raises_import_error(self):
+        """Case 4c: Verifies evaluator strictly requires pycocotools 2.0.11."""
+        from unittest.mock import patch
+
+        samples = [
+            ToySample("img_1", "Tuong_phan_thap", 600, 600, ((10.0, 10.0, 50.0, 50.0),), ("D00",)),
+        ]
+        predictions = [
+            {"image_id": "img_1", "boxes": [[10.0, 10.0, 50.0, 50.0]], "class_ids": [0], "scores": [0.9]},
+        ]
+
+        with patch("importlib.util.find_spec", return_value=None):
+            with self.assertRaises(ImportError) as ctx:
+                evaluate_detections(samples, predictions)
+            self.assertEqual(str(ctx.exception), "Cần pycocotools 2.0.11")
+
     def test_export_csvs_and_json(self):
         """Case 4b: Verifies CSV and JSON export utility."""
         samples = [

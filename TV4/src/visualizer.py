@@ -184,6 +184,34 @@ def _get_attr(s: Any, attr: str, default: Any = None) -> Any:
     return default
 
 
+def read_image_safe(path: str | Path) -> np.ndarray | None:
+    """Unicode-safe image reader for Windows paths."""
+    p = Path(path)
+    if not p.is_file():
+        return None
+    try:
+        data = np.fromfile(str(p), dtype=np.uint8)
+        if not data.size:
+            return None
+        return cv2.imdecode(data, cv2.IMREAD_COLOR)
+    except Exception:
+        return None
+
+
+def write_image_safe(path: str | Path, image: np.ndarray) -> bool:
+    """Unicode-safe image writer for Windows paths."""
+    p = Path(path)
+    try:
+        ext = p.suffix or ".png"
+        success, data = cv2.imencode(ext, image)
+        if not success:
+            return False
+        data.tofile(str(p))
+        return True
+    except Exception:
+        return False
+
+
 def export_case_visualizations(
     samples: Sequence[Any],
     predictions: Sequence[dict[str, Any]],
@@ -220,10 +248,10 @@ def export_case_visualizations(
 
             # Check if image file exists
             img_path = _get_attr(sample, "image_path")
-            if not img_path or not Path(img_path).is_file():
+            if not img_path:
                 continue
 
-            img = cv2.imread(str(img_path))
+            img = read_image_safe(img_path)
             if img is None:
                 continue
 
@@ -244,8 +272,8 @@ def export_case_visualizations(
             )
 
             file_dest = tier_dir / f"{img_id}_overlay.png"
-            cv2.imwrite(str(file_dest), overlay)
-            exported_files.append(file_dest)
+            if write_image_safe(file_dest, overlay):
+                exported_files.append(file_dest)
 
             count += 1
             if count >= max_cases_per_tier:
