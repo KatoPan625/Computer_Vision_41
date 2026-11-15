@@ -9,12 +9,12 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const tv3 = path.resolve(here, '../..');
 const workspaceDir = path.join(tv3, 'deliverables/p05');
 const buildDir = path.join(workspaceDir, '_build/slides');
-const qaDir = path.join(workspaceDir, '_qa/slides');
+const qaDir = process.env.P05_QA_DIR || path.join(workspaceDir, '_qa', `slides-${Date.now()}`);
 const assetDir = path.join(workspaceDir, 'assets');
 const runtimeRoot = '/home/khoi/.cache/codex-runtimes/codex-primary-runtime/dependencies';
 const runtimeModules = process.env.RUNTIME_NODE_MODULES || path.join(runtimeRoot, 'node/node_modules');
 const runtimePython = process.env.RUNTIME_PYTHON || path.join(runtimeRoot, 'python/bin/python');
-const skillDir = '/home/khoi/.codex/plugins/cache/openai-primary-runtime/presentations/26.1105.12137/skills/presentations';
+const skillDir = process.env.P05_PRESENTATIONS_SKILL || '/home/khoi/.codex/plugins/cache/openai-primary-runtime/presentations/26.1112.11217/skills/presentations';
 process.env.RUNTIME_NODE_MODULES = runtimeModules;
 process.env.RUNTIME_NODE = path.join(runtimeRoot, 'node/bin/node');
 process.env.RUNTIME_BIN_DIR = path.join(runtimeRoot, 'bin/override');
@@ -136,7 +136,7 @@ function nativeGraph(slide,g,ox,oy) {
   for(const [a,b,from,to] of g.edges) slide.shapes.connect(nodes.get(a),nodes.get(b),{kind:'elbow',fromSide:from,toSide:to,line:{fill:C.line,width:2,style:'solid'},tail:{type:'arrow',width:'sm',length:'sm'}});
   for(const [i,pts] of g.lines.entries()) nativeLine(slide,pts.map(([x,y])=>[x+ox,y+oy]),{dashed:i===1,name:`bypass-${i}`});
 }
-const notesSources='Nguồn nội bộ: TV3/docs/proposed_method/P01_theory.md; TV3/src/proposed_method/; TV3/docs/proposed_method/P04_handoff.md; TV3/reports/proposed_method/technical_acceptance_20261108.md. Tài liệu tham khảo [1]–[5]: TV3/reports/proposed_method/references.md. Ảnh: TV3/.cache/acceptance_fc1p4xis/development_check/p03_preview/metadata.json, tạo 08/11/2026, Development; không đọc Evaluation, không tính metric accuracy, không xuất prediction.';
+const notesSources='Nguồn nội bộ: TV3/docs/proposed_method/P01_theory.md; TV3/src/proposed_method/; TV3/docs/proposed_method/P04_handoff.md; TV3/reports/proposed_method/technical_acceptance_20261108.md. Tài liệu tham khảo [1]–[5]: TV3/reports/proposed_method/references.md. Ảnh: TV3/deliverables/p05/assets/P03_metadata_20261108.json, tạo 08/11/2026, Development; không đọc Evaluation, không tính metric accuracy, không xuất prediction.';
 function notes(slide,narration,specific='') {slide.speakerNotes.text=narration+'\n\n'+specific+'\n\n'+notesSources;}
 
 // 1. Problem and method. Source image is never treated as a P failure case.
@@ -145,7 +145,7 @@ function notes(slide,narration,specific='') {slide.speakerNotes.text=narration+'
   text(s,'problem','Phát hiện bounding box\nD00 / D10 / D20',64,168,560,98,34,C.navy,true);
   text(s,'challenge','Tín hiệu nứt gần mức sáng nền.\nBiên yếu khó tách khỏi texture nhựa.',64,290,552,106,28);
   text(s,'method','CLAHE trên L\nCoordinate Attention tại P3\nYOLOv8-s',64,430,548,150,31,C.teal,true);
-  text(s,'status','Giả thuyết biểu diễn tốt hơn.\nHiệu quả còn chờ kiểm chứng.',64,604,552,74,25,C.muted);
+  text(s,'status','Production P đã khóa.\nE1 chưa cho thấy P dẫn đầu.',64,604,552,74,25,C.muted);
   await image(s,'problem-raw','Japan_000070','raw_bgr',714,150,466,466);
   text(s,'image-caption','Japan_000070, 600 × 600\nDevelopment inner-validation',714,630,480,60,23,C.muted);
   notes(s,'Bài toán là detection ba lớp, không phân đoạn. Bóng, texture, blur và độ mảnh có thể cùng gây khó, nên không quy mọi lỗi cho tương phản. CLAHE tác động lên mức sáng, CA tác động lên feature học được. P dùng scale s, baseline A/B dùng scale n nên so sánh khác model không tách được riêng ích lợi khối C. Ảnh chỉ minh họa đầu vào, không có prediction hay nhãn thất bại của P.','Nguồn: P01 mục 1–2; preprocessing.py; detector.py; metadata Japan_000070; [1], [4], [5].');
@@ -177,41 +177,44 @@ function notes(slide,narration,specific='') {slide.speakerNotes.text=narration+'
   const s=base('Kiến trúc và pipeline P',4,'CLAHE trước resize. CA chỉ trên nhánh P3 trực tiếp vào Detect.');
   nativeGraph(s,pipeline,64,184);
   text(s,'pipeline-caption','Input 640. Bỏ batch dimension. Nét đứt: PAN node15–16 giữ nguyên.',64,646,1130,52,24,C.muted);
-  notes(s,'Raw BGR uint8 qua BGR/LAB, CLAHE NumPy trên L, LAB về BGR, LetterBox 640, RGB/CHW/float01 rồi YOLOv8-s backbone/neck. P3/node15 sang CA22 sang Detect23; P4/node18 và P5/node21 vào Detect23. CA chỉ tác động đường P3 trực tiếp vào Detect, không chèn vào mọi nhánh PAN. Đường node15→16 giữ nguyên. NMS class-aware IoU 0.5, floor 0.001, tối đa 100 box; floor không phải cutoff P đã chọn. API predict nhận raw BGR, trả boxes/class_ids/scores với 0/1/2=D00/D10/D20 và XYXY ảnh gốc. Bundle phải nạp bằng load_checkpoint của TV3, không dùng YOLO(best.pt) trực tiếp.','Nguồn: detector.py:27–45,103–125; preprocessing.py; TV2 p_handoff_contract.md; [5].');
+  notes(s,'Raw BGR uint8 qua BGR/LAB, CLAHE NumPy trên L, LAB về BGR, LetterBox 640, RGB/CHW/float01 rồi YOLOv8-s backbone/neck. P3/node15 sang CA22 sang Detect23; P4/node18 và P5/node21 vào Detect23. CA chỉ tác động đường P3 trực tiếp vào Detect, không chèn vào mọi nhánh PAN. Đường node15→16 giữ nguyên. NMS class-aware IoU 0.5, floor 0.001, tối đa 100 box; floor khác cutoff P0.30 đã khóa. API predict nhận raw BGR, trả boxes/class_ids/scores với 0/1/2=D00/D10/D20 và XYXY ảnh gốc. Bundle phải nạp bằng load_checkpoint của TV3, không dùng YOLO(best.pt) trực tiếp.','Nguồn: detector.py:27–45,103–125; preprocessing.py; TV2 p_handoff_contract.md; [5].');
 }
-// 5. Native ablation matrix plus two pairs of existing intermediate images.
-{
-  const s=base('Ảnh trung gian và đối chứng E3',5,'Japan_000345, Development inner-validation, 600 × 600. Ảnh full ON.');
-  for(const [str,x,y] of [['BGR gốc',64,177],['BGR sau CLAHE',330,177],['P3 trước CA',64,437],['P3 sau CA',330,437]]) text(s,'preview-label-'+str,str,x,y,250,34,24,C.navy,true);
-  await image(s,'ablation-raw','Japan_000345','raw_bgr',64,214,224,224);
-  await image(s,'ablation-output','Japan_000345','output_bgr',330,214,224,224);
-  await image(s,'ablation-p3-before','Japan_000345','p3_before_ca',64,474,224,224);
-  await image(s,'ablation-p3-after','Japan_000345','p3_after_ca',330,474,224,224);
-  const vals=[['Chế độ','CLAHE','CA'],['P11 full','ON','ON'],['P10 ca_off','ON','OFF'],['P01 clahe_off','OFF','ON'],['P00 both_off','OFF','OFF']];
-  const t=s.tables.add({rows:5,columns:3,left:628,top:190,width:588,height:290,columnWidths:[330,138,120],values:vals});
-  t.borders.assign({style:'solid',fill:'#D9E1E5',width:1});
-  for(let r=0;r<5;r++){
-    t.rows[r].height=58;
-    for(let c=0;c<3;c++){
-      const cell=t.getCell(r,c);cell.text.style={typeface:font,fontSize:24,color:r===0?C.white:C.text,bold:r===0,alignment:c===0?'left':'center',verticalAlignment:'middle',insets:10};
+// 5. Native tables use verified published E1/E3 values, not preview brightness.
+function evidenceTable(slide, vals, x, y, widths, height, size=23) {
+  const t=slide.tables.add({rows:vals.length,columns:vals[0].length,left:x,top:y,width:widths.reduce((a,b)=>a+b,0),height,columnWidths:widths,values:vals});
+  t.borders.assign({style:'solid',fill:'#D9D9D9',width:1});
+  for(let r=0;r<vals.length;r++){
+    t.rows[r].height=height/vals.length;
+    for(let c=0;c<vals[0].length;c++){
+      const cell=t.getCell(r,c);
+      cell.text.style={typeface:font,fontSize:size,color:r===0?C.white:C.text,bold:r===0,alignment:c===0?'left':'center',verticalAlignment:'middle',insets:9};
       cell.fill=r===0?C.navy:(r%2?C.white:'#F0F5F6');
     }
   }
-  text(s,'ablation-common','Cùng checkpoint, không train lại.\nE3 chính thức còn chờ xác nhận.',628,514,588,84,28,C.teal,true);
-  text(s,'feature-scale','Feature: mean(|feature|, kênh).\nCùng thang tuyến tính trước/sau.\nKhông suy accuracy từ độ sáng.',628,621,576,79,23,C.muted);
-  notes(s,'Hai cặp raw/BGR sau CLAHE và P3 trước/sau CA là ảnh full ON của Japan_000345. Feature là mean(abs(feature), channel), cùng thang tuyến tính min 0, max 0.6510775089263916 cho ID này. Không có GT/prediction overlay hoặc accuracy. P01 trong bảng là mã toggle, khác mã nhiệm vụ P01. Bốn chế độ giữ cùng checkpoint và điều kiện suy luận. Bảng mô tả hỗ trợ kỹ thuật, E3 chính thức chưa chạy/xác nhận. Không gán ảnh full ON cho các biến thể chưa xuất. Runtime ablation không train lại, có thể lệch phân bố vì checkpoint train ON. Không đổi P00 thành YOLOv8-n.','Nguồn: metadata 08/11 Japan_000345; inspection.py; set_ablation trong detector.py; P04_handoff.');
 }
-// 6. Implementation contribution is distinct from pending detection evidence.
 {
-  const s=base('Đóng góp và giới hạn hiện tại',6);
-  text(s,'done-heading','Đóng góp triển khai',64,168,550,46,30,C.teal,true);
-  text(s,'done-body','CLAHE NumPy trước resize.\nCA tại P3, toggle có truy vết.\nTích hợp nhất quán trong pipeline.',64,230,550,150,28);
-  text(s,'hypothesis-heading','Giả thuyết cần kiểm',664,168,550,46,30,C.navy,true);
-  text(s,'hypothesis-body','Texture có thể gây FP.\nLượng tử hóa hoặc resize mất tín hiệu.\nCA có thể chú ý nhầm cấu trúc dài.\nChưa xác nhận alpha điểm gãy.',664,230,550,194,26);
-  text(s,'pending-heading','Còn chờ xác nhận',64,440,1152,46,30,C.navy,true);
-  text(s,'pending-body','M04 chọn cấu hình và cutoff/evaluator. An tiếp nhận B04.\nKhóa source/provenance P04 và protocol E3/E4.',64,504,1152,92,27);
-  text(s,'conclusion','Có phần phương pháp và minh họa Development để bàn giao.\nHiệu quả detection và phiên bản cuối còn chờ xác nhận.',64,624,1130,72,29,C.teal,true);
-  notes(s,'Không nhận CLAHE, CA hoặc YOLO là phát minh của nhóm. Run đã fine-tune là bằng chứng lifecycle, không là E2 hoàn tất. P01 chưa có chứng cứ Git đủ chứng minh dự đoán lưu trước khi code. Alpha điểm gãy chưa được xác nhận. Cấu hình, cutoff/evaluator, tiếp nhận B04, khóa source/provenance P04 và protocol E3/E4 còn chờ.','Nguồn: biên bản kỹ thuật 08/11 mục 2,4,7; P04_handoff; Sheet live 09/11 Công việc!A9:K29; [1]–[5].');
+  const s=base('Kết quả E1 và E3 trên Evaluation',5,'27 ảnh, 42 GT. AP trong [0,1]. P không dẫn đầu E1.');
+  text(s,'e1-label','E1 các model A / B / C / P',64,182,460,36,26,C.navy,true);
+  text(s,'e3-label','E3 cùng checkpoint, không train lại',604,182,612,36,26,C.navy,true);
+  evidenceTable(s,[['Model','AP50'],['A','0.04293917'],['B','0.07837485'],['C','0.02147457'],['P','0.03265594']],64,232,[180,304],285,25);
+  evidenceTable(s,[['Chế độ','AP50','F1 tại .30'],['full','0.03265594','0.083333'],['clahe_off','0.06911711','0'],['ca_off','0.00790084','0.037267'],['both_off','0.00869752','0']],604,232,[216,216,180],285,23);
+  text(s,'e3-reading','CLAHE OFF có AP50 cao nhất E3.\nP/R/F1 tại cutoff 0.30 đều bằng 0.',604,548,612,82,27,C.teal,true);
+  text(s,'e1-reading','P dùng scale s, A/B dùng scale n.\nChưa tách riêng tác động CLAHE/CA.',64,548,500,82,25,C.muted);
+  text(s,'evidence-source','Nguồn: E1 CSV TV2 ngày09/11 và E3 manifest TV1. pycocotools 2.0.11.',64,654,1126,36,23,C.muted);
+  notes(s,'E1 đã được An cho phép mở09/11. Hàng ALL có27Evaluation/42GT, cutoff A/B/C/P=.15/.05/.10/.30. P AP50 thấp hơn A/B, cao hơn C. E3 giữ cùng checkpoint SHA972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e và cutoff0.30. Full P/R/F1=.333333/.047619/.083333, TP/FP/FN=2/4/40. CLAHEOFF P/R/F1=0/0/0, counts0/1/42. CAOFF3/116/39, bothOFF0/191/42. AP tích hợp thứ hạng scores, khác một điểm cutoff. Các run OFF có thể lệch phân bố vì train full ON. Không chọn lại production hoặc cutoff theo Evaluation.','Nguồn số: TV2/reports/tv2_e1_20261109/e1_results.csv; e1_replay_manifest.json; TV2/deliverables/E1_authorized_20261109/authorized_protocol.json; TV1/results/e3/evaluation/e3_run_manifest.json.');
+}
+// 6. Current technical readiness and production freeze remain distinct from acceptance.
+{
+  const s=base('Cấu hình khóa và giới hạn bàn giao',6);
+  text(s,'locked-title','Production P',64,168,540,46,30,C.teal,true);
+  text(s,'locked-config','clip2, grid8, r8, input640\nCLAHE ON, CA ON, cutoff0.30\nCheckpoint SHA256 972fb4ac…50a3f0e',64,232,570,144,27);
+  text(s,'contribution-title','Đóng góp TV3',664,168,550,46,30,C.navy,true);
+  text(s,'contribution-body','CLAHE NumPy trước resize.\nCA trên nhánh P3 và toggle có truy vết.\nKế thừa CLAHE, CA và YOLOv8.',664,232,550,144,26);
+  text(s,'lock-order','Khóa sau E1, không chọn lại theo Evaluation.',64,418,1152,44,29,C.teal,true);
+  text(s,'lock-date','Ngày khóa có hiệu lực: 13/11/2026 (leader xác nhận)',64,480,1152,40,26,C.muted);
+  text(s,'limits','E2: sáu run Development inference-only, chưa có metric chất lượng.\nChưa có r4/r16 train nhất quán hoặc alpha điểm gãy E4.',64,544,1152,82,25);
+  text(s,'ready','P05 sẵn bàn giao kỹ thuật. Nghiệm thu nhóm còn chờ xác nhận.',64,650,1126,40,27,C.teal,true);
+  notes(s,'Leader KatoPan625 tạo Issue9 lúc2026-11-13T05:39:07Z=13/11 12:39:07+07. Leader xác nhận ngày khóa có hiệu lực 13/11/2026 tại https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184. Timestamp tạo issue chỉ là mốc công bố. Không lấy hạn15/11 làm ngày khóa. P_LOCK ghi toàn SHA. Không đổi checkpoint hoặc cutoff. E2 ngày14/11 có6JSON18inner-validation clip1/2/4 × CAON/OFF, không train lại, chưa tính metric vì fallbackTV4R1/R2. Chưa có weightsr4/r16. H3/E4 chưa xác nhận alpha. P01 thiếu bằng chứng trước-code. Candidate lịch sử vẫn chặn source drift, không phủ nhận production lock. P05 ownerKhôi due23/11, SheetChưa bắt đầu/Duyệtfalse, P01/P02/P03Duyệtfalse theo lượt rà soát hiện hành. Windows315passed0failed0skipped0warnings ởcommit63a382d8032e40a712004cad1807a012f4a72cc2/run43591100828 không kiểm P05 mới.','Nguồn: https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184; TV3/docs/proposed_method/P_LOCK.md; P04_handoff.md; TV3/deliverables/e2_development_20261114/; Sheet do lượt rà soát hiện hành đọc.');
 }
 
 const draft=path.join(buildDir,'draft.pptx');

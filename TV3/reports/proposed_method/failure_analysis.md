@@ -1,6 +1,23 @@
 # Giả thuyết thất bại và hướng phân tích P05
 
-Ngày09/11/2026. Đây là hướng phân tích và tiêu chí từ P01, không phải danh sách lỗi P đã chứng minh bằng matching. Không dựng box, metric hoặc ngưỡng gãy để lấp phần còn thiếu.
+Cập nhật 14/11/2026. E1/E3 đã có aggregate TP/FP/FN; chưa xác lập nguyên nhân từng lỗi. Các hướng kiểm tra bên dưới giữ từ P01, không phải ca lỗi đã được matching chứng minh hoặc dự đoán mới.
+
+## Bằng chứng hiện có và điều chưa được xác nhận
+
+E3 Evaluation 27 ảnh / 42 GT, cùng checkpoint production và cutoff 0.30, không retraining:
+
+| Chế độ | AP50 | TP / FP / FN tại 0.30 |
+|---|---|---|
+| full | 0.03265594 | 2 / 4 / 40 |
+| clahe_off | 0.06911711 | 0 / 1 / 42 |
+| ca_off | 0.00790084 | 3 / 116 / 39 |
+| both_off | 0.00869752 | 0 / 191 / 42 |
+
+Nguồn: [e3_run_manifest.json](../../../TV1/results/e3/evaluation/e3_run_manifest.json). CLAHE OFF có AP50 cao hơn Full nhưng P/R/F1 tại 0.30 đều bằng 0. AP dùng thứ hạng scores qua nhiều mức, khác một điểm vận hành. Các tổng này chưa quy FP cho texture hoặc FN cho lượng tử hóa. **Khóa sau E1, không chọn lại theo Evaluation.**
+
+H1 gốc xét inner-validation tầng thấp nên E3 Evaluation overall không thay kiểm định đúng miền. H2 cần train/inference nhất quán; sáu run E2 Development inference-only ngày 14/11 chưa đáp ứng điều kiện đó và chưa có metric chất lượng. H3 chưa có alpha gãy đã xác nhận. H4 cần đo bề rộng nứt thật, không suy từ cạnh bbox hoặc stride 8.
+
+## Hướng phân tích giữ từ P01
 
 | Hướng kiểm tra | Cơ chế có thể xảy ra | Bằng chứng cần có trước kết luận |
 |---|---|---|
@@ -10,6 +27,9 @@ Ngày09/11/2026. Đây là hướng phân tích và tiêu chí từ P01, không 
 | Sai lớp/định vị/confidence | Biểu diễn học được hoặc phân bố nhãn chưa phù hợp | Xem scores trước cutoff, IoU đúng lớp, confusion và TP/FP/FN; không quy mọi lỗi cho C |
 | Gate không hữu ích | Pooling pha loãng tín hiệu hoặc chú ý nhầm nền | Đối chứng E3 giữ weights và conditions, phân tích tensor; gate trung bình kênh không tự giải thích nhân quả |
 
-H1–H4 và điều kiện bác bỏ giữ trong `docs/proposed_method/P01_theory.md:225` trở đi. H3 chưa có alpha gãy được xác nhận. Tiêu chí giảm dưới một nửa AP mốc ở hai mức liên tiếp là đề nghị vận hành trong P01, chưa được phê duyệt/chạy; không gọi nó là điểm gãy vật lý đã dự đoán. H4 có thể chưa kiểm được nếu không có phép đo bề rộng và nhóm so sánh phù hợp.
 
-Sau M04/P04, cập nhật bằng run_id thật và để tác giả xác nhận: split/ID, code/checkpoint/config/hash, ảnh raw/biến đổi, protocol/cutoff/metric/backend, TP/FP/FN theo tầng/lớp và nguyên nhân quan sát được. Nếu giả thuyết không được hỗ trợ hoặc dữ liệu chưa đủ, ghi đúng trạng thái đó, giữ nguyên dự đoán gốc.
+H1–H4 và điều kiện bác bỏ giữ trong [P01_theory.md](../../docs/proposed_method/P01_theory.md). H3 đề nghị M(α) < 0.5 M(1) tại **hai mức liền kề** trên lưới giảm dần, với M(1)>0. Đây là đề nghị vận hành chưa được nhóm phê duyệt/chạy; không gọi là điểm gãy vật lý đã xác nhận. Nếu không có giao cắt hoặc M(1)=0/N/A, ghi đúng chưa quan sát hoặc không kiểm được.
+
+Huy, Tiến và Đạt còn cần chốt rubric C, phép stress, lát cắt đo ΔL, ánh xạ tầng, lưới mức và tiêu chí trước run E4. Không lấy khoảng alpha ở tài liệu khác làm dự đoán P01 hồi tố, không coi bbox là crack mask hoặc gate là giải thích nhân quả. Giữ nguyên P01 và giới hạn Git chưa chứng minh preregistration trước code; chỉ chứng minh trước training 07/11.
+
+Khi bổ sung ca lỗi cụ thể, cần run_id, split/ID, code/checkpoint/config/hash, raw/ảnh biến đổi, cutoff/backend/protocol và matching đúng lớp/IoU. Đối chiếu TP/FP/FN theo tầng/lớp, giữ ảnh zero-target; nếu dữ liệu chưa đủ hoặc giả thuyết không được hỗ trợ, ghi đúng giới hạn. Không dựng box hoặc alpha điểm gãy.

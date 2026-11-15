@@ -1,33 +1,30 @@
 # Kế hoạch bàn giao P05
 
-Ngày 09/11/2026, nhánh TV3. Đặc tả thực hiện là yêu cầu P05 của Khôi trong phiên này và Phase 5 trong `TV3/Codex_Dac_ta_Khoi_CV41.md`.
+Cập nhật 15/11/2026, nhánh TV3. Phạm vi theo yêu cầu hoàn thiện P01–P05 của Khôi trong phiên này. **Phần kỹ thuật P05 sẵn chuyển review; nghiệm thu chính thức còn chờ người phụ trách.** Không chờ đến hạn 23/11 để hoàn thiện các phần đã có bằng chứng.
 
-**Mục tiêu:** tạo phần báo cáo có thể ghép, sáu slide, sơ đồ, nguồn và checklist từ bằng chứng hiện có. Bản phương pháp bàn giao được để biên tập; cấu hình và kết luận thực nghiệm cuối còn chờ P04.
+## Cấu hình và kết quả dùng trong bản hiện hành
 
-**Cách thực hiện:** viết Markdown làm nguồn nội dung, xuất DOCX/PPTX cục bộ nếu runtime hỗ trợ. Tái sử dụng preview Development đã có, kiểm hash và giữ nguồn ảnh. Sơ đồ mô tả đúng graph hiện tại và có bản chỉnh sửa được. Chỉ thêm tài liệu/công cụ đóng gói P05 trong TV3, giữ nguyên source/config/checkpoint và dự đoán P01.
+- Dùng bản production tại [P_LOCK](P_LOCK.md): checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`, clip2/grid8/r8/input640, Full ON, cutoff **0.30**. **Khóa sau E1, không chọn lại theo Evaluation.**
+- Issue #9 do KatoPan625 tạo `2026-11-13T05:39:07Z`, tức 13/11/2026 12:39:07 +07. Ngày khóa có hiệu lực: **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184); ngày công bố không thay mốc hiệu lực.
+- Bảng E1/E3 lấy từ CSV/manifest đã xuất, có nguồn trong [method_section](../../reports/proposed_method/method_section.md). P chưa vượt A/B ở E1. CLAHE OFF có AP50 cao hơn Full ở E3 nhưng P/R/F1 tại 0.30 đều bằng 0.
+- Sáu run E2 Development inference-only ngày 14/11 đã có JSON thật, mỗi run 18 inner-validation. Chưa có metric chất lượng, checkpoint r4/r16 hay kết luận khảo sát train/inference nhất quán. E4 còn chờ rubric/phép tạo mức/ΔL/tiêu chí do Huy, Tiến và Đạt xác nhận.
 
-**Lựa chọn biên soạn:** dùng phần phương pháp độc lập để Đạt ghép trực tiếp; không ghép thành toàn bộ báo cáo nhóm. Dùng sáu slide theo đề nghị của Khôi, gồm slide bài toán đầu tiên, không thêm trang bìa riêng. Dùng sơ đồ kỹ thuật và ảnh thực, không tạo ảnh thực nghiệm bằng AI.
+## Sản phẩm và cách thực hiện
 
-## Ràng buộc
+Markdown là nguồn biên tập phần lý thuyết/phương pháp để Đạt ghép báo cáo. DOCX có công thức, pipeline và ảnh trung gian thật. PPTX gồm đúng sáu slide 16:9, không thêm trang bìa riêng: bài toán, CLAHE, CA, pipeline, E1/E3 và khóa/giới hạn. Sơ đồ có bản chỉnh sửa được; ảnh thực nghiệm không dùng AI tạo.
 
-- Làm tại checkout TV3 người dùng chỉ định; không tạo nhánh/worktree, commit hoặc push.
-- Không đổi thuật toán, pipeline, checkpoint, cấu hình, dữ liệu, split hoặc marker/hash P01.
-- Không đọc/chạy Evaluation, train, chạy sweep E2–E4 hoặc viết evaluator/runner mới.
-- Không sao chép bộ dữ liệu. Chỉ nhúng ảnh preview đã xuất vào tài liệu, không gọi chúng là ground truth hay kết quả chất lượng.
-- Giữ riêng source NumPy hiện tại và run 07/11 dùng OpenCV. Không thay lịch sử bằng hash mới.
-- Không điền cutoff, tham số tối ưu, điểm gãy hoặc metric còn thiếu bằng số giả.
-- Không cập nhật Sheet hay tự tick Duyệt.
+| Công việc | Trạng thái kỹ thuật | Bằng chứng / giới hạn |
+|---|---|---|
+| Đối chiếu lý thuyết, source/config và P01–P04 | Đã thực hiện | [README TV3](../../README.md), P_LOCK, P04 handoff và method_section; giữ P01 nguyên byte |
+| Hoàn thiện phương pháp, nguồn, quan sát và phân tích lỗi | Đã thực hiện | Năm Markdown trong `reports/proposed_method/`; phân biệt cơ chế, giả thuyết và kết quả |
+| Hoàn thiện sáu slide và Q&A | Đã thực hiện | [slide_outline](slide_outline.md), [qna](qna.md); Q&A chưa là Q03 đã diễn tập |
+| Cập nhật DOCX/PPTX, render và kiểm gói hiện hành | Theo kiểm hiện hành | [checklist](../../deliverables/p05/checklist_acceptance.md) và `evidence_inventory.json`; biên bản 09/11 giữ riêng như lịch sử |
+| Nhận nghiệm thu P05 | CHỜ XÁC NHẬN | Khôi, Đạt và người kiểm tra; không tự tick Duyệt trên Sheet |
 
-## Công việc và kiểm chứng
+## Ràng buộc và kiểm cuối
 
-- [x] 1. Khảo sát P01–P04, code/config, giao diện TV2/TV4, checkpoint và preview. Ghi inventory và đối chiếu trạng thái Sheet mới, tách khỏi snapshot lịch sử.
-- [x] 2. Soạn `reports/proposed_method/method_section.md`, `references.md`, `development_observations.md`, `failure_analysis.md` và `figures_manifest.md`. Dùng công thức CLAHE/CA, tham số thật và phân biệt giả thuyết/kết quả.
-- [x] 3. Soạn `docs/proposed_method/slide_outline.md`, `qna.md`; tạo sơ đồ và gói `deliverables/p05/` có DOCX, PPTX, README và checklist.
-- [x] 4. Kiểm link, nguồn, hash hình/checkpoint, nội dung so với code; chạy unit test phù hợp và render từng trang/slide. Review độc lập, sửa sai sót trong P05.
-- [x] 5. Ghi kết quả nghiệm thu, danh sách file và việc còn chờ. Kết luận bản nháp có kiểm chứng, không nghiệm thu thay P04.
+Theo yêu cầu cập nhật ngày 15/11, đưa bản sửa lên PR #20, kiểm CI/review trước tích hợp và bàn giao P05 cho Đạt qua Issue #11. Không đóng Issue hoặc tự nghiệm thu. Không sửa thành viên khác, P01/marker dự đoán, checkpoint/cutoff hay archive lịch sử. Không train lại, chọn lại P hoặc chạy Evaluation. Phần E2 do P04 xuất trên Development, không phải thí nghiệm P05 mới. Kiểm cần thiết của lượt sửa tài liệu này là nội dung, link, hash, đóng gói và render Office; CI kiểm đúng commit đưa lên PR.
 
-## Điểm review
+Kiểm CLAHE trên L đúng một lần trước resize; CA riêng nhánh P3; giữ cùng checkpoint trong E3. Phân biệt score floor 0.001 với cutoff 0.30; box count không phải metric chất lượng; gate/feature không là crack mask hay giải thích nhân quả. Run 07/11 dùng CLAHE OpenCV; preview 08/11 và production hiện tại dùng NumPy, không đổi nguồn gốc run.
 
-Kiểm thứ tự CLAHE trước resize và đúng một lần; CA chỉ nhánh P3; bảng E3 giữ cùng weights; tham số khảo sát chưa là kết quả M04; feature/gate preview không là mask/giải thích nhân quả. Kiểm ngày/nguồn của mọi số và tình trạng P01/B04/P04 trên tài liệu gốc.
-
-Tiến độ chi tiết và bằng chứng kiểm tra được cập nhật ở `TV3/deliverables/p05/checklist_acceptance.md` khi hoàn thành.
+Giữ [snapshot Sheet 09/11](../../deliverables/p05/sheet_snapshot_20261109.json) và [verification 09/11](../../deliverables/p05/verification_20261109.json) nguyên trạng. Sheet live được lượt rà soát 14/11 đọc ghi P01/P02/P03 hoàn thành, P04 đang làm, P05 chưa bắt đầu; tất cả Duyệt=false. Trạng thái kỹ thuật trong gói này không tự thay trạng thái quản lý nhóm.

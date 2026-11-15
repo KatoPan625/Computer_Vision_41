@@ -2,7 +2,9 @@
 
 ## 1. Giới thiệu P
 
-Khôi phụ trách **CLAHE tự cài bằng NumPy trên LAB/L + YOLOv8-s + Coordinate Attention (CA) tại P3**, phát hiện bounding box ba lớp **D00/D10/D20** trên mặt đường nhựa. P đã fine-tune thật **20 epoch trên Development 45 train / 18 validation**, có bundle best/last `trained` và công cụ xuất ảnh P03. Nghiệm thu B04, evaluator/cutoff P và khóa phiên bản P04 còn chờ nhóm; chưa có kết quả E1–E4 chính thức hoặc kết luận P cải thiện detection.
+Khôi phụ trách **CLAHE tự cài bằng NumPy trên LAB/L + YOLOv8-s + Coordinate Attention (CA) tại P3**, phát hiện bounding box ba lớp **D00/D10/D20** trên mặt đường nhựa. P đã fine-tune thật **20 epoch trên Development 45 train / 18 validation**, có bundle best/last `trained` và công cụ xuất ảnh P03. Leader **KatoPan625** đã khóa production P theo [Issue #9](https://github.com/KatoPan625/Computer_Vision_41/issues/9), với cutoff **0.30** và checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`; [hồ sơ khóa chính thức](docs/proposed_method/P_LOCK.md) đối chiếu cùng hash/cutoff trong E1/E3. **Khóa sau E1, không chọn lại theo Evaluation.** Ngày khóa có hiệu lực: **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184); hạn 15/11 không phải ngày khóa. Quyết định khóa không tự nghiệm thu toàn bộ P04/M04/B04 hoặc kết luận P cải thiện detection.
+
+Issue #9 được tạo/công bố lúc **13/11/2026 12:39:07 UTC+07:00** (`created_at=2026-11-13T05:39:07Z`), không đồng nghĩa ngày khóa có hiệu lực. Quyết định yêu cầu E1/E3/E4 dùng cùng bản P; E2 chỉ khảo sát độ nhạy trên Development, không chọn lại P hoặc chạy lại E1. Evaluation đã mở cho E1 ngày 09/11/2026; xem nguồn và phân biệt các mốc trong P_LOCK.
 
 ```text
 Raw BGR uint8 → LAB → CLAHE NumPy trên L → BGR → resize/letterbox → RGB/CHW/float01
@@ -15,7 +17,7 @@ Raw BGR uint8 → LAB → CLAHE NumPy trên L → BGR → resize/letterbox → R
 
 Production dùng [CLAHE NumPy](src/proposed_method/clahe.py), không gọi `cv2.createCLAHE`; OpenCV chuyển đổi màu/đọc ghi/resize, còn CLAHE OpenCV chỉ làm oracle trong test. CLAHE áp dụng **một lần trước resize**, dùng chung hàm cho training/inference. Checkpoint ngày 07/11 được train bằng OpenCV CLAHE cũ; tương thích pixel/predict với bản NumPy đã được đối chiếu trong miền Development, không đổi provenance của run cũ. CA22 nhận node15/P3; Detect23 nhận `[22,18,21]`, giữ đường PAN node15→16 và P4/P5. Đây là thiết kế thử nghiệm đã chọn, chưa được chứng minh tối ưu. Cơ chế, công thức và dự đoán đăng ký trước nằm trong [P01](docs/proposed_method/P01_theory.md).
 
-**Mọi lệnh bên dưới chạy từ repository root**, nơi có cả `TV2/` và `TV3/`. TV3 dùng namespace package Python; không cần thêm `__init__.py` hoặc cài package TV3 để import từ root. Dữ liệu, weights, `results/`, `.cache/` và `.venv/` cần nhận/tạo riêng sau clone.
+**Mọi lệnh bên dưới chạy từ repository root**, nơi có cả `TV2/` và `TV3/`. TV3 dùng namespace package Python; không cần thêm `__init__.py` hoặc cài package TV3 để import từ root. Dữ liệu, phần lớn weights/`results/`, `.cache/` và `.venv/` cần nhận/tạo riêng sau clone. Ngoại lệ: checkpoint P `best.pt` đã được Git theo dõi, có trong clone được cấp quyền; xem mục9.
 
 ## 2. Cấu trúc và cách đọc tài liệu
 
@@ -23,11 +25,11 @@ Production dùng [CLAHE NumPy](src/proposed_method/clahe.py), không gọi `cv2.
 TV3/
 ├── README.md, .gitignore
 ├── requirements.txt, requirements-lock-linux-cpu.txt
-├── Codex_Dac_ta_Khoi_CV41.md, debai.md
+├── Computer_Vision 41.pdf, debai.md
 ├── src/proposed_method/
 │   └── {clahe,preprocessing,attention,detector,training,dataset_guard,inspection}.py
 ├── scripts/proposed_method/
-│   └── {audit_dataset,prepare_p_data,smoke_optimizer,finetune_p,export_p03,p04_handoff}.py
+│   └── {audit_dataset,prepare_p_data,smoke_optimizer,finetune_p,export_p03,p04_handoff,run_e2_development}.py
 ├── tests/
 │   ├── conftest.py
 │   └── proposed_method/
@@ -36,7 +38,7 @@ TV3/
 ├── configs/
 │   └── {p03_default,p_finetune_requirements,p04_variants,p04_integration_contract}.json
 ├── docs/proposed_method/
-│   └── {P01_theory,P02_finetune_plan,P03_plan,P04_plan,P04_handoff}.md
+│   └── {P01_theory,P02_finetune_plan,P03_plan,P04_plan,P04_handoff,P_LOCK}.md
 ├── reports/proposed_method/                 # báo cáo/minh chứng có mốc thời gian
 ├── Du_lieu_thu_nghiem/                      # dữ liệu gốc, nhận riêng; Git ignore
 ├── derived/                                # YOLO raw dẫn xuất; Git ignore
@@ -44,12 +46,12 @@ TV3/
 └── results/, .cache/, .venv/                # artifact/runtime cục bộ; Git ignore
 ```
 
-README này là hướng dẫn vận hành hiện tại. [Hướng dẫn P04](docs/proposed_method/P04_handoff.md) giải thích biến thể/candidate và điều kiện phối hợp; [contract nhận P](../TV2/docs/p_handoff_contract.md) và [protocol detector](../TV2/docs/detector_protocol.md) là ranh giới tích hợp với An.
+README này là hướng dẫn vận hành hiện tại. [P_LOCK](docs/proposed_method/P_LOCK.md) ghi bản production và giới hạn bằng chứng ngày khóa. [Hướng dẫn P04](docs/proposed_method/P04_handoff.md) giải thích biến thể/candidate và điều kiện phối hợp; [contract nhận P](../TV2/docs/p_handoff_contract.md) và [protocol detector](../TV2/docs/detector_protocol.md) là ranh giới tích hợp với An.
 
 | Tài liệu | Vai trò |
 |---|---|
 | [P01](docs/proposed_method/P01_theory.md) | Cơ chế, nguồn và dự đoán giữ nguyên; các đoạn tiến độ là snapshot cũ |
-| [Đặc tả 04/11](Codex_Dac_ta_Khoi_CV41.md), [đề bài](debai.md) | Yêu cầu/phân công; đặc tả còn phương án ứng viên, không thay quyết định P hiện tại |
+| [PDF đề gốc](Computer_Vision%2041.pdf), [đề bài](debai.md) | Yêu cầu học phần; phân công/nghiệm thu dùng Sheet hiện hành. Đặc tả ứng viên nội bộ cũ không nằm trong gói Git và không thay quyết định P hiện tại |
 | Kế hoạch [P02](docs/proposed_method/P02_finetune_plan.md), [P03](docs/proposed_method/P03_plan.md), [P04](docs/proposed_method/P04_plan.md) | Trình tự/tiến độ từng lượt triển khai, không phải nghiệm thu nhóm |
 | Audit [repository](reports/proposed_method/repository_audit.md), [inventory](reports/proposed_method/repository_inventory.tsv), [JSON evidence](reports/proposed_method/repository_audit_evidence.json), [dữ liệu](reports/proposed_method/dataset_audit.md), [môi trường](reports/proposed_method/environment_setup_evidence.json) | Minh chứng 04/11; inventory không phải cây hiện tại |
 | Review P02/P03 [báo cáo](reports/proposed_method/P02_P03_review_20261107.md), [JSON](reports/proposed_method/p03_verification_20261107.json) | Snapshot trước fine-tune thật; phần thiếu checkpoint thuộc thời điểm viết |
@@ -84,7 +86,16 @@ export YOLO_AUTOINSTALL=False
 TV3/.venv/bin/python -m pip check
 ```
 
-Đã có bằng chứng `pip check`/import trên môi trường cục bộ. **Chưa kiểm chứng cài từ đầu trên môi trường sạch, Windows hoặc GPU.** Không sao chép `.venv` giữa máy; venv cục bộ hiện còn phụ thuộc runtime Python trong `TV3/.cache/python/`.
+Đã có bằng chứng `pip check`/import trên môi trường cục bộ. GitHub Actions đã cài dependency CPU và chạy unit thành công trên Windows Server2025/CPython3.13.17 tại commit `63a382d8032e40a712004cad1807a012f4a72cc2`; đây không phải kiểm chứng training/E2 thật trên Windows hoặc GPU. Không sao chép `.venv` giữa máy; venv cục bộ hiện còn phụ thuộc runtime Python trong `TV3/.cache/python/`.
+
+PowerShell trên máy nhận Windows, khi `TV3/.venv` chưa tồn tại:
+
+```powershell
+py -3.13 -m venv TV3/.venv
+& 'TV3/.venv/Scripts/python.exe' -m pip install -r TV3/requirements.txt
+```
+
+Không dùng lock Linux để cài Windows. Kết quả CI chỉ áp dụng cho commit đã chạy, không tự áp dụng cho phần bàn giao/tài liệu mới chưa push.
 
 <a id="p02-data"></a>
 
@@ -116,11 +127,13 @@ Converter dùng lại loader/đổi box TV2, copy raw byte-identical, xuất l�
 | Validation | 18 | 8 | 6 | 5 | 5 |
 | Tổng | 63 | 19 | 23 | 19 | 34 |
 
-Derived gồm `images/{train,val}/`, `labels/{train,val}/`, `data.yaml`, `manifest.json`; `p_input_stage: raw`, trạng thái `ready_data_only`, `source_inputs_unchanged=true`. Manifest lưu ID/nhãn/hash/split và kiểm hình học. Quy ước loader là VOC 1-based inclusive → XYXY 0-based half-open → YOLO XYWH normalized; convention nguồn còn cần Đạt/Tiến xác nhận. [Audit dữ liệu](reports/proposed_method/dataset_audit.md) giữ nguyên ba cảnh báo, gồm D50 ngoài phạm vi có xmin=0 ở `Japan_000076`.
+Derived gồm `images/{train,val}/`, `labels/{train,val}/`, `data.yaml`, `manifest.json`; `p_input_stage: raw`, trạng thái `ready_data_only`, `source_inputs_unchanged=true`. Manifest lưu ID/nhãn/hash/split và kiểm hình học. Quy ước loader là VOC 1-based inclusive → XYXY 0-based half-open → YOLO XYWH normalized; [hồ sơ E1 authorized](../TV2/deliverables/E1_authorized_20261109/authorized_protocol.json) đã ghi xác nhận convention này. [Audit dữ liệu](reports/proposed_method/dataset_audit.md) giữ nguyên ba cảnh báo lịch sử, gồm D50 ngoài phạm vi có xmin=0 ở `Japan_000076`.
 
 ## 5. Chạy test
 
-Kết quả gần nhất **đã ghi trong [biên bản ngày 08/11](reports/proposed_method/technical_acceptance_20261108.md)**: **221 PASS = 216 unit + 5 integration; 0 FAIL, 0 SKIP**, bốn ca không chạy theo phạm vi. Đây là kết quả đã lưu của lượt nghiệm thu kỹ thuật, không phải tuyên bố đã chạy lại test trong lượt giải quyết conflict README hoặc đã kiểm cài sạch trên nhánh/máy mới.
+[Workflow TV3 unit](../.github/workflows/tv3-unit.yml) chạy khi tạo/cập nhật PR vào `main`, Python3.13 trên `ubuntu-latest` và `windows-latest`, cài `TV3/requirements.txt` thay bản lock Linux rồi chạy unit. Workflow còn từ chối đường `.pt` mới trong các commit PR, giữ checkpoint có sẵn. **Windows: PASSED cho commit `63a382d8032e40a712004cad1807a012f4a72cc2`**, trên Windows Server2025/CPython3.13.17: **315 passed, 0 failed, 0 skipped, 0 warnings, 9 integration deselected**, 54.44s. [Log runner thật](https://github.com/KatoPan625/Computer_Vision_41/actions/runs/43591100828/job/132435801271), [Draft PR #19](https://github.com/KatoPan625/Computer_Vision_41/pull/19). Đây không phải kết quả mô phỏng Linux; các thay đổi mới chưa push chưa được Windows CI kiểm. Không bật đặc quyền symlink cho CI; test chỉ skip symlink thực sự cần khi máy thiếu quyền/hỗ trợ, lỗi OS khác vẫn phải thất bại. Runner này không cần skip. Lỗi thread bị nâng thành lỗi CI, không bị giấu dưới warning.
+
+Kết quả integration lịch sử **đã ghi trong [biên bản ngày 08/11](reports/proposed_method/technical_acceptance_20261108.md)**: **221 PASS = 216 unit + 5 integration; 0 FAIL, 0 SKIP**, bốn ca không chạy theo phạm vi. Không cộng/gộp mốc này với 315 unit Windows hoặc coi đây là đã kiểm lại integration hiện tại.
 
 Unit suite dùng fixture tự tạo, không cần dataset/checkpoint riêng:
 
@@ -140,7 +153,7 @@ TV3/.venv/bin/python -B -m pytest TV3/tests \
 
 Bốn ca loại tường minh: audit thật có kiểm metadata Evaluation và ba ca optimizer/one-epoch training smoke. Không ghi chúng là PASS/SKIP; không chạy full suite hoặc toàn bộ integration khi còn giới hạn cấm Evaluation và không train lại. Nhóm được chọn vẫn dùng model/checkpoint/Development thật để kiểm mapping, intermediate export, pixel/predict và source drift; không chạy E1–E4 chính thức.
 
-Marker đăng ký tại `tests/conftest.py`: `unit`, `integration`, `development`, `pretrained`, `trained_checkpoint`, `smoke`. **Thiếu artifact phải báo lỗi**, không đổi thành pass hoặc tự skip. Spy/mock chỉ quan sát nhánh lỗi/I/O; fixture toy không chứng minh accuracy. Fixture tạm nằm trong `TV3/.cache` và được dọn, không ghi vào `results/` lịch sử. Các mốc70/72/100/177 trong báo cáo cũ thuộc source/thời điểm trước; dùng biên bản mới để xác định phiên bản và phạm vi đã kiểm.
+Marker đăng ký tại `tests/conftest.py`: `unit`, `integration`, `development`, `pretrained`, `trained_checkpoint`, `smoke`. Unit tự tạo fixture, không phụ thuộc archive P04 cục bộ. **Thiếu artifact integration phải báo lỗi**, không đổi thành pass hoặc tự skip; skip symlink unit chỉ áp dụng khi OS thiếu quyền/hỗ trợ thật. Spy/mock chỉ quan sát nhánh lỗi/I/O; fixture toy không chứng minh accuracy. Fixture tạm nằm trong `TV3/.cache` và được dọn, không ghi vào `results/` lịch sử. Các mốc70/72/100/177 trong báo cáo cũ thuộc source/thời điểm trước; dùng biên bản mới để xác định phiên bản và phạm vi đã kiểm.
 
 ## 6. Huấn luyện
 
@@ -216,7 +229,7 @@ print({'image_id': image_path.stem, **detector.predict(image)})
 PY
 ```
 
-Ví dụ cần checkpoint/dataset nhận riêng; khi dùng run mới, thay đường checkpoint tương ứng. Caller gắn `image_id`, không đưa XML/GT hoặc ảnh đã CLAHE vào detector. Số box trả về chỉ kiểm API; ở score floor thấp, ảnh âm vẫn có dự đoán.
+Ví dụ dùng checkpoint P khóa có trong Git; dataset nhận riêng. Đối chiếu hash ở mục9 trước khi load. Caller gắn `image_id`, không đưa XML/GT hoặc ảnh đã CLAHE vào detector. Số box trả về chỉ kiểm API; ở score floor thấp, ảnh âm vẫn có dự đoán.
 
 Xuất P03 trên các ID Development tường minh, không sweep hoặc chấm điểm:
 
@@ -243,7 +256,7 @@ Module public: `TV3.src.proposed_method.detector`.
 | `PDetector.set_ablation(...)` | Keyword bool `enable_c_block`, `enable_clahe`, `enable_ca`; giữ weights | Cập nhật cờ runtime |
 | `save_checkpoint(path, model, *, training_metadata=None)` | `PModel`; từ chối ghi đè; mặc định technical | Bundle `tv3-yolov8s-ca-p3-v1` |
 
-`boxes`: XYXY float, 0-based half-open theo pixel **ảnh gốc**; `class_ids`: int 0/1/2=D00/D10/D20; `scores`: float [0,1]. Ba list rỗng hợp lệ. Inference giữ **floor=0.001, NMS class-aware IoU=0.5, max 100 box/ảnh**. Floor AP khác cutoff P/R/F1 còn chờ Tiến chọn.
+`boxes`: XYXY float, 0-based half-open theo pixel **ảnh gốc**; `class_ids`: int 0/1/2=D00/D10/D20; `scores`: float [0,1]. Ba list rỗng hợp lệ. Inference giữ **floor=0.001, NMS class-aware IoU=0.5, max 100 box/ảnh**. Floor AP khác cutoff P/R/F1 **0.30 đã khóa**; không đổi cutoff theo Evaluation.
 
 `PConfig` tại [preprocessing.py](src/proposed_method/preprocessing.py) là dataclass bất biến có validate:
 
@@ -256,11 +269,13 @@ Module public: `TV3.src.proposed_method.detector`.
 | `enable_c_block` | True | Master switch, OFF bypass cả CLAHE và CA |
 | `enable_clahe`, `enable_ca` | True | Công tắc riêng khi master ON |
 
-[`p03_default.json`](configs/p03_default.json) là PConfig đầy đủ. [`p04_variants.json`](configs/p04_variants.json) là registry để P04 mở rộng thành tám PConfig; không truyền registry trực tiếp vào `--p-config`. [`p04_integration_contract.json`](configs/p04_integration_contract.json) ghi slot xác nhận còn chờ, không tự cung cấp protocol/cutoff.
+[`p03_default.json`](configs/p03_default.json) là PConfig đầy đủ. [`p04_variants.json`](configs/p04_variants.json) là registry để P04 mở rộng thành tám PConfig; không truyền registry trực tiếp vào `--p-config`. [`p04_integration_contract.json`](configs/p04_integration_contract.json) giữ các slot candidate lịch sử; không dùng giá trị `null` trong đó để phủ nhận cutoff0.30 trong [P_LOCK](docs/proposed_method/P_LOCK.md), không điền xác nhận giả.
 
-Sau khi load `detector`, tắt riêng CLAHE bằng `detector.set_ablation(enable_clahe=False, enable_ca=True)`; bypass cả khối bằng `detector.set_ablation(enable_c_block=False)`; bật lại bằng cả ba cờ `True`. E3 cần cùng YOLOv8-s/checkpoint/dữ liệu/resize/NMS/cutoff; A YOLOv8-n không thay đối chứng P cùng weights. Tắt sau train ON là ablation inference, có thể lệch phân bố. Thay clip cho khảo sát train/inference nhất quán cần fine-tune tương ứng; thay reduction đổi shape nên cần model/checkpoint riêng. Chưa chạy E2/E3 chính thức; năm cấu hình khảo sát và bốn chế độ toggle ở [hướng dẫn P04](docs/proposed_method/P04_handoff.md).
+Sau khi load `detector`, tắt riêng CLAHE bằng `detector.set_ablation(enable_clahe=False, enable_ca=True)`; bypass cả khối bằng `detector.set_ablation(enable_c_block=False)`; bật lại bằng cả ba cờ `True`. E3 cần cùng YOLOv8-s/checkpoint/dữ liệu/resize/NMS/cutoff; A YOLOv8-n không thay đối chứng P cùng weights. Tắt sau train ON là ablation inference, có thể lệch phân bố. Thay clip cho khảo sát train/inference nhất quán cần fine-tune tương ứng; thay reduction đổi shape nên cần model/checkpoint riêng. Hồ sơ E3 đã lưu cùng hash/cutoff; không chạy lại E3 trong Issue #11. CLI [E2 Development inference-only](docs/proposed_method/P04_handoff.md#e2-development-inference-only) cho clip1/2/4 × CA ON/OFF bằng weights khóa, output riêng; đây là ablation khi suy luận, không thay khảo sát train/inference nhất quán hoặc production P.
 
 ## 9. Checkpoint, artifact và candidate P04
+
+Bản production đã khóa trong [P_LOCK](docs/proposed_method/P_LOCK.md), cutoff **0.30**. Vị trí nhận đã đối chiếu với Git tree: [best.pt tại commit11ea173](https://github.com/KatoPan625/Computer_Vision_41/blob/11ea173/TV3/results/p02_finetune/20261107T184550%2B0700/training/best.pt). Clone repository có quyền đã chứa file; tải qua GitHub cần đăng nhập nếu repository riêng tư. Không có mirror tải ngoài được xác minh. Root `.gitignore` chặn `*.pt`; TV3 chỉ có ngoại lệ đúng `best.pt` này. Ignore không chặn `git add -f`, nên CI chặn đường `.pt` mới; không sửa/xóa weights khóa hoặc lịch sử Git.
 
 Phân biệt pretrained COCO để warm-start, bundle `technical_only` để kiểm smoke và bundle fine-tuned P để inference. Native Ultralytics `.pt` khác định dạng bundle P, không truyền thẳng vào loader TV3; native resume/export chưa kiểm chứng. Metadata bundle phải được đối chiếu với log/hash train.
 
@@ -287,26 +302,42 @@ TV3/.venv/bin/python -B TV3/scripts/proposed_method/p04_handoff.py verify \
   --output TV3/results/p04_support/20261108T065500+0700/candidate
 ```
 
-Khi cần đóng gói checkout sau thay đổi, xem điều kiện `create/verify` trong [hướng dẫn P04](docs/proposed_method/P04_handoff.md#lệnh-hỗ-trợ-và-cách-tích-hợp), dùng output mới và giữ source train gốc riêng. Hiện `create` còn từ chối vì core source khác lần train; không tạo candidate mới hoặc nới guard để ép PASS. Snapshot lịch sử thiếu `tests/conftest.py`; inventory source hiện tại đã lấy file này, requirements lock, CLAHE/guard và dependency TV2 cần thiết. Công cụ luôn giữ `scientific_freeze=false`, `p04_complete=false`; integrity không thay nghiệm thu. Checkpoint/dataset lớn chỉ tham chiếu bằng path/hash, cần chia sẻ riêng. Giữ JSON/log/snapshot cũ đúng với source của lần train trước.
+Khi cần đóng gói checkout sau thay đổi, xem điều kiện `create/verify` trong [hướng dẫn P04](docs/proposed_method/P04_handoff.md#lệnh-hỗ-trợ-và-cách-tích-hợp), dùng output mới và giữ source train gốc riêng. Hiện `create` còn từ chối vì core source khác lần train; không tạo candidate mới hoặc nới guard để ép PASS. Snapshot lịch sử thiếu `tests/conftest.py`; inventory source hiện tại đã lấy file này, requirements lock, CLAHE/guard và dependency TV2 cần thiết. Công cụ luôn giữ `scientific_freeze=false`, `p04_complete=false`; integrity không thay nghiệm thu. Candidate tham chiếu checkpoint/dataset bằng path/hash; checkpoint khóa đã có trong Git, dataset/log/snapshot khác nhận riêng. Các cờ candidate không thay quyết định khóa leader. Giữ JSON/log/snapshot cũ đúng với source của lần train trước.
 
 ## 10. Trạng thái và giới hạn
 
 | Mục | Đã có | Còn chờ |
 |---|---|---|
 | P01 | Lý thuyết, nguồn và dự đoán gốc giữ nguyên | Huy/nhóm đối chiếu R01/rubric C/E4, nghiệm thu; chưa có commit riêng chứng minh P01 commit trước code |
-| P02 | Fine-tune thật 20 epoch, best/last `trained`, strict load/predict | An độc lập nhận B04; Tiến xác nhận evaluator/confidence P |
-| P03 | Ảnh từng bước/tensor/gate/config, toggle, preview từ checkpoint thật | Tiến/Đạt tiếp nhận/nghiệm thu; chưa kết luận cải thiện detection |
-| P04 | Registry biến thể, launcher nhận PConfig, candidate/strict verify | Phụ thuộc P03/M04; Tiến chốt cấu hình/evaluator/cutoff, Đạt/Huy chốt E3/E4; **chưa hoàn tất/khóa cuối** |
-| P05 | Có bản nháp báo cáo, DOCX, sáu slide PPTX, hình và nguồn tại [gói P05](deliverables/p05/README.md) | Bàn giao biên tập được; chờ P04/M04/B04 và số liệu tác giả xác nhận để nghiệm thu cuối |
-| Q03, E1–E4 | Có đầu vào kỹ thuật/lý thuyết để phối hợp | Chưa ghi nhận nghiệm thu/kết quả chính thức |
+| P02 | Fine-tune20epoch, checkpoint/cutoff0.30 đã khóa; [source training nguyên byte và metadata](deliverables/p02_training_source_20261107/), strict load/predict | Nghiệm thu B04 và xác nhận người kiểm tra; không nhận checkout hiện tại là source training gốc |
+| P03 | Ảnh từng bước/tensor/gate/config, toggle; [mẫu chia sẻ](deliverables/p05/assets/P03_metadata_20261108.json) và [index/hash bàn giao](deliverables/TV3_to_TV2_20261108_verification.json) | Tiến/Đạt tiếp nhận/nghiệm thu; hình trung gian không chứng minh cải thiện detection |
+| P04 | **Production P đã khóa** theo [Issue #9](https://github.com/KatoPan625/Computer_Vision_41/issues/9); sáu lượt E2 inference Development thật, [predictions và provenance](deliverables/e2_development_20261114/); candidate guard giữ nguyên | Ngày khóa có hiệu lực chưa xác minh; Tiến chấm M04 sau sửa runner; thiếu checkpoint r4/r16 và protocol E4 của Huy |
+| P05 | Phần viết, DOCX/PPTX, sơ đồ, ảnh và kết quả E1/E3 có nguồn tại [gói P05](deliverables/p05/README.md) | Người phụ trách xác nhận và người kiểm tra nghiệm thu; E2 chưa có metric, E4 chưa có run |
+| Q03, E1–E4 | E1 protocol và E3 manifest ghi cùng P khóa; có đầu vào E2/E4 | Chủ nhiệm xác nhận kết luận/nghiệm thu từng phần; Issue #11 không chạy lại Evaluation |
 
 [Snapshot Sheet ngày 08/11](reports/proposed_method/p04_sheet_snapshot_20261108.json) ghi P03 `Đang làm`, M03/M04/R02/P04 `Chưa bắt đầu`, B04 `Đang vướng`, các ô duyệt FALSE. Đây là mốc quan sát đã lưu, không phải đọc Sheet mới trong lượt dọn; source/test không thay nghiệm thu nhóm.
 
-Runner TV2 **nhận cache P để score**, chưa tích hợp lệnh inference `--model P`. Chưa xuất cache/provenance `complete` cho đủ 63 ảnh và chưa chọn cutoff P/R/F1. Metric chọn epoch dùng `TV2/src/detector_metrics.py` + pycocotools; chờ Tiến xác nhận backend/version chung, không tự thay bằng TV4. Không dùng random predictions hoặc metadata `trained` đơn lẻ để nhận bàn giao chất lượng.
+[E1 authorized protocol](../TV2/deliverables/E1_authorized_20261109/authorized_protocol.json) ghi P cutoff0.30, checkpoint cùng hash, pycocotools2.0.11 không fallback; [E3 manifest](../TV1/results/e3/evaluation/e3_run_manifest.json) ghi cùng hash/threshold. Metric chọn epoch lịch sử dùng `TV2/src/detector_metrics.py`; không tự thay evaluator của run hoặc dùng metric Evaluation chọn lại P. Hồ sơ tích hợp không tự chứng minh toàn bộ nghiệm thu B04/M04/P04.
 
-Dữ liệu nhỏ, một seed/ngân sách, validation dùng chọn epoch; ba tầng khác cả lớp/số box/tỷ lệ ảnh âm. Chưa kiểm cài sạch/GPU/native optimizer resume. Chưa dùng nội dung Evaluation để phát triển P. E4 còn thiếu C định lượng, phép tạo mức và quy tắc gãy được nhóm duyệt; không dùng bbox làm mask nứt hoặc tự đặt alpha gãy sau kết quả.
+Dữ liệu nhỏ, một seed/ngân sách, validation dùng chọn epoch; ba tầng khác cả lớp/số box/tỷ lệ ảnh âm. Chưa kiểm tái lập training/E2 trên máy nhận sạch, GPU hoặc native optimizer resume; Windows CI ở mục5 chỉ kiểm cài dependency/unit. Chưa dùng nội dung Evaluation để chọn lại P. E4 còn thiếu C định lượng, phép tạo mức và quy tắc gãy được nhóm duyệt; không dùng bbox làm mask nứt hoặc tự đặt alpha gãy sau kết quả.
 
-P01 toàn file giữ SHA256 `29a9ba3aa80a88a88c00c0a90c84c02133024edb53ede6d86931d077fa2fd6fc`; nội dung giữa hai marker đăng ký trước giữ `3bb333040e5cee4e9316f424fe8b31d59af90f52ff4a31b7a3fa48f56af29b1a`. Timestamp/hash local và snapshot không chứng minh có Git commit trước code/train. Kế hoạch, báo cáo, kết quả và checkpoint lịch sử được giữ để đối chiếu.
+P01 toàn file giữ SHA256 `29a9ba3aa80a88a88c00c0a90c84c02133024edb53ede6d86931d077fa2fd6fc`; nội dung giữa hai marker đăng ký trước giữ `3bb333040e5cee4e9316f424fe8b31d59af90f52ff4a31b7a3fa48f56af29b1a`. Git chứng minh P01 tồn tại trước run fine-tune07/11; timestamp/hash local không chứng minh trước code. Kế hoạch, báo cáo, kết quả và checkpoint lịch sử được giữ để đối chiếu.
+
+### Đối chiếu tiêu chí P01 và phối hợp H3/E4 — 14/11/2026
+
+Đây là trạng thái kiểm tra hiện tại, không phải đăng ký dự đoán mới. Không sửa P01/H1–H4 hoặc hash training để tạo bằng chứng hồi tố. Full-file guard vẫn kiểm P01 gốc khi đóng gói candidate.
+
+| Tiêu chí | Kết quả kỹ thuật | Bằng chứng / phần cần người phụ trách xác nhận |
+|---|---|---|
+| C/F/P, công thức CLAHE/CA, liên hệ môn học, ranh giới kế thừa/đóng góp | ĐẠT | P01 mục1–5 khớp code; không nhận tự cài NumPy là tự chứng minh tính mới hay P thắng C |
+| Bảo toàn lý thuyết và H1–H4 | ĐẠT | Toàn file/đoạn prereg giữ các SHA ở trên, bằng byte commit P01 đầu tiên |
+| Chứng cứ dự đoán lưu trước triển khai | CHƯA ĐẠT về bằng chứng | Commit `7efd664aa3f1738a4837454d851caa1ffd3af7bd`, 05/11/2026 13:49:15 UTC+07:00, thêm cả P01 và source P02. Chứng minh trước training07/11, chưa chứng minh trước code; cần bằng chứng độc lập hoặc kết luận chính thức về giới hạn này |
+| H3/rubric và E4 đã được chủ nhiệm chốt | CHƯA ĐẠT | P01 không dự đoán alpha số. Khoảng `[0.125,0.25]`/giả định ΔL₀ của TV5 không phải dự đoán P01 đã xác nhận |
+| Nghiệm thu P01/YC06 | CHƯA ĐẠT chính thức | Sheet P01 và YC06 chưa duyệt; việc mô tả cơ chế đúng không thay đánh giá học thuật/nghiệm thu |
+
+H3 gốc dùng `M(α) < 0.5 M(1)` tại **hai mức liền kề** trên lưới α giảm dần, với `M(1)>0`; nếu không có giao cắt hoặc `M(1)=0/N/A`, báo đúng chưa quan sát/không kiểm được. Huy/Tiến/Đạt cần xác nhận phép tạo stress, lưới, lát cắt đo ΔL₀, ánh xạ tầng, 18 Development/16 GT và tiêu chí trước khi chạy E4. Không coi bbox là crack mask, không suy gate phải về0.5 hoặc AP chắc chắn gãy tại alpha cụ thể. [Issue #13](https://github.com/KatoPan625/Computer_Vision_41/issues/13) còn yêu cầu hoàn thiện các phần này.
+
+P02/P03 đạt các điều khoản kỹ thuật trong phạm vi đã kiểm; cột Duyệt của cả P01–P05 vẫn do người kiểm tra xác nhận. [Sheet](https://docs.google.com/spreadsheets/d/1U3eKPJvzB_JJO3hENR_-Q1INyRrexBu0mec9x0Op7AE/edit) hiện ghi P01/P02/P03 hoàn thành, P04 đang làm, P05 chưa bắt đầu, tất cả chưa duyệt. README không thay Sheet và không tự nghiệm thu thay nhóm.
 
 ## 11. Phụ lục sửa guard và tự triển khai CLAHE — 08/11/2026
 
@@ -420,8 +451,10 @@ minh chứng OpenCV/source cũ; kiểm chứng pixel tương đương không bi�
 đó thành snapshot source mới. Hai file CLAHE/guard, `tests/conftest.py`, lock
 và chuỗi dependency TV2 cần thiết đã được inventory P04 bao phủ.
 
-P04 vẫn **BLOCKED để khóa phiên bản**: M04 chưa chọn cấu hình, M03/R02 chưa có
-đầu ra và B04 còn chờ An tiếp nhận. Snapshot lịch sử không sửa; kiểm nguyên
+**Nguồn quyết định khóa:** [Issue #9 của leader](https://github.com/KatoPan625/Computer_Vision_41/issues/9),
+công bố 13/11/2026 12:39:07 UTC+07:00; [P_LOCK](docs/proposed_method/P_LOCK.md) giữ cutoff0.30
+và phân biệt ngày công bố với ngày khóa có hiệu lực chưa xác minh. Trạng thái chờ khóa của lượt08/11
+đã được thay thế; nhiệm vụ TV3 triển khai theo Issue #11. Nghiệm thu toàn P04/M04/B04 và E4 cần xác nhận riêng. Snapshot lịch sử không sửa; kiểm nguyên
 vẹn archive và đối chiếu checkout là hai phép kiểm khác nhau. Strict verify
 snapshot cũ tiếp tục báo source mismatch; `create_candidate` cũng từ chối vì
 core preprocessing/training đã đổi. Không nới guard hoặc tạo candidate mới
@@ -429,10 +462,11 @@ trong lượt này. Việc dùng bằng chứng tương đương để bàn giao
 quyết định provenance/nghiệm thu tường minh của nhóm; không sửa hash cũ.
 
 An nhận cùng `load_checkpoint/predict` và bundle cũ kèm ghi chú tương thích,
-phiên bản môi trường và chi phí CPU mới; Tiến xác nhận evaluator/cutoff và cấu
-hình M04; Đạt/Huy xác nhận convention/rubric C, R01 và protocol E3/E4. Source,
+phiên bản môi trường và chi phí CPU mới; Tiến đối chiếu evaluator/cutoff khóa
+và báo cáo M04; Đạt/Huy xác nhận phần rubric C, R01 và protocol E3/E4 còn thiếu. Source,
 test và README có thể đưa vào nhánh TV3 sau review diff; dataset, `.cache`,
-weights, log/train/preview/snapshot lớn vẫn bàn giao riêng, không push GitHub.
+log/train/preview/snapshot lớn vẫn bàn giao riêng. Checkpoint `best.pt` đã theo
+dõi giữ nguyên; không thêm weights mới vào Git.
 
 ## 12. Tự nghiệm thu kỹ thuật và bàn giao — 08/11/2026
 
@@ -465,12 +499,12 @@ chối trước dựng model. Export **derived mới** trên Development bằng 
 ở mục4 và audit đã nhận (không chạy lại full audit trong phạm vi cấm Evaluation);
 truyền output/data mới cho launcher. Không sửa YAML/hash của artifact cũ.
 Checkpoint cũ vẫn dùng cho inference đã kiểm; không train lại chỉ để làm P04
-source mismatch biến mất. Khóa cuối còn chờ M04/B04/protocol và quyết định
-provenance rõ ràng của nhóm.
+source mismatch biến mất. Đóng gói source mới/nghiệm thu candidate còn chờ M04/B04/protocol và
+quyết định provenance rõ ràng của nhóm; production P đã khóa theo Issue #9 và [P_LOCK](docs/proposed_method/P_LOCK.md).
 
 ## 13. Bàn giao Git và bằng chứng lịch sử giữ từ nhánh TV3
 
-Đưa source/test/config/docs, README, `.gitignore`, requirements/lock và biên bản kỹ thuật cần thiết vào gói source. Dataset, `derived/`, weights, kết quả chạy, `.venv/`, `.cache/`, log, ZIP và credentials nhận/chia sẻ riêng. Không force-add checkpoint hoặc toàn bộ `results/`. `.agents/` và `skills-lock.json` ở root không thuộc gói TV3.
+Đưa source/test/config/docs, README, `.gitignore`, requirements/lock và biên bản kỹ thuật cần thiết vào gói source. Dataset, `derived/`, weights mới, kết quả chạy, `.venv/`, `.cache/`, log, ZIP và credentials nhận/chia sẻ riêng. Giữ ngoại lệ checkpoint `best.pt` đã theo dõi; không force-add weights mới hoặc toàn bộ `results/`. `.agents/` và `skills-lock.json` ở root không thuộc gói TV3.
 
 Hai JSON lịch sử `reports/proposed_method/environment_setup_evidence.json` và `repository_audit_evidence.json` có đường dẫn riêng của máy chạy. Review nội dung trước khi stage/push; nếu cần bản lược thông tin, tạo bản riêng, không sửa bằng chứng gốc hoặc coi mọi JSON là file tạm để ignore.
 

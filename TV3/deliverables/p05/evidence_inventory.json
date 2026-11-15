@@ -236,5 +236,520 @@
   "p05_ran_evaluation": false,
   "p05_read_dataset_or_derived_image_bytes": false,
   "copied_dataset": false,
-  "notes": "Only 8 existing rendered P03 PNGs copied byte-identically as publication figures. No raw/derived dataset files or checkpoint copied."
+  "notes": "Only 8 existing rendered P03 PNGs copied byte-identically as publication figures. No raw/derived dataset files or checkpoint copied.",
+  "historical_record_scope": "All original top-level fields describe the 2026-11-09 P05 evidence package only. Current products and verification are recorded separately below; historical verification/sheet snapshot and source hashes are preserved.",
+  "current_review_20261114": {
+    "date": "2026-11-14",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "status": "TECHNICALLY_VERIFIED_PENDING_FORMAL_ACCEPTANCE",
+    "scope": "Current TV3 P05 Markdown, DOCX/PPTX and portable P02/P03/E2 handoff consistency; no new training, no Evaluation inference or metric recomputation, no parameter/checkpoint reselection, no formal owner acceptance or external writes.",
+    "production_lock": {
+      "reference": "TV3/docs/proposed_method/P_LOCK.md",
+      "official_decision": "https://github.com/KatoPan625/Computer_Vision_41/issues/9",
+      "decision_published_at_utc": "2026-11-13T05:39:07Z",
+      "decision_published_at_local": "2026-11-13T12:39:07+07:00",
+      "effective_lock_date": "Chưa xác minh ngày xác nhận chính thức",
+      "checkpoint_sha256": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+      "confidence_cutoff": 0.3,
+      "config": {
+        "clip_limit": 2.0,
+        "tile_grid_size": [
+          8,
+          8
+        ],
+        "reduction": 8,
+        "image_size": 640,
+        "clahe_enabled": true,
+        "ca_enabled": true
+      },
+      "policy": "Khóa sau E1, không chọn lại theo Evaluation"
+    },
+    "artifacts": {
+      "docx": {
+        "path": "TV3/deliverables/p05/TV3_P05_method.docx",
+        "bytes": 1727101,
+        "sha256": "eb4c49181160ddc0780b605ec96c8087a162afd5b9fc3aff0daf7a06fbec7c36",
+        "page_count": 8,
+        "native_omml_equations": 7,
+        "native_tables": 4,
+        "embedded_images": 5,
+        "render_directory": "TV3/deliverables/p05/_qa/docx_20261114",
+        "renderer": "Bundled LibreOffice through documents render_docx.py",
+        "all_pages_visually_inspected": true
+      },
+      "pptx": {
+        "path": "TV3/deliverables/p05/TV3_P05_slides.pptx",
+        "bytes": 2169536,
+        "sha256": "18126ce5c2b680b00e6269366e90e7f82f82c33f3ad14b56d2f9c1d2161af5e4",
+        "slide_count": 6,
+        "speaker_notes_count": 6,
+        "native_tables": 2,
+        "embedded_preview_images": 3,
+        "editable_native_diagrams": true,
+        "render_directory": "TV3/deliverables/p05/_qa/slides-1794661648068",
+        "renderer": "Artifact Tool reimport and PNG export of final published PPTX",
+        "all_slides_visually_inspected": true
+      }
+    },
+    "office_qa": {
+      "package_crc_pass": true,
+      "pptx_package_findings": 0,
+      "pptx_layout_findings": 0,
+      "pptx_layout_warnings": 0,
+      "pptx_first_party_reimport_passed": true,
+      "pptx_validation_receipt": "TV3/deliverables/p05/_qa/slides-1794661648068/validation.json",
+      "independent_review": "All 8 final DOCX pages and all 6 final PPTX slides inspected independently; no material content or visual findings. Native Office desktop execution/font rendering not verified.",
+      "native_microsoft_word_verified": false,
+      "native_microsoft_powerpoint_verified": false
+    },
+    "source_results": {
+      "e1_csv": "TV2/reports/tv2_e1_20261109/e1_results.csv",
+      "e1_replay_manifest": "TV2/reports/tv2_e1_20261109/e1_replay_manifest.json",
+      "e3_manifest": "TV1/results/e3/evaluation/e3_run_manifest.json",
+      "sample_scope": "27 Evaluation images, 42 GT; existing authorized runs only",
+      "interpretation": "P AP50 below A/B at E1; E3 clahe_off AP50 above full while P/R/F1=0 at fixed cutoff 0.30; no production reselection.",
+      "e2_handoff": "TV3/docs/proposed_method/P04_handoff.md",
+      "e2_actual_inference_runs": 6,
+      "e2_images_per_run": 18,
+      "e2_split": "Development inner-validation only",
+      "e2_grid": "clip_limit 1/2/4 x CA ON/OFF",
+      "e2_quality_metrics_computed": false,
+      "e2_note": "Real E2 inference was executed as separate P04 support work in this task, not as a P05 quality experiment; JSON box counts are not accuracy metrics.",
+      "e4_result_available": false
+    },
+    "portable_evidence": {
+      "training_source_snapshot": "TV3/deliverables/p02_training_source_20261107",
+      "training_source_hash_matches": "8/8 archived originals; recorded Git tree 5/8, source drift retained explicitly",
+      "p03_metadata": "TV3/deliverables/p05/assets/P03_metadata_20261108.json",
+      "p03_tensor_excerpt": "TV3/deliverables/p05/assets/Japan_000345_tensor_excerpt.npz",
+      "p03_excerpt_scope": "Selected tensor slices and gates with original NPZ hash and selection metadata; not the complete original NPZ.",
+      "detailed_hash_index": "TV3/deliverables/TV3_to_TV2_20261108_verification.json"
+    },
+    "verification": {
+      "targeted_regression": "TV3/.venv/bin/python -B -m pytest TV3/tests/proposed_method/test_clahe.py::test_production_sources_have_no_packaged_clahe_call -q -p no:cacheprovider",
+      "targeted_regression_result": "1 passed in 0.19s",
+      "full_linux_unit_suite_rerun": false,
+      "windows": {
+        "run_url": "https://github.com/KatoPan625/Computer_Vision_41/actions/runs/43591100828/job/132435801271",
+        "commit": "63a382d8032e40a712004cad1807a012f4a72cc2",
+        "python": "3.13.17",
+        "passed": 315,
+        "failed": 0,
+        "skipped": 0,
+        "warnings": 0,
+        "deselected_integration": 9,
+        "applies_to_current_uncommitted_changes": false
+      }
+    },
+    "pending": {
+      "p01": "No independently authenticated before-code evidence; first Git commit contains theory and implementation together. No retrospective evidence created.",
+      "p04": "Tiến owns M04 metric/TV4 R1/R2 resolution; compatible r4/r16 checkpoints absent. Huy/Tiến/Đạt must confirm E4 rubric/levels/failure criterion before E4.",
+      "lock_date": "Effective date not verified; Issue creation timestamp is publication only.",
+      "formal_acceptance": "Live Sheet review 14/11: P01/P02/P03 complete, P04 in progress, P05 not started, all Duyệt=false. Owner/recipient acceptance remains pending; Sheet/GitHub not changed.",
+      "pr_review": "Technical cross-check of PR5 is not a posted Khôi review or acceptance."
+    },
+    "historical_verification_unchanged": true,
+    "historical_sheet_snapshot_unchanged": true,
+    "changed_files_sha256": [
+      {
+        "path": "TV3/README.md",
+        "bytes": 49843,
+        "sha256": "8f4da2d2eeb10b9558e8e58310162fc06b0a49fd565cbb5a6c7f6d3467324d97"
+      },
+      {
+        "path": "TV3/configs/p_finetune_requirements.json",
+        "bytes": 4574,
+        "sha256": "347099c77ad62117d761f228dcc320b10bed2ba34df0a20f2744753d31c93034"
+      },
+      {
+        "path": "TV3/deliverables/P02_CHECKPOINT_HANDOFF_20261109.md",
+        "bytes": 17422,
+        "sha256": "052606031af56de359bb112ee8e5cb002eb158e269d54c5531ffd41733fb3f78"
+      },
+      {
+        "path": "TV3/deliverables/TV3_to_TV2_20261108_BAN_GIAO.md",
+        "bytes": 13609,
+        "sha256": "aad36393c3e011eec2e0c7acb867f2b35f0e0955f8c1dd983bf4d68c20215759"
+      },
+      {
+        "path": "TV3/deliverables/TV3_to_TV2_20261108_verification.json",
+        "bytes": 25621,
+        "sha256": "c03253e28393afb5d7832580cea57bc0092d40266e5e408f952fe6bb9dba1c98"
+      },
+      {
+        "path": "TV3/deliverables/e2_development_20261114/clip1_ca_off.json",
+        "bytes": 278056,
+        "sha256": "2f41dc1433f6beda41c703924c9b2825885f052b3aa33cb1add4c6aac4c537ac"
+      },
+      {
+        "path": "TV3/deliverables/e2_development_20261114/clip1_ca_on.json",
+        "bytes": 97801,
+        "sha256": "ea31b50e3b8b9e81be93c6f234bd563eddfc4beb5389d9b6685ab86f63052d10"
+      },
+      {
+        "path": "TV3/deliverables/e2_development_20261114/clip2_ca_off.json",
+        "bytes": 284553,
+        "sha256": "42fe9e6bc0c02a258277b1c8ddb2265b17af2d82d016fc06b5902136de97e85a"
+      },
+      {
+        "path": "TV3/deliverables/e2_development_20261114/clip2_ca_on.json",
+        "bytes": 100803,
+        "sha256": "ed764beb929b5244f8040261309ac9fafe3da5db8f2b77d59a6c12d82ea1e85a"
+      },
+      {
+        "path": "TV3/deliverables/e2_development_20261114/clip4_ca_off.json",
+        "bytes": 284204,
+        "sha256": "8a04113231a166ef8cdc24d7b4b328b44f2e98994655619eeeb614f35753402c"
+      },
+      {
+        "path": "TV3/deliverables/e2_development_20261114/clip4_ca_on.json",
+        "bytes": 90649,
+        "sha256": "4a121f2b5026c1f461e167077b8cf0ba50b3b192f676aa02f6cb40fab3a6e62e"
+      },
+      {
+        "path": "TV3/deliverables/p02_training_source_20261107/TV2/src/dataset.py",
+        "bytes": 4068,
+        "sha256": "e12f2f5fbafaaedbdfdb5521ba34185d643d591f12e0e2b36107392cbe7a2033"
+      },
+      {
+        "path": "TV3/deliverables/p02_training_source_20261107/TV2/src/detector_metrics.py",
+        "bytes": 10276,
+        "sha256": "c0a3562defa9aade3febf4731de8b477b8d27398e7f298b6926e9be00dd94ab4"
+      },
+      {
+        "path": "TV3/deliverables/p02_training_source_20261107/TV3/scripts/proposed_method/finetune_p.py",
+        "bytes": 15901,
+        "sha256": "458d2be51a6ccacec83cbc2b9248c0aa44d4cc78ede0de38150a368c2f9a67d3"
+      },
+      {
+        "path": "TV3/deliverables/p02_training_source_20261107/TV3/src/proposed_method/attention.py",
+        "bytes": 1790,
+        "sha256": "bb0c69c4a110c2e84348212f453400d3ec2dd73dfe74392dab7f4b0e3eea7dcf"
+      },
+      {
+        "path": "TV3/deliverables/p02_training_source_20261107/TV3/src/proposed_method/detector.py",
+        "bytes": 8827,
+        "sha256": "9f9c902d853e9e75b5b6330d5dee873c3c8553bfc565bd4887232329899b7353"
+      },
+      {
+        "path": "TV3/deliverables/p02_training_source_20261107/TV3/src/proposed_method/inspection.py",
+        "bytes": 2491,
+        "sha256": "8b32b6d1f37631be904350ce75e467716ac41123d77590079106ccd1fc64f505"
+      },
+      {
+        "path": "TV3/deliverables/p02_training_source_20261107/TV3/src/proposed_method/preprocessing.py",
+        "bytes": 3034,
+        "sha256": "768cb50c2dcf705c16e05cfe9f10215e01b7e7cc3b4ce728bce5c6f7d077f36f"
+      },
+      {
+        "path": "TV3/deliverables/p02_training_source_20261107/TV3/src/proposed_method/training.py",
+        "bytes": 6298,
+        "sha256": "f9ddcafcec2258ff3ea1b4e7968b55f47e526686d669d80a16e2b6fd95f17195"
+      },
+      {
+        "path": "TV3/deliverables/p02_training_source_20261107/training_metadata/history.jsonl",
+        "bytes": 7792,
+        "sha256": "cacf6288b5501f59bac77fa5aec6f49dd68f3dcba30f307d5f6dac28854dd899"
+      },
+      {
+        "path": "TV3/deliverables/p02_training_source_20261107/training_metadata/training_config.json",
+        "bytes": 5758,
+        "sha256": "907cd8bbd42854f3cf8d790c20dd27eaa48cd7f864f654662dbc0527d28696af"
+      },
+      {
+        "path": "TV3/deliverables/p02_training_source_20261107/training_metadata/training_result.json",
+        "bytes": 1105,
+        "sha256": "2ed20edc7b6ee93ed3977a086b1012892c1a765fbf28227df07f6ee683ad82d5"
+      },
+      {
+        "path": "TV3/deliverables/p05/README.md",
+        "bytes": 11963,
+        "sha256": "cde6606542da9956f3a650c0e175a599097ef2112e3a885c928721cd9ffac4ba"
+      },
+      {
+        "path": "TV3/deliverables/p05/TV3_P05_method.docx",
+        "bytes": 1727101,
+        "sha256": "eb4c49181160ddc0780b605ec96c8087a162afd5b9fc3aff0daf7a06fbec7c36"
+      },
+      {
+        "path": "TV3/deliverables/p05/TV3_P05_slides.pptx",
+        "bytes": 2169536,
+        "sha256": "18126ce5c2b680b00e6269366e90e7f82f82c33f3ad14b56d2f9c1d2161af5e4"
+      },
+      {
+        "path": "TV3/deliverables/p05/assets/Japan_000345_gate_h.png",
+        "bytes": 115,
+        "sha256": "e9d83f82f53d3d19539b70e723ece9aac7d7d89ec6f201a48f312f4520fc82a2"
+      },
+      {
+        "path": "TV3/deliverables/p05/assets/Japan_000345_gate_w.png",
+        "bytes": 103,
+        "sha256": "4b83e737bcbcc218ec3c12bc5257eaccd03a16d0ab6e1589ad09fd989dc4e6d5"
+      },
+      {
+        "path": "TV3/deliverables/p05/assets/Japan_000345_l_after.png",
+        "bytes": 299428,
+        "sha256": "8d4e7f5d7b3701bd5268e232b9479fcd6ada7e73abde60e834ed50b985c1d9c4"
+      },
+      {
+        "path": "TV3/deliverables/p05/assets/Japan_000345_l_before.png",
+        "bytes": 276661,
+        "sha256": "8e963a5f819349d85fe49cf655be51938b9d4c1d5c14917d1d1fb9010b86e800"
+      },
+      {
+        "path": "TV3/deliverables/p05/assets/Japan_000345_letterbox_bgr.png",
+        "bytes": 955520,
+        "sha256": "72f97ac6ab842bf597b4ae29ac1209ddaf1a454b5d9e1136a45a2e9c9385bc49"
+      },
+      {
+        "path": "TV3/deliverables/p05/assets/Japan_000345_tensor_excerpt.npz",
+        "bytes": 130043,
+        "sha256": "e6fe95320e343d8abb7284c6adec2a87fb7a5d20a51bb90daa8a0388ef5c745b"
+      },
+      {
+        "path": "TV3/deliverables/p05/assets/P03_metadata_20261108.json",
+        "bytes": 20899,
+        "sha256": "8cd75f0cbef506de10aa6e1607e0fcb83f0188fbc6496286f4c8d21643d87c03"
+      },
+      {
+        "path": "TV3/deliverables/p05/checklist_acceptance.md",
+        "bytes": 14187,
+        "sha256": "2438b51f5fc0e4e83e43297d5d7e50789e4b0a949302d1de23471cc3b2383691"
+      },
+      {
+        "path": "TV3/docs/proposed_method/P04_handoff.md",
+        "bytes": 13260,
+        "sha256": "4b7bb4ca1c4ea96ae584eefcd4b421c61b8f52ad5040ee93959e43be51ff4d50"
+      },
+      {
+        "path": "TV3/docs/proposed_method/P04_plan.md",
+        "bytes": 5843,
+        "sha256": "aba0888582345585bc440991678bbd77e4dda15454b14535769416c9b512c15e"
+      },
+      {
+        "path": "TV3/docs/proposed_method/P05_plan.md",
+        "bytes": 4110,
+        "sha256": "f42066fde978d5fd9a03c3dc82c1e6a44f88429936ff3e6a2cda4e88792a3e3f"
+      },
+      {
+        "path": "TV3/docs/proposed_method/P_LOCK.md",
+        "bytes": 9007,
+        "sha256": "629488b546a795fb49a3a37a10f9c939943ed176a6a275f18bee34763a6c546b"
+      },
+      {
+        "path": "TV3/docs/proposed_method/qna.md",
+        "bytes": 6974,
+        "sha256": "d312295c9b9fc6d342f698230475c9411ee83eb87bbbeece196cd06de405efa6"
+      },
+      {
+        "path": "TV3/docs/proposed_method/slide_outline.md",
+        "bytes": 8386,
+        "sha256": "12367e17c72423ae4a57cd59b1f11865f4e15ee18e56d7a39d70d34984de2c27"
+      },
+      {
+        "path": "TV3/reports/proposed_method/development_observations.md",
+        "bytes": 5479,
+        "sha256": "2df9737a7af3ca4e6b0f77f01ae1e06bc67d153dcfb092daf8873f2c188b0f20"
+      },
+      {
+        "path": "TV3/reports/proposed_method/failure_analysis.md",
+        "bytes": 4059,
+        "sha256": "508449ecf75ef6ab3f731fc10b4173bbaff3179abd2bb051fd25e49cb47bec5f"
+      },
+      {
+        "path": "TV3/reports/proposed_method/figures_manifest.md",
+        "bytes": 16876,
+        "sha256": "96e2152c0c4e85ad20e134ae8b073a76ee394eb1acc33f61162e2171ce0db05b"
+      },
+      {
+        "path": "TV3/reports/proposed_method/method_section.md",
+        "bytes": 19332,
+        "sha256": "9557b4120ae718bffb20dad25824f1afcb37522649011809fabf6e6c269f28b3"
+      },
+      {
+        "path": "TV3/reports/proposed_method/references.md",
+        "bytes": 8915,
+        "sha256": "c3b49432d1f5f0a8069fcd9646a77cdd7b453a30adcb6455adb97cfc3606098a"
+      },
+      {
+        "path": "TV3/scripts/proposed_method/build_p05_report.py",
+        "bytes": 12694,
+        "sha256": "65e7c384f05df046f17bd6aee7af6fb75fca1abf18108d0d45556e7976cef3af"
+      },
+      {
+        "path": "TV3/scripts/proposed_method/build_p05_slides.mjs",
+        "bytes": 22214,
+        "sha256": "a56ef40c676a89cd4ff584b3126bfd17173a612f69a69c538ab6e4952509874c"
+      }
+    ],
+    "hash_scope": "SHA256 of every proposed changed/new TV3 file except this inventory itself; ignored QA/build outputs excluded from candidate commit. No self-hash."
+  },
+  "latest_review": "current_review_20261115",
+  "review_history_note": "current_review_20261114 and original 09/11 fields are preserved historical records; their hashes/status apply to those versions only.",
+  "current_review_20261115": {
+    "date": "2026-11-15",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "status": "TECHNICALLY_VERIFIED_PENDING_RECIPIENT_AND_FORMAL_ACCEPTANCE",
+    "base_review": "current_review_20261114",
+    "scope": "Leader-confirmed effective date and current handoff availability; Markdown/Office synchronization. No training, Evaluation rerun, model or cutoff/config changes.",
+    "production_lock": {
+      "reference": "TV3/docs/proposed_method/P_LOCK.md",
+      "official_decision": "https://github.com/KatoPan625/Computer_Vision_41/issues/9",
+      "decision_published_at_utc": "2026-11-13T05:39:07Z",
+      "decision_published_at_local": "2026-11-13T12:39:07+07:00",
+      "effective_lock_date": "2026-11-13",
+      "checkpoint_sha256": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+      "confidence_cutoff": 0.3,
+      "config": {
+        "clip_limit": 2.0,
+        "tile_grid_size": [
+          8,
+          8
+        ],
+        "reduction": 8,
+        "image_size": 640,
+        "clahe_enabled": true,
+        "ca_enabled": true
+      },
+      "policy": "Khóa sau E1, không chọn lại theo Evaluation",
+      "effective_lock_date_confirmation": "https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184"
+    },
+    "artifacts": {
+      "docx": {
+        "path": "TV3/deliverables/p05/TV3_P05_method.docx",
+        "bytes": 1727176,
+        "sha256": "112d979425c1677361b22c0eec053637df3edf0e2ac848ca061edef38c315e34",
+        "page_count": 8,
+        "native_omml_equations": 7,
+        "render_directory": "TV3/deliverables/p05/_qa/docx_20261115",
+        "all_pages_visually_inspected": true
+      },
+      "pptx": {
+        "path": "TV3/deliverables/p05/TV3_P05_slides.pptx",
+        "bytes": 2169589,
+        "sha256": "cf9ecc41a47ef12cc05bb2d8842cf8377d44dd4536f722a9496bec40042c7795",
+        "slide_count": 6,
+        "speaker_notes_count": 6,
+        "render_directory": "TV3/deliverables/p05/_qa/slides-1794678131494",
+        "all_slides_visually_inspected": true
+      }
+    },
+    "verification": {
+      "local_markdown_links_checked": 220,
+      "protected_files_hash_unchanged": 21,
+      "historical_p05_sections_unchanged": true,
+      "production_settings_unchanged": true,
+      "office_zip_crc_pass": true,
+      "pptx_package_findings": 0,
+      "pptx_layout_findings": 0,
+      "pptx_layout_warnings": 0,
+      "pptx_first_party_reimport_passed": true,
+      "pptx_validation_receipt": "TV3/deliverables/p05/_qa/slides-1794678131494/validation.json",
+      "native_microsoft_office_verified": false,
+      "local_full_unit_suite_rerun": false,
+      "ci_note": "GitHub PR20 checks apply only to their head SHA; see live PR for the latest pushed commit."
+    },
+    "pending": [
+      "Đạt confirms receipt, Office opening and suitability for report integration.",
+      "Formal P05 acceptance remains with the assigned reviewers.",
+      "E2 quality metrics/consistent-training reduction study and E4 protocol/results remain as described in P05 README."
+    ],
+    "changed_files_sha256": [
+      {
+        "path": "TV3/README.md",
+        "bytes": 49917,
+        "sha256": "10438c7802d984bd9da578e02fac7a6a25995c8c38f16ecbc6dd3c9c5b5d5aa9"
+      },
+      {
+        "path": "TV3/configs/p_finetune_requirements.json",
+        "bytes": 4680,
+        "sha256": "69310b29576fca570582a2c5150e42c62b1fba5ec27118505a65c617a86d7004"
+      },
+      {
+        "path": "TV3/deliverables/P02_CHECKPOINT_HANDOFF_20261109.md",
+        "bytes": 17614,
+        "sha256": "2c0b4f36ac57cfbd40e88ad6910600bc8ba4a449434133b91e24f5d1de166d57"
+      },
+      {
+        "path": "TV3/deliverables/TV3_to_TV2_20261108_BAN_GIAO.md",
+        "bytes": 13615,
+        "sha256": "49b33db9734ce09d8cc6401674bcb804c0de92e78de4e674722ddaf24f46d991"
+      },
+      {
+        "path": "TV3/deliverables/p05/README.md",
+        "bytes": 13331,
+        "sha256": "b30d0639ea8e5d3047a2de6fd0f1c66fe2d1469d5a9b74ea2fb42ca18bf174a1"
+      },
+      {
+        "path": "TV3/deliverables/p05/TV3_P05_method.docx",
+        "bytes": 1727176,
+        "sha256": "112d979425c1677361b22c0eec053637df3edf0e2ac848ca061edef38c315e34"
+      },
+      {
+        "path": "TV3/deliverables/p05/TV3_P05_slides.pptx",
+        "bytes": 2169589,
+        "sha256": "cf9ecc41a47ef12cc05bb2d8842cf8377d44dd4536f722a9496bec40042c7795"
+      },
+      {
+        "path": "TV3/deliverables/p05/checklist_acceptance.md",
+        "bytes": 14836,
+        "sha256": "26d4cc5ce0a69ec5ffb7b108329c7ccedda03dc93fe9c7c6de16ede7dda30c5b"
+      },
+      {
+        "path": "TV3/docs/proposed_method/P04_handoff.md",
+        "bytes": 13334,
+        "sha256": "86671fe3969336d1752e42dcb0c32b779e137a354b712725e7a8610f0a18052c"
+      },
+      {
+        "path": "TV3/docs/proposed_method/P04_plan.md",
+        "bytes": 5917,
+        "sha256": "d41d083ff2458f0f690f2fe8d0ba8a72b8006dde82474095a3f5590f7e8b02ce"
+      },
+      {
+        "path": "TV3/docs/proposed_method/P05_plan.md",
+        "bytes": 4347,
+        "sha256": "4930a3bdf903370b67339de84c2126c2c207bee28d463601307622472fa9a606"
+      },
+      {
+        "path": "TV3/docs/proposed_method/P_LOCK.md",
+        "bytes": 9210,
+        "sha256": "6ca277fe2439fd5a9b79236cf2c18a962c382b03b39b83876e85b48698d260ac"
+      },
+      {
+        "path": "TV3/docs/proposed_method/qna.md",
+        "bytes": 7056,
+        "sha256": "d186c88e126f4ab477da5a29966ad7318355951d36e889179fa941ce71cdeb51"
+      },
+      {
+        "path": "TV3/docs/proposed_method/slide_outline.md",
+        "bytes": 8534,
+        "sha256": "ed24f8fdae00a1f9dba7dd4a8ed57b9cc03d768965d5a09ca5d80bc2054f3169"
+      },
+      {
+        "path": "TV3/reports/proposed_method/development_observations.md",
+        "bytes": 5566,
+        "sha256": "afdf5fa348dd74f7a41eb0c8ade71959f9601fb89571b606378713f428c499a1"
+      },
+      {
+        "path": "TV3/reports/proposed_method/figures_manifest.md",
+        "bytes": 16965,
+        "sha256": "3fe189970b9e97dd3f24f1520a201dc93ddd0dc7f37cddc9c1531d6197ad3499"
+      },
+      {
+        "path": "TV3/reports/proposed_method/method_section.md",
+        "bytes": 19367,
+        "sha256": "2ef661114f13c1e04c06fbd46f39f5e447c506578578303aee20e8974f887f09"
+      },
+      {
+        "path": "TV3/reports/proposed_method/references.md",
+        "bytes": 8989,
+        "sha256": "30c69cdf3b377a04e0e74c211d4972e23b7da593e7b727090b1e7ffbd1b34a32"
+      },
+      {
+        "path": "TV3/scripts/proposed_method/build_p05_slides.mjs",
+        "bytes": 22419,
+        "sha256": "4d19952092ae40f35e7bc8bbe22541f18733ba5d937a6634cd78f92ec1731aa0"
+      }
+    ]
+  }
 }

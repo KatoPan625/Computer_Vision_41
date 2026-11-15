@@ -1,0 +1,733 @@
+{
+  "status": "trained",
+  "split": "Development",
+  "created_at": "2026-11-08T15:07:38.540202+07:00",
+  "model_stages_status": "PASS_TECHNICAL",
+  "accuracy_metrics_computed": false,
+  "predictions_exported": false,
+  "evaluation_content_read": false,
+  "config": {
+    "clip_limit": 2.0,
+    "tile_grid_size": [
+      8,
+      8
+    ],
+    "reduction": 8,
+    "imgsz": 640,
+    "enable_c_block": true,
+    "enable_clahe": true,
+    "enable_ca": true
+  },
+  "preprocessing_implementation": "tv3-numpy-clahe-v1",
+  "effective_flags": {
+    "clahe": true,
+    "ca": true
+  },
+  "parameter_reference": {
+    "clip_limit": {
+      "default": 2.0,
+      "domain": "finite > 0",
+      "survey": [
+        1.0,
+        2.0,
+        4.0
+      ]
+    },
+    "tile_grid_size": {
+      "default": [
+        8,
+        8
+      ],
+      "domain": "two positive integer tile counts",
+      "survey": [
+        [
+          4,
+          4
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "note": "optional separate survey"
+    },
+    "reduction": {
+      "default": 8,
+      "domain": "positive integer; bottleneck=max(8,128//r)",
+      "survey": [
+        4,
+        8,
+        16
+      ],
+      "requires_compatible_checkpoint": true
+    },
+    "imgsz": {
+      "default": 640,
+      "domain": "integer >=32, divisible by32",
+      "survey": [
+        640
+      ]
+    },
+    "enable_c_block": {
+      "default": true,
+      "domain": [
+        false,
+        true
+      ]
+    },
+    "enable_clahe": {
+      "default": true,
+      "domain": [
+        false,
+        true
+      ]
+    },
+    "enable_ca": {
+      "default": true,
+      "domain": [
+        false,
+        true
+      ]
+    }
+  },
+  "checkpoint": {
+    "path": "/home/khoi/Dự án/Computer_Vision_41/TV3/results/p02_finetune/20261107T184550+0700/training/best.pt",
+    "sha256": "972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e",
+    "status": "trained",
+    "strict_load": true,
+    "quality_verified": false
+  },
+  "manifest": {
+    "path": "/home/khoi/Dự án/Computer_Vision_41/TV3/derived/p02_development_v1/manifest.json",
+    "sha256": "cca26311608a6ea13274af90314a4e812b82d48b607515ad5a3b88db7c930728"
+  },
+  "integrity_scope": "selected derived raw images and manifest; no new full source audit",
+  "inference": {
+    "score_floor": 0.001,
+    "nms_iou": 0.5,
+    "max_dets": 100
+  },
+  "git_head": "30b87f7c939afabf57e341fc8b834ae5754e310b",
+  "execution_argv": [
+    "/home/khoi/Dự án/Computer_Vision_41/TV3/.venv/lib/python3.13/site-packages/pytest/__main__.py",
+    "TV3/tests",
+    "-m",
+    "integration and not smoke",
+    "-k",
+    "not real_development_manifest_matches_the_frozen_population",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--strict-markers",
+    "--tb=short",
+    "--junitxml=TV3/.cache/acceptance_fc1p4xis/integration.xml"
+  ],
+  "threads": 4,
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "ultralytics": "8.4.201",
+    "opencv-python": "5.0.0.93",
+    "numpy": "2.5.3"
+  },
+  "source_sha256": {
+    "TV3/scripts/proposed_method/export_p03.py": "5abffba5f8b40443d69d3bfac88bc42a22c4c7ab88955772f91f8fe3ba25c59a",
+    "TV3/src/proposed_method/attention.py": "bb0c69c4a110c2e84348212f453400d3ec2dd73dfe74392dab7f4b0e3eea7dcf",
+    "TV3/src/proposed_method/clahe.py": "d7e2e451f1c1926190c09bdcd0e133e7411a3fcc00e6aad47c6d1f49c86bafa1",
+    "TV3/src/proposed_method/dataset_guard.py": "142b94ce26e05b7d4ceb76a64bc9efa76e3f9f53b40014f0f65549736dca5557",
+    "TV3/src/proposed_method/detector.py": "9f9c902d853e9e75b5b6330d5dee873c3c8553bfc565bd4887232329899b7353",
+    "TV3/src/proposed_method/inspection.py": "8b32b6d1f37631be904350ce75e467716ac41123d77590079106ccd1fc64f505",
+    "TV3/src/proposed_method/preprocessing.py": "e51e48cdeef1418d4becd4332fec6c4551269d1e2cf882c08133b8ad149ca824",
+    "TV3/src/proposed_method/training.py": "4ac39039b84641775f1a2ed4c051ea5e1e5b089e15e221cc664df8acbeb7d6bb"
+  },
+  "images": [
+    {
+      "image_id": "Japan_000070",
+      "partition": "val",
+      "shape": [
+        600,
+        600,
+        3
+      ],
+      "source_path": "/home/khoi/Dự án/Computer_Vision_41/TV3/derived/p02_development_v1/images/val/Japan_000070.jpg",
+      "source_sha256": "17dadfe650423c8234c57fcffa3c54ae3a416fef770b925b5540143a1e217477",
+      "files": {
+        "tensors": "Japan_000070/tensors.npz",
+        "raw_bgr": "Japan_000070/raw_bgr.png",
+        "l_before": "Japan_000070/l_before.png",
+        "l_after": "Japan_000070/l_after.png",
+        "output_bgr": "Japan_000070/output_bgr.png",
+        "letterbox_bgr": "Japan_000070/letterbox_bgr.png",
+        "p3_before_ca": "Japan_000070/p3_before_ca.png",
+        "p3_after_ca": "Japan_000070/p3_after_ca.png",
+        "gate_h": "Japan_000070/gate_h.png",
+        "gate_w": "Japan_000070/gate_w.png"
+      },
+      "sha256": {
+        "Japan_000070/tensors.npz": "8d23e330609110572f8d5ad342e982822ef464f9c242cf8f135d57e33c6211e7",
+        "Japan_000070/raw_bgr.png": "56249418b17625499d0eac44b3d8eef7f3adcb5c6bb0afd696cd653e6c3dabe8",
+        "Japan_000070/l_before.png": "e8df5cad8f80bc14ecbc0133bd2dcbf36de227fa64b88f02a370f29456f480f1",
+        "Japan_000070/l_after.png": "6696cccb2fb4a632fe710b1aa09ac58de30a6eaf84796e7435ae6f904067a400",
+        "Japan_000070/output_bgr.png": "fa17ce4df2e66d12a84d06ce3594ac00483d18f7df6fce8eabdc7fc60099f70b",
+        "Japan_000070/letterbox_bgr.png": "57c0f1641c66a61ec6721aff6aef524f05b5880d13bbf4364718ea87d41df3fb",
+        "Japan_000070/p3_before_ca.png": "edfdc5e614c87f0003a2786119976ba6f5a5b0ba0ac586ac8a891a0dadaa3c64",
+        "Japan_000070/p3_after_ca.png": "47c7773792f1436a6c2d31bac8e446d65a38bc28fa69b5d00a4273d19bab2c64",
+        "Japan_000070/gate_h.png": "9aa74ab5e083b4d4f14e6a28dcc74fb168ea683feebd05ea06973f94aadc6726",
+        "Japan_000070/gate_w.png": "e298c22ec5582a0787e3095739cabafa895d6a62aa516f8ef969df6257f5cc36"
+      },
+      "display": {
+        "lab": "Lab arrays in NPZ, not RGB images; L PNG uses original uint8 values",
+        "feature": {
+          "operation": "mean(abs(feature), channel); shared linear scale for pre/post",
+          "min": 0.0,
+          "max": 0.740967869758606,
+          "meaning": "feature preview, not restored road image"
+        },
+        "gate": "channel mean; fixed [0,1] -> [0,255]; OFF has no gate"
+      },
+      "tensor_stats": {
+        "raw_bgr": {
+          "shape": [
+            600,
+            600,
+            3
+          ],
+          "dtype": "uint8",
+          "min": 0.0,
+          "max": 255.0,
+          "mean": 101.90232777777777
+        },
+        "lab_before": {
+          "shape": [
+            600,
+            600,
+            3
+          ],
+          "dtype": "uint8",
+          "min": 0.0,
+          "max": 255.0,
+          "mean": 120.20838333333333
+        },
+        "l_before": {
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8",
+          "min": 0.0,
+          "max": 255.0,
+          "mean": 106.35542777777778
+        },
+        "lab_after": {
+          "shape": [
+            600,
+            600,
+            3
+          ],
+          "dtype": "uint8",
+          "min": 1.0,
+          "max": 255.0,
+          "mean": 127.57314166666667
+        },
+        "l_after": {
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8",
+          "min": 1.0,
+          "max": 255.0,
+          "mean": 128.4497027777778
+        },
+        "output_bgr": {
+          "shape": [
+            600,
+            600,
+            3
+          ],
+          "dtype": "uint8",
+          "min": 0.0,
+          "max": 255.0,
+          "mean": 122.69506666666666
+        },
+        "input_tensor": {
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ],
+          "dtype": "float32",
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.48073872923851013
+        },
+        "p3_before_ca": {
+          "shape": [
+            1,
+            128,
+            80,
+            80
+          ],
+          "dtype": "float32",
+          "min": -0.27846455574035645,
+          "max": 6.171590805053711,
+          "mean": 0.028354119509458542
+        },
+        "p4": {
+          "shape": [
+            1,
+            256,
+            40,
+            40
+          ],
+          "dtype": "float32",
+          "min": -0.27846455574035645,
+          "max": 8.757051467895508,
+          "mean": -0.04747934266924858
+        },
+        "p5": {
+          "shape": [
+            1,
+            512,
+            20,
+            20
+          ],
+          "dtype": "float32",
+          "min": -0.27846455574035645,
+          "max": 16.01742935180664,
+          "mean": 0.006010849494487047
+        },
+        "gate_h": {
+          "shape": [
+            1,
+            128,
+            80,
+            1
+          ],
+          "dtype": "float32",
+          "min": 0.02726849354803562,
+          "max": 0.9480050206184387,
+          "mean": 0.4851813316345215
+        },
+        "gate_w": {
+          "shape": [
+            1,
+            128,
+            1,
+            80
+          ],
+          "dtype": "float32",
+          "min": 0.008371874690055847,
+          "max": 0.9928389191627502,
+          "mean": 0.4765836298465729
+        },
+        "p3_after_ca": {
+          "shape": [
+            1,
+            128,
+            80,
+            80
+          ],
+          "dtype": "float32",
+          "min": -0.2299390435218811,
+          "max": 2.586723804473877,
+          "mean": 0.01613744907081127
+        }
+      }
+    },
+    {
+      "image_id": "Japan_000087",
+      "partition": "train",
+      "shape": [
+        1024,
+        1024,
+        3
+      ],
+      "source_path": "/home/khoi/Dự án/Computer_Vision_41/TV3/derived/p02_development_v1/images/train/Japan_000087.jpg",
+      "source_sha256": "4870c3a458ef30e896b5f720ced0f0c836a6197fda116a4fe323f0f144d5493c",
+      "files": {
+        "tensors": "Japan_000087/tensors.npz",
+        "raw_bgr": "Japan_000087/raw_bgr.png",
+        "l_before": "Japan_000087/l_before.png",
+        "l_after": "Japan_000087/l_after.png",
+        "output_bgr": "Japan_000087/output_bgr.png",
+        "letterbox_bgr": "Japan_000087/letterbox_bgr.png",
+        "p3_before_ca": "Japan_000087/p3_before_ca.png",
+        "p3_after_ca": "Japan_000087/p3_after_ca.png",
+        "gate_h": "Japan_000087/gate_h.png",
+        "gate_w": "Japan_000087/gate_w.png"
+      },
+      "sha256": {
+        "Japan_000087/tensors.npz": "a671b182637c23e0ba73b15f6f8cdd253e43961b9e9599c7384f7683d64b68e4",
+        "Japan_000087/raw_bgr.png": "71430c7e877078990e5c613e6e9e2fa186cb0aebe47e19a5d5673858cb2e2f9a",
+        "Japan_000087/l_before.png": "fd2a395b7fdb51755a5c1c287451c35e2b48e1e559701afea0f5e0c13281cccc",
+        "Japan_000087/l_after.png": "ce1557d9d0307831fc650b9309586ec541dbaafb2b7e544ba85f75df395d3ed8",
+        "Japan_000087/output_bgr.png": "eafdf13ba24da050f976e22a4801028c047015269d40f3a3cd0dba01e98f07a5",
+        "Japan_000087/letterbox_bgr.png": "4238cbfd6eec230f00d7a6a7fcc66ef287e8a0b6ddc6210ceff6245f120d5cd4",
+        "Japan_000087/p3_before_ca.png": "665ed2f6a6c2bea2bbffdaf77bf36ff6bc6337b7291ea8dec5fba3b62c202fe3",
+        "Japan_000087/p3_after_ca.png": "60a4d458e4caf6baa92f636991209645452ca11c5ac8d041d0fe8b093548f682",
+        "Japan_000087/gate_h.png": "5bd2f448ef88cc1385092f72c9069f373157604b6fede4dedaf4ff2b59082e73",
+        "Japan_000087/gate_w.png": "b269d8b1d816b05f1fa2743c9f0e2b137c69215dd2ea0feba370aed6b70db72e"
+      },
+      "display": {
+        "lab": "Lab arrays in NPZ, not RGB images; L PNG uses original uint8 values",
+        "feature": {
+          "operation": "mean(abs(feature), channel); shared linear scale for pre/post",
+          "min": 0.0,
+          "max": 0.45056864619255066,
+          "meaning": "feature preview, not restored road image"
+        },
+        "gate": "channel mean; fixed [0,1] -> [0,255]; OFF has no gate"
+      },
+      "tensor_stats": {
+        "raw_bgr": {
+          "shape": [
+            1024,
+            1024,
+            3
+          ],
+          "dtype": "uint8",
+          "min": 19.0,
+          "max": 255.0,
+          "mean": 155.99575265248617
+        },
+        "lab_before": {
+          "shape": [
+            1024,
+            1024,
+            3
+          ],
+          "dtype": "uint8",
+          "min": 18.0,
+          "max": 255.0,
+          "mean": 136.60262457529703
+        },
+        "l_before": {
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "uint8",
+          "min": 18.0,
+          "max": 255.0,
+          "mean": 161.00031566619873
+        },
+        "lab_after": {
+          "shape": [
+            1024,
+            1024,
+            3
+          ],
+          "dtype": "uint8",
+          "min": 4.0,
+          "max": 255.0,
+          "mean": 130.39829762776694
+        },
+        "l_after": {
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "uint8",
+          "min": 4.0,
+          "max": 255.0,
+          "mean": 142.3873348236084
+        },
+        "output_bgr": {
+          "shape": [
+            1024,
+            1024,
+            3
+          ],
+          "dtype": "uint8",
+          "min": 2.0,
+          "max": 255.0,
+          "mean": 138.05715624491373
+        },
+        "input_tensor": {
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ],
+          "dtype": "float32",
+          "min": 0.019607843831181526,
+          "max": 1.0,
+          "mean": 0.5409737229347229
+        },
+        "p3_before_ca": {
+          "shape": [
+            1,
+            128,
+            80,
+            80
+          ],
+          "dtype": "float32",
+          "min": -0.27846455574035645,
+          "max": 4.171336650848389,
+          "mean": 0.02038276195526123
+        },
+        "p4": {
+          "shape": [
+            1,
+            256,
+            40,
+            40
+          ],
+          "dtype": "float32",
+          "min": -0.27846455574035645,
+          "max": 7.990921497344971,
+          "mean": 0.01402672752737999
+        },
+        "p5": {
+          "shape": [
+            1,
+            512,
+            20,
+            20
+          ],
+          "dtype": "float32",
+          "min": -0.27846455574035645,
+          "max": 8.999670028686523,
+          "mean": 0.00507713295519352
+        },
+        "gate_h": {
+          "shape": [
+            1,
+            128,
+            80,
+            1
+          ],
+          "dtype": "float32",
+          "min": 0.05373545363545418,
+          "max": 0.8832213878631592,
+          "mean": 0.48239144682884216
+        },
+        "gate_w": {
+          "shape": [
+            1,
+            128,
+            1,
+            80
+          ],
+          "dtype": "float32",
+          "min": 0.0068694851361215115,
+          "max": 0.9939193725585938,
+          "mean": 0.4835766851902008
+        },
+        "p3_after_ca": {
+          "shape": [
+            1,
+            128,
+            80,
+            80
+          ],
+          "dtype": "float32",
+          "min": -0.20928043127059937,
+          "max": 2.0670053958892822,
+          "mean": 0.011573090218007565
+        }
+      }
+    },
+    {
+      "image_id": "Japan_000345",
+      "partition": "val",
+      "shape": [
+        600,
+        600,
+        3
+      ],
+      "source_path": "/home/khoi/Dự án/Computer_Vision_41/TV3/derived/p02_development_v1/images/val/Japan_000345.jpg",
+      "source_sha256": "09597715513ce5f166e65fdfc0b7fe219315d4614efcab8339c46ff183b8ebc4",
+      "files": {
+        "tensors": "Japan_000345/tensors.npz",
+        "raw_bgr": "Japan_000345/raw_bgr.png",
+        "l_before": "Japan_000345/l_before.png",
+        "l_after": "Japan_000345/l_after.png",
+        "output_bgr": "Japan_000345/output_bgr.png",
+        "letterbox_bgr": "Japan_000345/letterbox_bgr.png",
+        "p3_before_ca": "Japan_000345/p3_before_ca.png",
+        "p3_after_ca": "Japan_000345/p3_after_ca.png",
+        "gate_h": "Japan_000345/gate_h.png",
+        "gate_w": "Japan_000345/gate_w.png"
+      },
+      "sha256": {
+        "Japan_000345/tensors.npz": "5b60e310447245f0265327788edcc0c3354d8ea31b5e005ee355d34f4b79a796",
+        "Japan_000345/raw_bgr.png": "fc3d65589811dc329ca260b8bd0e27d0dda98269a21c9c40db983fd5334f5305",
+        "Japan_000345/l_before.png": "8e963a5f819349d85fe49cf655be51938b9d4c1d5c14917d1d1fb9010b86e800",
+        "Japan_000345/l_after.png": "8d4e7f5d7b3701bd5268e232b9479fcd6ada7e73abde60e834ed50b985c1d9c4",
+        "Japan_000345/output_bgr.png": "11be40ab8317a55dd286580b2801728a87d7680877087222aa8d7690c51a43b1",
+        "Japan_000345/letterbox_bgr.png": "72f97ac6ab842bf597b4ae29ac1209ddaf1a454b5d9e1136a45a2e9c9385bc49",
+        "Japan_000345/p3_before_ca.png": "9873478079531427600da440a6bdec8abe8854e8e0633722139c402b38aec7e0",
+        "Japan_000345/p3_after_ca.png": "b5cfd8a663b448aa183d6fe58366da84892d86c7366b3b4630bdb94af9a1068f",
+        "Japan_000345/gate_h.png": "e9d83f82f53d3d19539b70e723ece9aac7d7d89ec6f201a48f312f4520fc82a2",
+        "Japan_000345/gate_w.png": "4b83e737bcbcc218ec3c12bc5257eaccd03a16d0ab6e1589ad09fd989dc4e6d5"
+      },
+      "display": {
+        "lab": "Lab arrays in NPZ, not RGB images; L PNG uses original uint8 values",
+        "feature": {
+          "operation": "mean(abs(feature), channel); shared linear scale for pre/post",
+          "min": 0.0,
+          "max": 0.6510775089263916,
+          "meaning": "feature preview, not restored road image"
+        },
+        "gate": "channel mean; fixed [0,1] -> [0,255]; OFF has no gate"
+      },
+      "tensor_stats": {
+        "raw_bgr": {
+          "shape": [
+            600,
+            600,
+            3
+          ],
+          "dtype": "uint8",
+          "min": 0.0,
+          "max": 255.0,
+          "mean": 111.42300648148148
+        },
+        "lab_before": {
+          "shape": [
+            600,
+            600,
+            3
+          ],
+          "dtype": "uint8",
+          "min": 0.0,
+          "max": 255.0,
+          "mean": 123.09366481481482
+        },
+        "l_before": {
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8",
+          "min": 0.0,
+          "max": 255.0,
+          "mean": 116.63958611111111
+        },
+        "lab_after": {
+          "shape": [
+            600,
+            600,
+            3
+          ],
+          "dtype": "uint8",
+          "min": 0.0,
+          "max": 255.0,
+          "mean": 127.48882777777777
+        },
+        "l_after": {
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8",
+          "min": 0.0,
+          "max": 255.0,
+          "mean": 129.825075
+        },
+        "output_bgr": {
+          "shape": [
+            600,
+            600,
+            3
+          ],
+          "dtype": "uint8",
+          "min": 0.0,
+          "max": 255.0,
+          "mean": 124.68298055555556
+        },
+        "input_tensor": {
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ],
+          "dtype": "float32",
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.4885258078575134
+        },
+        "p3_before_ca": {
+          "shape": [
+            1,
+            128,
+            80,
+            80
+          ],
+          "dtype": "float32",
+          "min": -0.27846455574035645,
+          "max": 6.285351753234863,
+          "mean": 0.041879165917634964
+        },
+        "p4": {
+          "shape": [
+            1,
+            256,
+            40,
+            40
+          ],
+          "dtype": "float32",
+          "min": -0.27846455574035645,
+          "max": 9.670853614807129,
+          "mean": -0.03793291747570038
+        },
+        "p5": {
+          "shape": [
+            1,
+            512,
+            20,
+            20
+          ],
+          "dtype": "float32",
+          "min": -0.27846455574035645,
+          "max": 16.427095413208008,
+          "mean": 0.0175795778632164
+        },
+        "gate_h": {
+          "shape": [
+            1,
+            128,
+            80,
+            1
+          ],
+          "dtype": "float32",
+          "min": 0.03217845410108566,
+          "max": 0.9193031191825867,
+          "mean": 0.4845600128173828
+        },
+        "gate_w": {
+          "shape": [
+            1,
+            128,
+            1,
+            80
+          ],
+          "dtype": "float32",
+          "min": 0.008850634098052979,
+          "max": 0.992311418056488,
+          "mean": 0.47747451066970825
+        },
+        "p3_after_ca": {
+          "shape": [
+            1,
+            128,
+            80,
+            80
+          ],
+          "dtype": "float32",
+          "min": -0.21948391199111938,
+          "max": 2.2245240211486816,
+          "mean": 0.0204451996833086
+        }
+      }
+    }
+  ]
+}

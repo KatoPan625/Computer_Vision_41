@@ -136,7 +136,7 @@ def table(doc, lines):
     rows = [rows[0], *rows[2:]]
     out = doc.add_table(rows=0, cols=len(rows[0]))
     out.autofit = False
-    widths = [3.25, 6.45, 7.3] if len(rows[0]) == 3 else [2.7, 6.3, 4, 4]
+    widths = {3: [3.0, 6.0, 8.0], 4: [3.6, 4.2, 4.2, 5.0], 6: [3.0, 2.8, 2.6, 2.6, 2.6, 3.4]}[len(rows[0])]
     for col, width in zip(out.columns, widths):
         col.width = Cm(width)
     for row_index, values in enumerate(rows):
@@ -165,7 +165,7 @@ def table(doc, lines):
             p = cell.paragraphs[0]
             p.paragraph_format.space_after = Pt(0)
             p.paragraph_format.line_spacing = 1.05
-            if len(rows[0]) == 4 and col_index in [0, 2, 3]:
+            if len(rows[0]) >= 4 and col_index > 0:
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             inline(p, value)
             for run in p.runs:
