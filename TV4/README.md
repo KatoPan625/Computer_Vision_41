@@ -11,6 +11,7 @@ Phần phụ trách của **Tiến** trong đề tài "Phát hiện vết nứt 
 | **Thực hiện 1** | **Chốt cách đánh giá và ghép nhãn** | Metric phù hợp Box vs Mask; quy tắc phân loại TP/FP/FN; cơ chế trừng phạt dự đoán trùng lặp (Duplicate Detection); quy định bắt buộc giữ 100% ảnh không có mục tiêu (Zero-target / Negative image). | **HOÀN THÀNH** |
 | **Thực hiện 2** | **Viết và kiểm tra bộ tính điểm** | Cung cấp module metric dùng chung (`TV4/src/metrics.py`); kiểm tra toàn diện bằng đáp án biết trước (tính tay chuẩn xác AP $R_{101}$), trường hợp rỗng (dataset rỗng, prediction rỗng, negative images, missing class) và dự đoán trùng. | **HOÀN THÀNH** |
 | **Thực hiện 3** | **Tạo runner và mẫu bảng/biểu đồ** | Runner đa cấu hình (`TV4/src/runner.py`) chạy batch nhiều model; tự động xuất CSV phân tầng (`comparison_summary.csv`, `summary_by_stratum.csv`), CSV từng ảnh (`per_image.csv`), và sinh biểu đồ cột/ảnh lỗi overlay (`figures/`, `cases/`) để Đạt (TV1) và TV5 tái dùng. | **HOÀN THÀNH** |
+| **Thực hiện 4** | **Chạy E2 và phân tích độ nhạy tham số trên Development** | Khảo sát tham số tiền xử lý CLAHE (`clip_limit` 1/2/4 $\ge 3$ giá trị) và Coordinate Attention (CA ON/OFF) trên 18 ảnh inner-validation với checkpoint đã khóa và cutoff $0.30$. Xuất đầy đủ CSV, biểu đồ phân tầng, ảnh trung gian CLAHE và báo cáo phân tích độ nhạy (P đã khóa từ 13/11 theo issue #9, E2 làm rõ tính phụ thuộc lúc suy luận). | **HOÀN THÀNH** |
 
 ---
 
@@ -90,10 +91,10 @@ Thư mục kết quả tự động chứa đầy đủ tài nguyên cho báo c�
 
 ## 5. Kiểm Thử Hệ Thống Phân Hệ TV4
 
-Toàn bộ hệ thống được bảo chứng bằng bộ **25 unit tests** tự động:
+Toàn bộ hệ thống được bảo chứng bằng bộ **27 unit tests** tự động:
 * `test_matching_rules.py` (9 tests): Kiểm chứng 100% quy tắc matching 1-1, duplicate, negative images, out-of-scope labels.
-* `test_shared_metrics.py` (12 tests): Kiểm chứng tính toán giải tích chuẩn xác 101 điểm PR curve, trường hợp rỗng và tính toàn vẹn dữ liệu.
-* `test_runner_and_visualizer.py` (4 tests): Kiểm chứng chạy đa cấu hình, xuất CSVs, sinh biểu đồ cột và ảnh overlay chẩn đoán.
+* `test_shared_metrics.py` (13 tests): Kiểm chứng tính toán giải tích chuẩn xác 101 điểm PR curve, trường hợp rỗng, yêu cầu pycocotools 2.0.11 và tính toàn vẹn dữ liệu.
+* `test_runner_and_visualizer.py` (5 tests): Kiểm chứng chạy đa cấu hình, khóa cutoff cố định E1/E3/E4, khảo sát tham số E2 với predictions_by_value, xuất CSVs, sinh biểu đồ cột và ảnh overlay chẩn đoán.
 
 ### Lệnh chạy kiểm thử:
 
@@ -101,4 +102,4 @@ Toàn bộ hệ thống được bảo chứng bằng bộ **25 unit tests** t�
 python -m unittest discover -s TV4/tests -v
 ```
 
-Kết quả: **25/25 tests PASS 100%**.
+Kết quả: **27/27 tests PASS 100%**.

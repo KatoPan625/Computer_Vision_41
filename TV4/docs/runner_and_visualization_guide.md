@@ -51,6 +51,8 @@ from TV4.src.runner import UnifiedRunner, load_dataset_samples
 samples = load_dataset_samples(data_root="Du_lieu_thu_nghiem", split="Development")
 
 # 2. Định nghĩa danh sách các cấu hình cần đo đạc và so sánh
+# Lưu ý quan trọng: E1, E3 và E4 BẮT BUỘC dùng cutoff cố định (P = 0.30, A = 0.15, B = 0.05, C = 0.10).
+# Chế độ "auto" bị cấm đối với E1, E3, E4 và chỉ cho phép khi truyền riêng 18 ID inner-validation hợp lệ.
 configs = [
     {
         "config_id": "Baseline_A_Raw",
@@ -67,13 +69,13 @@ configs = [
     {
         "config_id": "Proposed_P_Full",
         "predictions": "results/proposed_P/predictions.json",
-        "confidence_threshold": 0.20,  # hoặc "auto" để tự calibrate trên 18 ảnh validation
+        "confidence_threshold": 0.30,  # Khóa chính thức P = 0.30
         "iou_threshold": 0.5
     },
     {
         "config_id": "P_Ablation_NoCLAHE",
         "predictions": "results/e3_ablation/no_clahe_predictions.json",
-        "confidence_threshold": 0.20,  # Khóa cùng ngưỡng với P Full cho E3
+        "confidence_threshold": 0.30,  # Khóa chung P = 0.30 cho cả 4 chế độ E3
         "iou_threshold": 0.5
     }
 ]
@@ -137,5 +139,6 @@ Khi Runner chạy xong, toàn bộ kết quả được tổ chức khoa học t
 ## 5. Hỗ Trợ Thí Nghiệm E2 (Khảo Sát Tham Số)
 
 Runner cung cấp hàm `run_parameter_survey_e2` chuyên trách cho thí nghiệm E2:
-* Quét một tham số trọng yếu (ví dụ: `confidence_threshold`, `clip_limit`, hoặc `kernel_size`) qua ít nhất 3 giá trị (ví dụ: `0.10, 0.20, 0.30`).
-* Tự động xuất bảng `survey_<param>.csv` ghi nhận sự biến thiên của $mAP$, Precision, Recall, F1 để đưa vào phân tích lý thuyết cơ chế.
+* **Khảo sát `confidence_threshold`:** Sử dụng `base_predictions` sẵn có, đánh giá trên các ngưỡng cắt khác nhau.
+* **Khảo sát tham số tiền xử lý / mô hình (ví dụ `clip_limit=[1, 2, 4]`, `reduction=[4, 8, 16]`):** BẮT BUỘC truyền tham số `predictions_by_value` (dict ánh xạ `giá_trị -> predictions_đã_suy_luận_tương_ứng`). Tuyệt đối không được dùng `base_predictions` vì các tham số này đòi hỏi suy luận độc lập trên từng cấu hình.
+* Tự động xuất bảng `survey_<param>.csv` ghi nhận sự biến thiên của $mAP50$, $mAP50-95$, Precision, Recall, F1 để đưa vào phân tích lý thuyết cơ chế E2.

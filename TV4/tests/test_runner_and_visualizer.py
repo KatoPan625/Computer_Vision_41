@@ -17,7 +17,11 @@ import unittest
 
 import numpy as np
 
-from TV4.src.runner import UnifiedRunner, calibrate_confidence_threshold
+from TV4.src.runner import (
+    UnifiedRunner,
+    calibrate_confidence_threshold,
+    load_official_inner_val_ids,
+)
 from TV4.src.visualizer import draw_detection_overlay, plot_stratified_comparison
 
 
@@ -120,6 +124,8 @@ class RunnerAndVisualizerTests(unittest.TestCase):
     def test_parameter_survey_e2(self):
         """Verifies parameter survey runner for Experiment E2."""
         runner = UnifiedRunner(data_root="Du_lieu_thu_nghiem", output_root=self.output_root)
+
+        # 1. Parameter survey for confidence_threshold with base_predictions
         survey_res = runner.run_parameter_survey_e2(
             samples=self.samples,
             base_predictions=self.preds_a,
@@ -130,16 +136,117 @@ class RunnerAndVisualizerTests(unittest.TestCase):
         self.assertTrue(survey_res["survey_csv"].is_file())
         self.assertEqual(len(survey_res["survey_records"]), 3)
 
-    def test_auto_calibration(self):
-        """Verifies automatic threshold calibration on samples."""
-        best_thresh, trials = calibrate_confidence_threshold(
-            val_samples=self.samples,
-            predictions=self.preds_a,
-            candidate_thresholds=[0.1, 0.5, 0.9],
-        )
+        # 2. Parameter survey for model/preprocessing parameters (e.g. clip_limit) without predictions_by_value must raise ValueError
+        with self.assertRaises(ValueError) as ctx:
+            runner.run_parameter_survey_e2(
+                samples=self.samples,
+                base_predictions=self.preds_a,
+                parameter_name="clip_limit",
+                parameter_values=[1, 2, 4],
+            )
+        self.assertIn("bắt buộc phải nhận 'predictions_by_value'", str(ctx.exception))
 
+        # 3. Parameter survey for clip_limit with predictions_by_value must succeed and produce different results
+        survey_clip_res = runner.run_parameter_survey_e2(
+            samples=self.samples,
+            parameter_name="clip_limit",
+            parameter_values=[1, 2, 4],
+            predictions_by_value={
+                1: self.preds_a,
+                2: self.preds_b,
+                4: self.preds_a,
+            },
+            confidence_threshold=0.30,
+        )
+        self.assertTrue(survey_clip_res["survey_csv"].is_file())
+        self.assertEqual(len(survey_clip_res["survey_records"]), 3)
+        # Verify that record 1 and record 2 differ because different predictions were evaluated
+        rec1 = survey_clip_res["survey_records"][0]
+        rec2 = survey_clip_res["survey_records"][1]
+        self.assertNotEqual(rec1["tp"], rec2["tp"])
+
+    def test_auto_calibration_requires_18_inner_validation_ids(self):
+        """Verifies calibration requires explicit official 18 inner-validation IDs."""
+        # 1. Raising ValueError when validation_ids is not passed
+        with self.assertRaises(ValueError) as ctx:
+            calibrate_confidence_threshold(
+                samples=self.samples,
+                predictions=self.preds_a,
+                candidate_thresholds=[0.1, 0.5, 0.9],
+            )
+        self.assertIn("bắt buộc phải truyền riêng 18 ID inner-validation", str(ctx.exception))
+
+        # 2. Raising ValueError when invalid IDs are passed
+        with self.assertRaises(ValueError) as ctx:
+            calibrate_confidence_threshold(
+                samples=self.samples,
+                predictions=self.preds_a,
+                validation_ids=["wrong_id_1", "wrong_id_2"],
+            )
+        self.assertIn("không khớp với 18 ID inner-validation chính thức", str(ctx.exception))
+
+        # 3. Successful calibration when 18 official inner-validation IDs and matching samples are provided
+        official_val_ids = load_official_inner_val_ids()
+        self.assertEqual(len(official_val_ids), 18)
+
+        # Build 18 mock samples and predictions matching official IDs
+        mock_val_samples = []
+        mock_val_preds = []
+        for i, val_id in enumerate(sorted(official_val_ids)):
+            tier = "Tuong_phan_thap" if i < 6 else ("Tuong_phan_trung_binh" if i < 12 else "Tuong_phan_cao")
+            mock_val_samples.append(
+                MockSample(val_id, tier, 600, 600, ((10.0, 10.0, 50.0, 50.0),), ("D00",))
+            )
+            mock_val_preds.append({
+                "image_id": val_id,
+                "boxes": [[10.0, 10.0, 50.0, 50.0]],
+                "class_ids": [0],
+                "scores": [0.85],
+            })
+
+        best_thresh, trials = calibrate_confidence_threshold(
+            samples=mock_val_samples,
+            predictions=mock_val_preds,
+            candidate_thresholds=[0.1, 0.5, 0.9],
+            validation_ids=official_val_ids,
+        )
         self.assertIn(best_thresh, [0.1, 0.5, 0.9])
         self.assertEqual(len(trials), 3)
+
+    def test_e1_e3_e4_fixed_cutoff_enforcement(self):
+        """Verifies E1, E3, and E4 only accept fixed cutoff (P = 0.30) and reject auto."""
+        runner = UnifiedRunner(data_root="Du_lieu_thu_nghiem", output_root=self.output_root)
+
+        # 1. Config with experiment E3 and 'auto' must raise ValueError
+        bad_e3_config = [{
+            "config_id": "E3_Ablation_Full",
+            "experiment": "E3",
+            "predictions": self.preds_b,
+            "confidence_threshold": "auto",
+        }]
+        with self.assertRaises(ValueError) as ctx:
+            runner.run_multi_configuration(self.samples, bad_e3_config, generate_plots=False, export_overlays=False)
+        self.assertIn("chỉ nhận cutoff cố định", str(ctx.exception))
+
+        # 2. Config with config_id prefix E1_ and 'auto' must raise ValueError
+        bad_e1_config = [{
+            "config_id": "E1_Baseline_A",
+            "predictions": self.preds_a,
+            "confidence_threshold": "auto",
+        }]
+        with self.assertRaises(ValueError) as ctx:
+            runner.run_multi_configuration(self.samples, bad_e1_config, generate_plots=False, export_overlays=False)
+        self.assertIn("chỉ nhận cutoff cố định", str(ctx.exception))
+
+        # 3. Config with E4 and omitted cutoff defaults to fixed 0.30 for P
+        e4_config = [{
+            "config_id": "E4_Model_P",
+            "experiment": "E4",
+            "predictions": self.preds_b,
+        }]
+        res = runner.run_multi_configuration(self.samples, e4_config, generate_plots=False, export_overlays=False)
+        per_config_res = res["per_config"]["E4_Model_P"]
+        self.assertEqual(per_config_res["confidence_threshold"], 0.30)
 
 
 if __name__ == "__main__":
