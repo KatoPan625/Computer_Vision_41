@@ -34,7 +34,7 @@ TV5/
 | **R03** | Chạy E4 và đối chiếu điểm gãy | 23/11/2026 | Sẵn sàng triển khai | Code sinh stress test sẵn sàng tại [`scripts/stress_contrast.py`](scripts/stress_contrast.py), chờ runner M03 từ Tiến và model P từ Khôi. |
 | **R04** | Hoàn thiện tổng quan và nguồn IEEE ($\ge 5$ nguồn) | 23/11/2026 | Đã có dự thảo | Đã tổng hợp 6 nguồn chuẩn IEEE có DOI tại Mục 4 của `R01_related_work.md`. |
 | **R05** | Viết README và kiểm tra chạy lại toàn bộ | 26/11/2026 | Chưa bắt đầu | Theo dõi sau khi tích hợp toàn bộ pipeline. |
-| **Q05** | Diễn tập và trả lời Q&A phần E4 & liên quan | 28/11/2026 | Chưa bắt đầu | Chuẩn bị slide và kịch bản bảo vệ. |
+| **Q05** | Diễn tập và trả lời Q&A phần E4 & liên quan | 28/11/2026 | **Đã hoàn thành trước hạn** | [`docs/defense/Q05_defense_qa_script.md`](docs/defense/Q05_defense_qa_script.md) (Kịch bản thuyết trình 3.5 phút và 10 câu hỏi vấn đáp phản biện hóc búa nhất). |
 
 ---
 
