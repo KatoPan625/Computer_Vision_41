@@ -46,7 +46,7 @@
 ### Slide 5: Phân Tích Cơ Chế & Giới Hạn Khoa Học
 * **Nội dung:**
   * **Quan sát đối với CA:** Khi tắt CA lúc suy luận, FP tăng từ 1–2 lên 50–109; vì checkpoint được train với CA ON, điều này cho thấy mô hình phụ thuộc vào CA, chưa chứng minh cơ chế lọc hướng độc lập.
-  * **Biến thiên clip_limit:** Khi tăng từ clip=1 lên clip=2, mAP50 tăng từ 0.2073 lên 0.2300; khi tăng tiếp lên clip=4, mAP50 giảm xuống 0.1309 và D10 có mAP50 = 0.0 do nhiễu hạt. Không khẳng định clip=2 là tối ưu toàn diện do trùng với điều kiện lúc train.
+  * **Biến thiên clip_limit:** Khi tăng từ clip=1 lên clip=2, mAP50 tăng từ 0.2073 lên 0.2300; khi tăng tiếp lên clip=4, mAP50 giảm xuống 0.1309 và D10 có mAP50 = 0.0 ở clip 4. Không khẳng định clip=2 là tối ưu toàn diện do trùng với điều kiện lúc train.
   * **Giới hạn Train-Inference Mismatch:** Checkpoint P được train với clip 2 và CA ON. Việc đổi clip hoặc tắt CA lúc suy luận tạo lệch phân bố train-test, do đó số FP tăng khi CA OFF phản ánh mô hình phụ thuộc vào CA, và clip 2 cao một phần vì trùng với lúc train.
   * **Giới hạn chọn checkpoint:** Theo TV3/README.md, epoch tốt nhất của P được chọn bằng AP50 trên chính 18 ảnh inner-validation này. Vì vậy 0.2300 là số lạc quan, và việc nó cao nhất trong E2 một phần do lựa chọn đó.
 * **Speaker Notes:** Đây là phần thể hiện tư duy khoa học phản biện sâu sắc của nhóm, thẳng thắn thừa nhận hai giới hạn then chốt: train-inference mismatch và việc checkpoint được chọn bằng AP50 trên chính tập inner-val này.
@@ -67,7 +67,7 @@
   3. Theo tài liệu `TV3/README.md`, epoch tốt nhất của P được chọn bằng AP50 trên chính 18 ảnh inner-validation này. Vì vậy 0.2300 là con số có phần lạc quan và việc nó cao nhất trong E2 một phần do lựa chọn đó. E2 chỉ đóng vai trò phân tích độ nhạy.
 
 ### Câu 2: Khi tắt khối Coordinate Attention (CA OFF) lúc suy luận, số lượng False Positive tăng vọt từ 1–2 lên 50–109 hộp. Hiện tượng này có chứng minh được cơ chế lọc hướng của CA không?
-* **Trả lời:** Chưa đủ để chứng minh một cách độc lập cơ chế lọc hướng của CA. Lý do là trong thí nghiệm E2, ta chỉ tắt CA ở pha suy luận (inference-only ablation) trên checkpoint vốn dĩ đã được huấn luyện cùng với CA. Mạng nơ-ron đã học cách dựa dẫm vào các bản đồ trọng số của CA ở các tầng sau; khi đột ngột gỡ bỏ CA, sự lệch phân bố đặc trưng (covariate shift) khiến mạng dự đoán bừa bãi. Để chứng minh độc lập cơ chế lọc hướng, cần phải huấn luyện lại từ đầu một mô hình không có CA (đây là nhiệm vụ của Thí nghiệm E3 do Đạt thực hiện).
+* **Trả lời:** Chưa đủ để chứng minh một cách độc lập cơ chế lọc hướng của CA. Lý do là trong thí nghiệm E2, ta chỉ tắt CA ở pha suy luận (inference-only ablation) trên checkpoint vốn dĩ đã được huấn luyện cùng với CA. Mạng nơ-ron đã học cách dựa dẫm vào các bản đồ trọng số của CA ở các tầng sau; khi đột ngột gỡ bỏ CA, sự lệch phân bố đặc trưng (covariate shift) khiến mạng dự đoán bừa bãi. Để chứng minh độc lập cần train lại một mô hình không có CA; nhóm không làm việc này (quyết định #9), nên đây là giới hạn của đề tài. E3 cũng là ablation lúc suy luận và có cùng giới hạn.
 
 ### Câu 3: Tại sao nhóm không sử dụng bài toán Phân đoạn vết nứt (Segmentation Mask) mà lại quy về Hộp bao (Bounding Box)?
 * **Trả lời:**
