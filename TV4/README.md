@@ -123,13 +123,13 @@ Kết quả: **27/27 tests PASS 100%**.
 
 ## 6. Gói Bàn Giao Cho Báo Cáo Tổng (Đạt - TV1) và Thí Nghiệm E4 (TV5)
 
-Toàn bộ gói bàn giao nằm tại thư mục [deliverables/e2_and_tv4_handoff/](file:///d:/X%E1%BB%AD%20l%C3%BD%20h%C3%ACnh%20%E1%BA%A3nh/BT%20lon/Computer_Vision_41/TV4/deliverables/e2_and_tv4_handoff/README.md), bao gồm:
+Toàn bộ gói bàn giao nằm tại thư mục [deliverables/e2_and_tv4_handoff/](deliverables/e2_and_tv4_handoff/README.md), bao gồm:
 
 1. **Văn bản báo cáo phân hệ & E2**:
-   * Định dạng Word: [TV4_bao_cao_phan_he_va_E2.docx](file:///d:/X%E1%BB%AD%20l%C3%BD%20h%C3%ACnh%20%E1%BA%A3nh/BT%20lon/Computer_Vision_41/TV4/deliverables/e2_and_tv4_handoff/TV4_bao_cao_phan_he_va_E2.docx)
-   * Định dạng Markdown: [TV4_noi_dung_bao_cao.md](file:///d:/X%E1%BB%AD%20l%C3%BD%20h%C3%ACnh%20%E1%BA%A3nh/BT%20lon/Computer_Vision_41/TV4/deliverables/e2_and_tv4_handoff/TV4_noi_dung_bao_cao.md)
+   * Định dạng Word: [TV4_bao_cao_phan_he_va_E2.docx](deliverables/e2_and_tv4_handoff/TV4_bao_cao_phan_he_va_E2.docx)
+   * Định dạng Markdown: [TV4_noi_dung_bao_cao.md](deliverables/e2_and_tv4_handoff/TV4_noi_dung_bao_cao.md)
 2. **Cấu hình khóa chính thức của mô hình P**:
-   * File JSON: [p_locked_config.json](file:///d:/X%E1%BB%AD%20l%C3%BD%20h%C3%ACnh%20%E1%BA%A3nh/BT%20lon/Computer_Vision_41/TV4/deliverables/e2_and_tv4_handoff/p_locked_config.json)
+   * File JSON: [p_locked_config.json](deliverables/e2_and_tv4_handoff/p_locked_config.json)
    * Tham số: `clip_limit=2.0`, `tile_grid_size=[8, 8]`, `Coordinate Attention=ON`, `reduction=8`, `confidence_cutoff=0.30`, `iou_threshold=0.50`.
 3. **Số liệu CSV & Đồ thị phân tầng**:
    * Lưu trữ tại: `TV4/deliverables/e2_and_tv4_handoff/artifacts/`
@@ -137,11 +137,11 @@ Toàn bộ gói bàn giao nằm tại thư mục [deliverables/e2_and_tv4_handof
    * Đồ thị phân tầng: `stratified_map50_comparison.png`, `stratified_f1_comparison.png`.
    * Ảnh trung gian CLAHE: `Japan_000070_...`, `Japan_000091_...`, `Japan_001180_...`.
 4. **Chuẩn đánh giá & tính điểm (Scoring Standard)**:
-   * COCO Bbox mAP@0.5 (chỉ số chính) và mAP@0.5:0.95 (chỉ số phụ), nội suy 101 điểm qua thư viện chính thức `pycocotools 2.0.11`.
+   * COCO Bbox mAP@0.5 (chỉ số chính) và mAP@0.5:0.95 (chỉ số phụ), nội suy 101 điểm qua thư viện chính thức `pycocotools 2.0.11`, có test với đáp án tính tay.
    * Ghép cặp tham lam (greedy 1-1 matching) theo confidence giảm dần; phạt dự đoán trùng lặp làm FP; giữ nguyên 100% ảnh âm.
 5. **Slide thuyết trình & Kịch bản**:
-   * File PowerPoint 16:9: [TV4_slides.pptx](file:///d:/X%E1%BB%AD%20l%C3%BD%20h%C3%ACnh%20%E1%BA%A3nh/BT%20lon/Computer_Vision_41/TV4/deliverables/e2_and_tv4_handoff/slides/TV4_slides.pptx)
-   * Kịch bản trình bày & Q&A: [TV4_slide_script.md](file:///d:/X%E1%BB%AD%20l%C3%BD%20h%C3%ACnh%20%E1%BA%A3nh/BT%20lon/Computer_Vision_41/TV4/deliverables/e2_and_tv4_handoff/TV4_slide_script.md)
+   * File PowerPoint 16:9: [TV4_slides.pptx](deliverables/e2_and_tv4_handoff/slides/TV4_slides.pptx)
+   * Kịch bản trình bày & Q&A: [TV4_slide_script.md](deliverables/e2_and_tv4_handoff/TV4_slide_script.md)
 
 > [!NOTE]
 > Mọi đường dẫn trong tài liệu báo cáo và slide đều dùng đường dẫn tương đối, bảo đảm hoạt động thông suốt trên tất cả các máy trong nhóm khi clone hoặc di chuyển thư mục dự án.

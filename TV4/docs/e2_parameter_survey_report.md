@@ -73,7 +73,7 @@ Số liệu được tính toán thông qua Bộ chấm chuẩn mực `TV4Evalua
 
 | Cấu hình | Lớp vết nứt | GT Count | mAP@0.5 | mAP@0.5:0.95 | Nhận xét |
 |---|---|:---:|:---:|:---:|---|
-| **`E2_clip2_ca_on`** | `D00` (Nứt dọc) | 6 | 0.0000 | 0.0000 | Vết nứt mảnh, độ tin cậy thấp hơn floor 0.30 |
+| **`E2_clip2_ca_on`** | `D00` (Nứt dọc) | 6 | 0.0000 | 0.0000 | Không phát hiện được vết nứt dọc (mAP50 = 0.0 trên 6 GT) |
 | | `D10` (Nứt ngang) | 5 | 0.0693 | 0.0416 | Cao nhất trong các cấu hình CA ON |
 | | `D20` (Nứt lưới/cá sấu) | 5 | **0.6208** | **0.1797** | Bắt tốt các mảng nứt lưới diện tích lớn |
 | `E2_clip1_ca_on` | `D00` (Nứt dọc) | 6 | 0.0000 | 0.0000 | |
@@ -104,6 +104,7 @@ Số liệu được tính toán thông qua Bộ chấm chuẩn mực `TV4Evalua
 > * Việc can thiệp tham số tiền xử lý hoặc tắt khối kiến trúc lúc suy luận tạo ra sự lệch phân bố giữa huấn luyện và kiểm thử (**train-test mismatch / covariate shift**). Do đó:
 >   1. Số lượng False Positive tăng vọt khi tắt CA lúc suy luận **chưa đủ để chứng minh một cách độc lập cơ chế lọc hướng của CA**, mà chủ yếu phản ánh rằng mạng nơ-ron đã được huấn luyện phụ thuộc mật thiết vào phân bố đặc trưng do khối CA tạo ra.
 >   2. Cấu hình `clip_limit = 2.0` đạt kết quả cao nhất **một phần đáng kể là vì trùng khớp với điều kiện tiền xử lý lúc huấn luyện**, không thể khẳng định thuần túy rằng giá trị 2.0 là tối ưu toàn diện cho mọi bối cảnh.
+>   3. Theo tài liệu của TV3 (`TV3/README.md`), epoch tốt nhất của P được chọn bằng AP50 trên chính 18 ảnh inner-validation này. Do đó, con số $0.2300$ của cấu hình P đã khóa là một kết quả có phần lạc quan, và việc nó đạt mAP cao nhất trong E2 một phần do lựa chọn đó.
 > * Giới hạn này tương đồng với bản chất của Thí nghiệm E3 (Ablation Study) và đã được nhóm ghi nhận chính thức trong tài liệu phản biện kỹ thuật (xem `TV2/docs/q02_defense_notes.md`, câu 21).
 
 ---
@@ -114,9 +115,9 @@ Số liệu được tính toán thông qua Bộ chấm chuẩn mực `TV4Evalua
 
 ### 4.1. Ảnh Trung Gian Tiền Xử Lý CLAHE (Intermediate Sweep Images)
 Các chuỗi so sánh trực quan từ ảnh gốc đến các mức clip 1, 2, 4 trên 3 ca tiêu biểu đại diện cho 3 tầng tương phản được lưu tại `TV4/results/e2_survey/intermediate_images/`:
-* [`../results/e2_survey/intermediate_images/Japan_000070_clahe_sweep_comparison.png`](../results/e2_survey/intermediate_images/Japan_000070_clahe_sweep_comparison.png) — *Tầng Thấp: Minh họa trực quan ảnh Gốc vs clip 1.0 vs clip 2.0 vs clip 4.0.*
-* [`../results/e2_survey/intermediate_images/Japan_000091_clahe_sweep_comparison.png`](../results/e2_survey/intermediate_images/Japan_000091_clahe_sweep_comparison.png) — *Tầng Trung bình: Minh họa vân nứt lưới.*
-* [`../results/e2_survey/intermediate_images/Japan_001180_clahe_sweep_comparison.png`](../results/e2_survey/intermediate_images/Japan_001180_clahe_sweep_comparison.png) — *Tầng Cao: Mặt đường nhựa tiêu chuẩn.*
+* [`../results/e2_survey/intermediate_images/Japan_000070_clahe_sweep_comparison.jpg`](../results/e2_survey/intermediate_images/Japan_000070_clahe_sweep_comparison.jpg) — *Tầng Thấp: Minh họa trực quan ảnh Gốc vs clip 1.0 vs clip 2.0 vs clip 4.0.*
+* [`../results/e2_survey/intermediate_images/Japan_000091_clahe_sweep_comparison.jpg`](../results/e2_survey/intermediate_images/Japan_000091_clahe_sweep_comparison.jpg) — *Tầng Trung bình: Minh họa vân nứt lưới.*
+* [`../results/e2_survey/intermediate_images/Japan_001180_clahe_sweep_comparison.jpg`](../results/e2_survey/intermediate_images/Japan_001180_clahe_sweep_comparison.jpg) — *Tầng Cao: Mặt đường nhựa tiêu chuẩn.*
 
 ### 4.2. Biểu Đồ So Sánh Định Lượng Phân Tầng (Figures)
 * [`../results/e2_survey/figures/stratified_map50_comparison.png`](../results/e2_survey/figures/stratified_map50_comparison.png) — *Biểu đồ cột nhóm so sánh mAP@0.5 giữa 6 cấu hình qua 3 tầng tương phản và toàn tập.*

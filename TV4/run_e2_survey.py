@@ -64,12 +64,12 @@ def generate_intermediate_clahe_images(val_samples, output_dir: Path):
             single_out = img_dir / f"{img_id}_clahe_clip{int(clip)}.jpg"
             write_image_safe(single_out, p_img)
 
-        # Build 1x4 comparison figure
-        fig, axes = plt.subplots(1, 4, figsize=(20, 5), dpi=150)
+        # Build 1x4 comparison figure (saved as lightweight JPG < 1 MB)
+        fig, axes = plt.subplots(1, 4, figsize=(16, 4), dpi=100)
         titles = [
             f"Ảnh Gốc (Raw)\n{img_id} [{stratum}]",
             "CLAHE (clip_limit=1.0)\nTăng nhẹ độ tương phản",
-            "CLAHE (clip_limit=2.0)\nỨng viên sản xuất (Khóa)",
+            "CLAHE (clip_limit=2.0)\nCấu hình P đã khóa",
             "CLAHE (clip_limit=4.0)\nTăng mạnh (Dễ khuếch đại nhiễu)",
         ]
         keys = ["Raw", "CLAHE_clip_1.0", "CLAHE_clip_2.0", "CLAHE_clip_4.0"]
@@ -77,12 +77,12 @@ def generate_intermediate_clahe_images(val_samples, output_dir: Path):
         for ax, title, key in zip(axes, titles, keys):
             rgb = cv2.cvtColor(processed_images[key], cv2.COLOR_BGR2RGB)
             ax.imshow(rgb)
-            ax.set_title(title, fontsize=11, fontweight="bold", pad=8)
+            ax.set_title(title, fontsize=10, fontweight="bold", pad=6)
             ax.axis("off")
 
         plt.tight_layout()
-        comp_fig_path = img_dir / f"{img_id}_clahe_sweep_comparison.png"
-        fig.savefig(comp_fig_path, bbox_inches="tight")
+        comp_fig_path = img_dir / f"{img_id}_clahe_sweep_comparison.jpg"
+        fig.savefig(comp_fig_path, bbox_inches="tight", dpi=100, pil_kwargs={"quality": 85})
         plt.close(fig)
         comparison_paths.append(comp_fig_path)
 
