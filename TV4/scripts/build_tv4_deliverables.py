@@ -259,7 +259,7 @@ def create_word_document():
     p.add_run("• Biến thiên của tham số clip_limit: ").bold = True
     p.add_run(
         "Khi tăng từ clip=1.0 lên clip=2.0, mAP50 tăng từ 0.2073 lên 0.2300; khi tăng tiếp lên clip=4.0, "
-        "mAP50 giảm xuống 0.1309 và D10 có mAP50 = 0.0 ở clip 4. "
+        "mAP50 giảm xuống 0.1309 và D10 giảm xuống mAP50 = 0.0104 ở clip 4 (từ 0.0693 ở clip 2). "
         "Tuy nhiên không thể khẳng định clip=2.0 là tối ưu toàn diện do clip=2.0 trùng với điều kiện lúc train."
     )
     p = doc.add_paragraph()
@@ -471,7 +471,7 @@ def create_pptx_slides():
     p.font.size = PptxPt(15)
 
     p = tf4_n.add_paragraph()
-    p.text = "• Trên 18 ảnh Development, cấu hình P đã khóa (clip 2, CA ON) cho mAP50 cao nhất; vì chỉ có 16 GT, chênh lệch 1 TP giữa các cấu hình chưa đủ để kết luận tối ưu.\n• Theo lớp: D20 đạt mAP50 = 0.6208, D10 đạt 0.0693, D00 có mAP50 = 0.0 trên 6 GT.\n• Biến thiên clip_limit: clip=2.0 đạt 0.2300; clip=4.0 giảm xuống 0.1309 và D10 có mAP50 = 0.0 ở clip 4."
+    p.text = "• Trên 18 ảnh Development, cấu hình P đã khóa (clip 2, CA ON) cho mAP50 cao nhất; vì chỉ có 16 GT, chênh lệch 1 TP giữa các cấu hình chưa đủ để kết luận tối ưu.\n• Theo lớp: D20 đạt mAP50 = 0.6208, D10 đạt 0.0693, D00 có mAP50 = 0.0 trên 6 GT.\n• Biến thiên clip_limit: clip=2.0 đạt 0.2300; clip=4.0 giảm xuống 0.1309 và D10 giảm xuống mAP50 = 0.0104 ở clip 4 (từ 0.0693 ở clip 2)."
     p.font.size = PptxPt(13)
 
     # -------------------------------------------------------------
@@ -491,7 +491,7 @@ def create_pptx_slides():
     p.font.color.rgb = PptxRGBColor(15, 23, 42)
 
     p = tf5_l.add_paragraph()
-    p.text = "• Tham số clip_limit (CLAHE):\n  - clip=1.0: mAP50=0.2073, 0 FP trên ảnh âm.\n  - clip=2.0: mAP50=0.2300 (trùng với điều kiện lúc huấn luyện).\n  - clip=4.0: mAP50 giảm xuống 0.1309, D10 có mAP50 = 0.0 ở clip 4.\n• Khối Coordinate Attention (CA):\n  - Khi tắt CA lúc suy luận, FP tăng từ 1–2 lên 50–109 box (có 23–32 FP trên ảnh âm).\n  - Vì checkpoint được train với CA ON, điều này cho thấy mô hình phụ thuộc vào CA, chưa chứng minh cơ chế lọc hướng."
+    p.text = "• Tham số clip_limit (CLAHE):\n  - clip=1.0: mAP50=0.2073, 0 FP trên ảnh âm.\n  - clip=2.0: mAP50=0.2300 (trùng với điều kiện lúc huấn luyện).\n  - clip=4.0: mAP50 giảm xuống 0.1309, D10 giảm xuống mAP50 = 0.0104 ở clip 4 (từ 0.0693 ở clip 2).\n• Khối Coordinate Attention (CA):\n  - Khi tắt CA lúc suy luận, FP tăng từ 1–2 lên 50–109 box (có 23–32 FP trên ảnh âm).\n  - Vì checkpoint được train với CA ON, điều này cho thấy mô hình phụ thuộc vào CA, chưa chứng minh cơ chế lọc hướng."
     p.font.size = PptxPt(13)
 
     tb5_r = s5.shapes.add_textbox(PptxInches(6.8), PptxInches(1.5), PptxInches(5.7), PptxInches(5.5))
@@ -593,7 +593,7 @@ def create_markdown_deliverables():
 ### Slide 5: Phân Tích Cơ Chế & Giới Hạn Khoa Học
 * **Nội dung:**
   * **Quan sát đối với CA:** Khi tắt CA lúc suy luận, FP tăng từ 1–2 lên 50–109; vì checkpoint được train với CA ON, điều này cho thấy mô hình phụ thuộc vào CA, chưa chứng minh cơ chế lọc hướng độc lập.
-  * **Biến thiên clip_limit:** Khi tăng từ clip=1 lên clip=2, mAP50 tăng từ 0.2073 lên 0.2300; khi tăng tiếp lên clip=4, mAP50 giảm xuống 0.1309 và D10 có mAP50 = 0.0 ở clip 4. Không khẳng định clip=2 là tối ưu toàn diện do trùng với điều kiện lúc train.
+  * **Biến thiên clip_limit:** Khi tăng từ clip=1 lên clip=2, mAP50 tăng từ 0.2073 lên 0.2300; khi tăng tiếp lên clip=4, mAP50 giảm xuống 0.1309 và D10 giảm xuống mAP50 = 0.0104 ở clip 4 (từ 0.0693 ở clip 2). Không khẳng định clip=2 là tối ưu toàn diện do trùng với điều kiện lúc train.
   * **Giới hạn Train-Inference Mismatch:** Checkpoint P được train với clip 2 và CA ON. Việc đổi clip hoặc tắt CA lúc suy luận tạo lệch phân bố train-test, do đó số FP tăng khi CA OFF phản ánh mô hình phụ thuộc vào CA, và clip 2 cao một phần vì trùng với lúc train.
   * **Giới hạn chọn checkpoint:** Theo TV3/README.md, epoch tốt nhất của P được chọn bằng AP50 trên chính 18 ảnh inner-validation này. Vì vậy 0.2300 là số lạc quan, và việc nó cao nhất trong E2 một phần do lựa chọn đó.
 * **Speaker Notes:** Đây là phần thể hiện tư duy khoa học phản biện sâu sắc của nhóm, thẳng thắn thừa nhận hai giới hạn then chốt: train-inference mismatch và việc checkpoint được chọn bằng AP50 trên chính tập inner-val này.
@@ -713,7 +713,7 @@ Thực nghiệm E2 thực hiện phân tích độ nhạy (Sensitivity Analysis)
    * **Trên 18 ảnh Development, cấu hình P đã khóa (clip 2, CA ON) cho mAP50 cao nhất; vì chỉ có 16 GT, chênh lệch 1 TP giữa các cấu hình chưa đủ để kết luận tối ưu.**
 2. **Quan sát thực nghiệm đối với CLAHE và CA:**
    * **Ảnh hưởng của Coordinate Attention:** Khi tắt CA lúc suy luận, FP tăng từ 1–2 lên 50–109 box (có tới 23–32 FP trên ảnh âm); vì checkpoint được train với CA ON, điều này cho thấy mô hình phụ thuộc vào CA, chưa chứng minh cơ chế lọc hướng độc lập.
-   * **Biến thiên của tham số clip_limit:** Khi tăng từ `clip=1.0` lên `clip=2.0`, mAP50 tăng từ 0.2073 lên 0.2300; khi tăng tiếp lên `clip=4.0`, mAP50 giảm xuống 0.1309 và D10 có mAP50 = 0.0 ở clip 4. Tuy nhiên không thể khẳng định clip=2.0 là tối ưu toàn diện do clip=2.0 trùng với điều kiện lúc train.
+   * **Biến thiên của tham số clip_limit:** Khi tăng từ `clip=1.0` lên `clip=2.0`, mAP50 tăng từ 0.2073 lên 0.2300; khi tăng tiếp lên `clip=4.0`, mAP50 giảm xuống 0.1309 và D10 giảm xuống mAP50 = 0.0104 ở clip 4 (từ 0.0693 ở clip 2). Tuy nhiên không thể khẳng định clip=2.0 là tối ưu toàn diện do clip=2.0 trùng với điều kiện lúc train.
 3. **Giới hạn phương pháp luận (Train-Inference Mismatch và Lựa chọn Checkpoint):**
    * Checkpoint P duy nhất trong thí nghiệm được huấn luyện cố định với `clip_limit = 2.0` và `CA = ON`. Việc đổi clip hoặc tắt CA lúc suy luận chỉ là **inference-only ablation**, tạo sự lệch phân bố giữa huấn luyện và kiểm thử (**train-test mismatch / covariate shift**). Do đó, số FP tăng vọt khi CA OFF phản ánh mô hình phụ thuộc vào CA, chưa chứng minh độc lập cơ chế lọc hướng; đồng thời cấu hình clip=2.0 đạt kết quả cao một phần lớn là vì **trùng với điều kiện tiền xử lý lúc huấn luyện** (tương tự như giới hạn trong câu 21 của `TV2/docs/q02_defense_notes.md`).
    * Theo tài liệu của TV3 (`TV3/README.md`), epoch tốt nhất của P được chọn bằng AP50 trên chính 18 ảnh inner-validation này. Vì vậy con số $mAP@0.5 = 0.2300$ của cấu hình P đã khóa là một kết quả lạc quan, và việc nó đạt mAP cao nhất trong E2 một phần do lựa chọn đó.

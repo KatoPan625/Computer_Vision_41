@@ -46,7 +46,7 @@
 ### Slide 5: Phân Tích Cơ Chế & Giới Hạn Khoa Học
 * **Nội dung:**
   * **Quan sát đối với CA:** Khi tắt CA lúc suy luận, FP tăng từ 1–2 lên 50–109; vì checkpoint được train với CA ON, điều này cho thấy mô hình phụ thuộc vào CA, chưa chứng minh cơ chế lọc hướng độc lập.
-  * **Biến thiên clip_limit:** Khi tăng từ clip=1 lên clip=2, mAP50 tăng từ 0.2073 lên 0.2300; khi tăng tiếp lên clip=4, mAP50 giảm xuống 0.1309 và D10 có mAP50 = 0.0 ở clip 4. Không khẳng định clip=2 là tối ưu toàn diện do trùng với điều kiện lúc train.
+  * **Biến thiên clip_limit:** Khi tăng từ clip=1 lên clip=2, mAP50 tăng từ 0.2073 lên 0.2300; khi tăng tiếp lên clip=4, mAP50 giảm xuống 0.1309 và D10 giảm xuống mAP50 = 0.0104 ở clip 4 (từ 0.0693 ở clip 2). Không khẳng định clip=2 là tối ưu toàn diện do trùng với điều kiện lúc train.
   * **Giới hạn Train-Inference Mismatch:** Checkpoint P được train với clip 2 và CA ON. Việc đổi clip hoặc tắt CA lúc suy luận tạo lệch phân bố train-test, do đó số FP tăng khi CA OFF phản ánh mô hình phụ thuộc vào CA, và clip 2 cao một phần vì trùng với lúc train.
   * **Giới hạn chọn checkpoint:** Theo TV3/README.md, epoch tốt nhất của P được chọn bằng AP50 trên chính 18 ảnh inner-validation này. Vì vậy 0.2300 là số lạc quan, và việc nó cao nhất trong E2 một phần do lựa chọn đó.
 * **Speaker Notes:** Đây là phần thể hiện tư duy khoa học phản biện sâu sắc của nhóm, thẳng thắn thừa nhận hai giới hạn then chốt: train-inference mismatch và việc checkpoint được chọn bằng AP50 trên chính tập inner-val này.

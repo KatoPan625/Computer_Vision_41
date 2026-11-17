@@ -80,8 +80,8 @@ Số liệu được tính toán thông qua Bộ chấm chuẩn mực `TV4Evalua
 | | `D10` (Nứt ngang) | 5 | 0.0520 | 0.0312 | Thấp hơn clip=2.0 |
 | | `D20` (Nứt lưới/cá sấu) | 5 | 0.5700 | 0.1559 | Thấp hơn clip=2.0 |
 | `E2_clip4_ca_on` | `D00` (Nứt dọc) | 6 | 0.0000 | 0.0000 | |
-| | `D10` (Nứt ngang) | 5 | 0.0000 | 0.0000 | D10 có mAP50 = 0.0 ở clip 4 |
-| | `D20` (Nứt lưới/cá sấu) | 5 | 0.3926 | 0.1622 | Thấp hơn clip=2.0 |
+| | `D10` (Nứt ngang) | 5 | 0.0104 | 0.0010 | Giảm từ 0.0693 ở clip=2.0 |
+| | `D20` (Nứt lưới/cá sấu) | 5 | 0.3822 | 0.1612 | Thấp hơn clip=2.0 |
  
 ---
 
@@ -94,7 +94,7 @@ Số liệu được tính toán thông qua Bộ chấm chuẩn mực `TV4Evalua
 ### 3.2. Sự biến thiên theo tham số CLAHE `clip_limit`
 * **`clip_limit = 1.0`:** Mức tăng tương phản nhẹ giúp giữ số lượng báo động giả ở mức 0 trên ảnh sạch, nhưng biên độ tương phản chưa đủ để mô hình phát hiện các vết nứt ở tầng Trung bình $\rightarrow mAP@0.5 = 0.2073$.
 * **`clip_limit = 2.0`:** Đạt điểm cân bằng cục bộ trên tập quan sát, phát hiện thêm 1 TP ở tầng Trung bình, đưa $mAP@0.5$ lên $0.2300$ và F1 lên $0.2857$.
-* **`clip_limit = 4.0`:** $mAP@0.5$ giảm về $0.1309$, trong đó lớp D10 có $mAP@0.5 = 0.0$ ở clip 4.
+* **`clip_limit = 4.0`:** $mAP@0.5$ giảm về $0.1309$, trong đó lớp D10 giảm xuống $mAP@0.5 = 0.0104$ (từ 0.0693 ở clip 2).
 
 ### 3.3. Giới Hạn Phương Pháp Luận (Train-Inference Mismatch)
 > [!IMPORTANT]
