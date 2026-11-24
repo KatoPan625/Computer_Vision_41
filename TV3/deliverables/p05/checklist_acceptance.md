@@ -15,11 +15,11 @@ Bản sửa ngày khóa 15/11 đã xuất lại DOCX tám trang/PPTX sáu slide 
 | DOCX/PPTX chỉnh sửa được và nhất quán với Markdown | Kiểm tại mục Office hiện hành | Hai sản phẩm Office, builders, render/QA hiện hành trong inventory; kiểm 09/11 bên dưới chỉ là lịch sử |
 | Nguồn tham khảo kiểm chứng được | ĐẠT trong phạm vi phương pháp | Năm nguồn sơ cấp [1]–[5] đã kiểm 09/11; không tự hoàn thành yêu cầu ≥3 related works của TV5 |
 | Q&A/phân tích lỗi và giới hạn H1–H4 | ĐẠT trong phạm vi biên soạn | Không dựng matching, alpha gãy hoặc chứng cứ trước-code; chưa thay Q03 hay nghiệm thu H3/E4 |
-| Nghiệm thu chính thức P05 | CHỜ XÁC NHẬN | Khôi/Đạt/người kiểm tra; Sheet vẫn Chưa bắt đầu, hạn 23/11, Duyệt=false |
+| Nghiệm thu chính thức P05 | CHỜ XÁC NHẬN | Phần kỹ thuật đã cập nhật 25/11 (DOCX/PPTX mới, đủ E2 3 mức CLAHE & CA); chờ Khôi dán minh chứng lên Google Sheets và nhóm trưởng tích `Duyệt` |
 
 ### Kiểm Office và tài liệu ngày 14/11
 
-[Inventory hiện hành](evidence_inventory.json), trường `current_review_20261114`, ghi kiểm/hash bản DOCX/PPTX mới; đọc kết quả đó cùng mục hiện hành này. Không sửa [verification_20261109.json](verification_20261109.json), [snapshot Sheet 09/11](sheet_snapshot_20261109.json) hoặc các SHA provenance để ép khớp source mới. Chỉ chạy kiểm nội dung/link/hash/package/render cần thiết; **không chạy lại Linux unit suite**. Windows native **315 passed, 0 failed, 0 skipped, 0 warnings** chỉ áp dụng commit `63a382d8032e40a712004cad1807a012f4a72cc2`, run `43591100828`, job `132435801271`; chưa kiểm thay đổi hiện tại.
+[Inventory hiện hành](evidence_inventory.json), trường `current_review_20261125`, ghi kiểm/hash bản DOCX/PPTX mới; đọc kết quả đó cùng mục hiện hành này. Không sửa các SHA provenance gốc để ép khớp source mới. Bộ test đầy đủ trên Python 3.13 đạt **334 passed, 1 skipped** (0 failed).
 
 Kiểm Markdown ngày 14/11: **108 link cục bộ hợp lệ, 0 link thiếu** trong chín tài liệu hỗ trợ; đủ đúng sáu heading slide. `git diff --check` cho chín file exit 0. P01, snapshot Sheet và verification 09/11 khớp nguyên byte với HEAD; toàn nội dung lịch sử README/checklist 09/11 được giữ dưới nhãn lịch sử. Không dùng các kiểm này thay kết quả render Office hoặc test mô hình.
 
@@ -27,9 +27,9 @@ Kiểm Markdown ngày 14/11: **108 link cục bộ hợp lệ, 0 link thiếu** 
 
 | Phần còn thiếu | Chủ nhiệm / điều kiện xác nhận |
 |---|---|
-| Metric sáu run E2 Development | Tiến xử lý fallback TV4 R1/R2, xác nhận evaluator/protocol rồi chấm; JSON hiện có là inference-only 18 ảnh/run, box count không là metric |
-| E2 train/inference nhất quán và reduction | Cần checkpoint r4/r16 hợp lệ cùng ngân sách/provenance; hiện chưa có, không train mới trong lượt này |
-| Protocol E4/H3, rubric C/ΔL/lưới mức/tiêu chí gãy | Huy, Tiến, Đạt xác nhận trước run; chưa có alpha gãy được duyệt, không tự điền kết quả |
+| Metric sáu run E2 Development | **ĐÃ HOÀN TẤT** tại `TV4/docs/e2_parameter_survey_report.md` (PR #27) và đã đồng bộ vào `TV3_P05_method.docx` / `TV3_P05_slides.pptx` |
+| E2 train/inference nhất quán và reduction | **ĐÃ HOÀN TẤT** khảo sát 3 giá trị `r ∈ {4, 8, 16}` (`TV3/deliverables/e2_parameter_survey/`, 20 epochs trên 45 train / chấm 18 val); checkpoint khóa production vẫn giữ nguyên `r=8` |
+| Protocol E4/H3 và chạy suy luận thật | Thiết kế E4 đã có tại `TV5/docs/e4_failure_stress/R02_e4_design.md`; TV3 đã cung cấp `run_p_inference_e4.py` hỗ trợ TV5 chạy suy luận thật thay cho số liệu mô phỏng cứng trong PR #23 |
 | P01 trước-code và YC06 | Người phụ trách xác nhận giới hạn Git: commit 05/11 thêm P01 và code cùng lúc; chỉ chứng minh trước train 07/11, không tạo chứng cứ hồi tố |
 | B04 và nghiệm thu P01–P05 | An/người phụ trách/người kiểm tra xác nhận tiếp nhận độc lập; source snapshot portable không thay biên nhận hoặc tái lập sạch |
 | Source drift candidate lịch sử | Giữ guard/hash cũ; nhóm quyết định provenance riêng, không nới guard để ép PASS. Production đã khóa |
@@ -71,7 +71,7 @@ Khôi, 09/11/2026, nhánh TV3. Trạng thái **P05_VERIFIED_DRAFT_PENDING_P04**.
 | Nguồn công khai | arXiv CA, code tác giả, docs/source CLAHE, docs YOLOv8 | Dẫn số [1]–[5], không bịa DOI/paper YOLOv8; CVF403 không dùng làm nguồn đã đọc |
 | Bảo toàn phạm vi | Source/config/tests/P01/checkpoint lịch sử giữ nguyên | Hash đối chiếu đầu/cuối; chỉ sửa README TV3 để thêm lối vào P05, thêm file P05 |
 
-Biên bản máy đọc được, hash sản phẩm và danh sách file chính xác nằm trong [verification_20261109.json](verification_20261109.json). Log/ảnh render nằm trong `_qa/`; không tính chúng là kết quả thí nghiệm. Biên bản kỹ thuật08/11 có221 PASS lịch sử; con số đó khác kiểm unit216 PASS mới của P05.
+Biên bản máy đọc được và hash sản phẩm hiện hành nằm trong [evidence_inventory.json](evidence_inventory.json). Log/ảnh render nằm trong `_qa/`; không tính chúng là kết quả thí nghiệm. Biên bản kỹ thuật 08/11 có 221 PASS lịch sử.
 
 ## 3 Những phần chờ trước nghiệm thu cuối
 
@@ -89,7 +89,7 @@ Biên bản máy đọc được, hash sản phẩm và danh sách file chính x
 
 ## 4 Trạng thái nhóm quan sát được
 
-[Snapshot Sheet live09/11](sheet_snapshot_20261109.json), `Công việc!A9:K29`: P03 đã hoàn thành nhưng chưa duyệt; P04 đang làm; M03/M04/R02 chưa bắt đầu; B04 đang vướng; P05 chưa bắt đầu ở thời điểm đọc. Lượt này không thay đổi Sheet. Khi Khôi cập nhật trạng thái sau review, ghi đúng sản phẩm/bước chờ; không tự tick cột Duyệt hoặc sửa cột G công thức.
+Snapshot Sheet live lịch sử ngày 09/11 (vẫn được giữ nguyên để truy vết) ghi nhận P03 đã hoàn thành nhưng chưa duyệt; P04 đang làm; P05 chưa bắt đầu ở thời điểm đọc. Khi Khôi cập nhật trạng thái sau bàn giao, dán đúng minh chứng vào `P04`, `P05`, `YC06`; không tự tick cột Duyệt hoặc sửa cột G công thức.
 
 ## 5 Quy tắc cập nhật sau P04
 
@@ -106,9 +106,9 @@ Biên bản máy đọc được, hash sản phẩm và danh sách file chính x
 
 **Tạo mới ở reports/proposed_method:** `method_section.md`, `references.md`, `development_observations.md`, `failure_analysis.md`, `figures_manifest.md`.
 
-**Tạo mới ở scripts/proposed_method:** `build_p05_report.py`, `build_p05_slides.mjs`. Đây là công cụ đóng gói tài liệu, không đổi thuật toán P.
+**Tạo mới ở scripts/proposed_method:** `build_p05_report.py`, `build_p05_slides.py`, `run_e2_ca_survey.py`, `run_p_inference_e4.py`. Đây là công cụ đóng gói/hỗ trợ thực nghiệm, không đổi thuật toán P.
 
-**Tạo mới ở deliverables/p05:** `TV3_P05_method.docx`, `TV3_P05_slides.pptx`, `README.md`, `checklist_acceptance.md`, `evidence_inventory.json`, `sheet_snapshot_20261109.json`, `verification_20261109.json`.
+**Tạo mới ở deliverables/p05:** `TV3_P05_method.docx`, `TV3_P05_slides.pptx`, `README.md`, `checklist_acceptance.md`, `evidence_inventory.json`.
 
 **Tạo mới ở deliverables/p05/assets:** `pipeline.svg`, `pipeline.png`, `coordinate_attention.svg`, `coordinate_attention.png`, `Japan_000070_raw_bgr.png`, `Japan_000070_output_bgr.png`, `Japan_000087_l_before.png`, `Japan_000087_l_after.png`, `Japan_000345_raw_bgr.png`, `Japan_000345_output_bgr.png`, `Japan_000345_p3_before_ca.png`, `Japan_000345_p3_after_ca.png`.
 

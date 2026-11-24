@@ -93,7 +93,7 @@ Chỉ thêm4file có chức năng riêng, tất cả trong TV3:
 1. [audit_dataset.py](../../scripts/proposed_method/audit_dataset.py): công cụ chỉ đọc, dùng lại được.
 2. [test_dataset_audit.py](../../tests/proposed_method/test_dataset_audit.py):26test, gồm real Development integration.
 3. `TV3/reports/proposed_method/dataset_audit.md`: báo cáo chính này, đồng thời giữ checklist/trình tự để không tạo plan/review document riêng.
-4. [20261104T172603+0700.json](../../results/dataset_audit/20261104T172603+0700.json): kết quả, manifest63ID, danh sách19zero-target, checksum, code version và log kiểm thử. File runtime được Git bỏ qua; giữ kèm khi bàn giao.
+4. `TV3/results/dataset_audit/20261104T172603+0700.json` *(file runtime được Git bỏ qua)*: kết quả, manifest 63 ID, danh sách 19 zero-target, checksum, code version và log kiểm thử; giữ kèm khi bàn giao.
 
 SHA256 JSON: `387211e38d36d8cd7d7f742368617aa2fb350ea71a5927fb3bbd2c0b33b34d70`.
 

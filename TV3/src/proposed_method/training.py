@@ -118,7 +118,7 @@ class PDataset(YOLODataset):
 
 
 class PTrainer(DetectionTrainer):
-    # Dùng trainer Ultralytics nhưng khóa config P riêng; chưa chạy train chính thức ở P02 này.
+    # Dùng trainer Ultralytics nhưng khóa config P riêng cho các lượt huấn luyện Development.
     def __init__(self, *args, p_config=None, **kwargs):
         self.p_config = p_config or PConfig()
         super().__init__(*args, **kwargs)

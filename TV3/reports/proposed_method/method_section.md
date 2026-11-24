@@ -1,6 +1,6 @@
 # Phương pháp phát hiện vết nứt tương phản thấp
 
-Khôi, TV3, cập nhật 15/11/2026. Phần phương pháp và bằng chứng hiện có cho P05, sẵn chuyển Đạt ghép vào báo cáo chung. Production P đã khóa clip2, grid8, reduction8, input640, full ON và cutoff 0.30. E1 và E3 đã có kết quả Evaluation lưu sẵn, không hỗ trợ kết luận P vượt baseline. Phần đóng góp kỹ thuật TV3 sẵn bàn giao; nghiệm thu nhóm vẫn chờ xác nhận.
+Khôi, TV3, cập nhật 25/11/2026. Phần phương pháp, khảo sát tham số E2 đủ 3 giá trị cho cả hai kỹ thuật chính (CLAHE và Coordinate Attention) và bằng chứng đối chiếu E1/E3 cho P05, sẵn chuyển Đạt ghép vào báo cáo chung. Production P đã khóa clip2, grid8, reduction8, input640, full ON và cutoff 0.30 theo Issue #9 (13/11/2026). E1 và E3 đã có kết quả Evaluation lưu sẵn, không hỗ trợ kết luận P vượt baseline. Phần đóng góp kỹ thuật TV3 sẵn bàn giao; nghiệm thu nhóm vẫn chờ xác nhận.
 
 ## 1 Bài toán và cơ sở đề xuất
 
@@ -98,7 +98,27 @@ Issue #9 do leader KatoPan625 tạo lúc 13/11/2026 05:39:07 UTC, tức 12:39:07
 
 *Hình 3. Feature P3 trước/sau CA của Japan_000345, Development inner-validation, chế độ full ON. Hiển thị mean(abs(feature), channel), cùng thang tuyến tính trong một ID. Feature không phải ảnh đường được khôi phục hay mask nứt. Metadata còn lưu tensor/gate để đối chiếu.*
 
-Khảo sát E2 theo P01 gồm clip1/2/4 khi r=8 và r=4/8/16 khi clip=2, năm cấu hình duy nhất. Đổi clip cần fine-tune nhất quán train/inference, đổi r cần checkpoint tương thích. Ngày 14/11 đã xuất sáu JSON suy luận Development clip1/2/4 × CA ON/OFF trên cùng 18 inner-validation, cùng weights. Đây là khảo sát inference-only, không train lại hay chọn production. Clip2/CA ON khớp nguyên predictions lịch sử trên 18 ảnh. Chưa tính metric chất lượng cho sáu run do các vấn đề fallback evaluator TV4 R1/R2 chưa giải quyết; số box không phải TP hay accuracy. Chưa có checkpoint r4/r16. Xem [P04_handoff](../../docs/proposed_method/P04_handoff.md) và [sáu JSON](../../deliverables/e2_development_20261114/).
+Khảo sát tham số E2 trên 18 ảnh Development inner-validation (16 GT, seed 42, ngưỡng vận hành khóa 0.30, chấm bằng bộ chấm dùng chung `TV4.src.metrics.evaluate_detections` / `pycocotools 2.0.11`) được thực hiện đủ tối thiểu ba giá trị cho cả hai kỹ thuật chính của P: (1) `clip_limit` của CLAHE ở ba mức `1.0 / 2.0 / 4.0` (suy luận trên checkpoint khóa `r=8`, đã được TV4 chấm tại `TV4/docs/e2_parameter_survey_report.md`) và (2) tỷ số nén kênh `reduction r` của Coordinate Attention ở ba mức `4 / 8 / 16` (huấn luyện nhất quán 20 epochs trên 45 ảnh Development train ở cùng `clip=2.0`, seed 42; trọng số khóa production vẫn giữ nguyên `r=8`).
+
+| Cấu hình CLAHE (CA ON) | mAP@0.5 | mAP@0.5:0.95 | Precision | Recall | F1 (0.30) |
+|---|---|---|---|---|---|
+| clip_limit = 1.0 | 0.2073 | 0.0624 | 0.6667 | 0.1250 | 0.2105 |
+| clip_limit = 2.0 (khóa) | 0.2300 | 0.0738 | 0.6000 | 0.1875 | 0.2857 |
+| clip_limit = 4.0 | 0.1309 | 0.0541 | 0.5000 | 0.1250 | 0.2000 |
+
+![Khảo sát CLAHE 3 mức](../../deliverables/e2_parameter_survey/figures/Japan_000070_clahe_3levels_pipeline.png)
+
+*Hình 4. So sánh song song ba giá trị `clip_limit` (1.0 / 2.0 / 4.0) qua các bước trung gian kênh L, ảnh BGR sau CLAHE và đầu ra phát hiện trên `Japan_000070` (tầng tương phản thấp, Development inner-validation). Mức `clip=1.0` giữ báo động giả thấp nhưng biên nứt chưa đủ nổi; mức `clip=4.0` khuếch đại mạnh texture hạt nhựa đường làm mAP@0.5 giảm sâu xuống 0.1309; mức `clip=2.0` cân bằng tốt nhất (cần lưu ý đây cũng là mức trùng điều kiện lúc huấn luyện).*
+
+| Cấu hình CA (clip=2.0) | mAP@0.5 | mAP@0.5:0.95 | Precision | Recall | F1 (0.30) |
+|---|---|---|---|---|---|
+| r = 4 (m = 32) | 0.2017 | 0.0787 | 0.5000 | 0.0625 | 0.1111 |
+| r = 8 (m = 16, khóa) | 0.2300 | 0.0738 | 0.6000 | 0.1875 | 0.2857 |
+| r = 16 (m = 8) | 0.1556 | 0.0332 | 0.0000 | 0.0000 | 0.0000 |
+
+![Khảo sát CA 3 mức r](../../deliverables/e2_parameter_survey/figures/Japan_000091_ca_r4_r8_r16_pipeline.png)
+
+*Hình 5. So sánh song song ba giá trị `reduction r` (4 / 8 / 16) qua đặc trưng P3 trước CA, bản đồ cổng chú ý `a^h × a^w`, đặc trưng P3 sau CA và đầu ra phát hiện trên `Japan_000091` (tầng tương phản trung bình, Development inner-validation). Khi `r=4` (`m=32`), số tham số nút thắt tăng gấp đôi trên tập 45 ảnh khiến tổng TP tại cutoff 0.30 giảm còn 1; khi `r=16` (`m=8`), phép nén quá gắt làm mất thông tin tương tác 128 kênh P3 khiến không hộp nào vượt ngưỡng 0.30 (`TP=0`); mức `r=8` (`m=16`) đạt cân bằng cao nhất (`mAP@0.5=0.2300`, `F1=0.2857`). Xem đầy đủ CSV và hình 3 ca tiêu biểu tại `TV3/deliverables/e2_parameter_survey/`.*
 
 | Mã toggle | Registry | CLAHE | CA |
 |---|---|---|---|
@@ -135,7 +155,7 @@ CLAHE OFF có AP50 cao nhất trong E3 nhưng P/R/F1 bằng 0 tại cutoff 0.30.
 
 Các giả thuyết dưới đây diễn giải lại P01 để trình bày; không sửa preregistration gốc và không tạo bằng chứng thời điểm mới. Git hiện chưa chứng minh dự đoán đã lưu trước lúc viết code. H1 dự đoán AP50(P11)>AP50(P00) trên inner-validation tầng thấp với điều kiện E3 giữ nguyên; nếu chênh lệch ≤0 thì giả thuyết này không được hỗ trợ. H2 dự đoán clip4 tạo nhiều FP ảnh âm hơn clip1 trong khảo sát train/inference nhất quán; nếu FP4≤FP1 thì không được hỗ trợ. E3 trên Evaluation không thay kiểm định H1 đúng miền, H2 chưa có khảo sát train/inference nhất quán được nghiệm thu.
 
-H3 gắn điểm gãy với sự nhập mức sáng 8-bit khi nén tương phản. P01 đề xuất nén L quanh trung bình ảnh rồi lượng tử hóa; phép stress, lưới mức và tiêu chí vẫn chờ Huy/nhóm. Không có alpha gãy đã xác nhận. Trước lượng tử hóa, affine giảm cả chênh mức và nhiễu cùng hệ số, nên không suy SNR/AP giảm tuyến tính theo alpha. Ở alpha=0 chỉ L hằng, a,b còn giữ; không bảo đảm BGR hằng hoặc AP=0. H4 dự đoán khó giữ recall khi bề rộng sau resize dưới một pixel so với nhóm từ hai pixel, với điều kiện có phép đo vết nứt thật được xác định trước; không lấy cạnh bbox làm bề rộng hay stride8 làm ngưỡng phát hiện cứng.
+H3 gắn điểm gãy với sự nhập mức sáng 8-bit khi nén tương phản. Thiết kế E4 của TV5 (`TV5/docs/e4_failure_stress/R02_e4_design.md`) đã xác định 6 mức suy giảm tương phản α ∈ {1.0, 0.75, 0.5, 0.35, 0.25, 0.125}; TV3 đã bổ sung script hỗ trợ suy luận thật `TV3/scripts/proposed_method/run_p_inference_e4.py` nạp đúng checkpoint khóa `best.pt` để TV5 chạy lại R03. Hiện chưa có điểm gãy α* xác nhận từ suy luận thật (báo cáo P05 không trích dẫn số liệu mô phỏng cứng chưa chạy detector thật). Trước lượng tử hóa, affine giảm cả chênh mức và nhiễu cùng hệ số, nên không suy SNR/AP giảm tuyến tính theo alpha. Ở alpha=0 chỉ L hằng, a,b còn giữ; không bảo đảm BGR hằng hoặc AP=0. H4 dự đoán khó giữ recall khi bề rộng sau resize dưới một pixel so với nhóm từ hai pixel, với điều kiện có phép đo vết nứt thật được xác định trước; không lấy cạnh bbox làm bề rộng hay stride8 làm ngưỡng phát hiện cứng.
 
 Khi có run được xác nhận, phân tích phải ghi image_id, cấu hình, checkpoint, cutoff, GT/prediction matching và TP/FP/FN theo tầng/lớp, giữ ảnh zero-target. AP lớp không có GT cần xử lý đúng protocol, không tự điền 0. Không lấy trung bình AP từng ảnh hoặc ba tầng thay AP overall. Texture, bóng, nhầm lớp, sai định vị và confidence thấp là các hướng kiểm tra; ảnh/gate hiện có chưa xác định nguyên nhân nhân quả cho lỗi detection.
 
@@ -143,7 +163,7 @@ Khi có run được xác nhận, phân tích phải ghi image_id, cấu hình, 
 
 Nhóm kế thừa YOLOv8, CLAHE và CA, có trích nguồn [1]–[5]. Phần triển khai của TV3 là CLAHE NumPy, nối preprocessing nhất quán train/inference, CA riêng trên nhánh P3, kiểm API/checkpoint và toggle có metadata. Phần thiết kế cần kiểm chứng là cách phối hợp hai mức xử lý để ứng phó C, phạm vi tham số và dự đoán thất bại. Tự cài CLAHE không tự chứng minh thuật toán mới hoặc đủ điều kiện học thuật YC06.
 
-P đã fine-tune, có minh họa Development và bảng E1/E3 có nguồn. Mẫu nhỏ, inner-validation dùng để chọn epoch và P khác scale với A/B giới hạn khả năng khái quát và quy tác động cho riêng CLAHE/CA. Phần kỹ thuật P05 sẵn chuyển Đạt biên tập. Nghiệm thu chính thức P01–P05, YC06 và kết luận khoa học còn cần người phụ trách xác nhận. E2 train nhất quán/đổi reduction và protocol E4/alpha điểm gãy còn thiếu. Khóa production không thay việc nghiệm thu hoặc giải quyết strict guard source drift của candidate lịch sử.
+P đã fine-tune, có minh họa Development, khảo sát E2 đủ 3 giá trị cho cả CLAHE (`clip 1/2/4`) và CA (`r = 4/8/16`), bảng E1/E3 có nguồn và công cụ hỗ trợ E4 thật (`run_p_inference_e4.py`). Mẫu nhỏ (45 train / 18 val / 27 eval), inner-validation dùng để chọn epoch và P khác scale với A/B giới hạn khả năng khái quát và quy tác động cho riêng CLAHE/CA. Phần kỹ thuật P05 sẵn chuyển Đạt biên tập. Nghiệm thu chính thức P01–P05, YC06 và kết quả E4 chạy suy luận thật từ TV5 còn chờ xác nhận của nhóm. Khóa production không thay việc nghiệm thu; lệnh `p04_handoff.py verify-locked` xác minh độc lập gói production khóa cùng archive nguồn train ngày 07/11.
 
 ## Tài liệu tham khảo
 

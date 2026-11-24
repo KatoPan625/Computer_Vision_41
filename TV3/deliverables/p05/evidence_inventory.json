@@ -751,5 +751,22 @@
         "sha256": "4d19952092ae40f35e7bc8bbe22541f18733ba5d937a6634cd78f92ec1731aa0"
       }
     ]
+  },
+  "current_review_20261125": {
+    "date": "2026-11-25",
+    "note": "Synchronized P05 DOCX/PPTX with TV4 E2, added 3-value CA reduction survey (r=4/8/16), portable python-pptx slide builder, E4 inference helper, and verify-locked check.",
+    "files_sha256": {
+      "TV3/deliverables/p05/TV3_P05_method.docx": "c9eaf108832e427e021adf48540dcd13bf040b7e86436c188e8c7623618daba9",
+      "TV3/deliverables/p05/TV3_P05_slides.pptx": "4d0a6f9aae3bbd35925f6671511c3680dd64a92b40f9959e92b32612b7dfb7dd",
+      "TV3/reports/proposed_method/method_section.md": "4445861c89e1b3f5a30cea909c4db2d66242d90273e171fc34459e8101025b70",
+      "TV3/docs/proposed_method/slide_outline.md": "887821ab6b8c0e5a526a611fa19d763585279fd3567171cc17fd1f73ab91677c",
+      "TV3/docs/proposed_method/qna.md": "e7cc6f5b33f8794746fd47d18f6776bad81aa22298d91f1d6eea6366a46db767",
+      "TV3/docs/proposed_method/P04_handoff.md": "a1939364b5df9afad4d54748cb562913b218e78e589c99b6182cc6f2e8a237e4",
+      "TV3/deliverables/e2_parameter_survey/ca_reduction_summary.csv": "bc74d7ef3bca266b31911b601728a60e613dac9347a2212c18959990d38a5d64",
+      "TV3/deliverables/e2_parameter_survey/ca_reduction_survey.json": "3abd342ce14bff98abccb924aab8102eeedc91d86dfcca83a186bd48a02d6f57",
+      "TV3/scripts/proposed_method/run_e2_ca_survey.py": "eecb0b4d3fe7576817eca6be8fe493678e618eabe966d49ab1e560aec5e7b123",
+      "TV3/scripts/proposed_method/run_p_inference_e4.py": "ccee8a82eac0ec9ab71baf18e658f1ea4bb3bffdf7bcb70ee079ca6f3d1c596a",
+      "TV3/scripts/proposed_method/build_p05_slides.py": "6349e70949c19759f4d51ee9a688ed585317ccb7f8b016ad0b8c4a5cc7511078"
+    }
   }
 }
