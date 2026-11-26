@@ -157,7 +157,7 @@ Dưới đây là khảo sát và phân tích chuyên sâu $\ge 3$ công trình 
 
 [5] Q. Hou, D. Zhou, and J. Feng, "Coordinate Attention for Efficient Mobile Network Design," in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2021, pp. 13713–13722, doi: 10.1109/CVPR46437.2021.01350.
 
-[6] R. Fan, M. J. Bocus, Y. Zhu, J. Jiao, L. Wang, F. J. Ma, S. Liu, and M. Liu, "Road Crack Detection Using Deep Convolutional Neural Network and Adaptive Thresholding," in 2019 IEEE Intelligent Vehicles Symposium (IV), Paris, France, 2019, pp. 474–479, doi: 10.1109/IVS.2019.8814000.
+[6] R. Fan, M. J. Bocus, Y. Zhu, J. Jiao, L. Wang, F. Ma, S. Cheng, and M. Liu, "Road Crack Detection Using Deep Convolutional Neural Network and Adaptive Thresholding," in 2019 IEEE Intelligent Vehicles Symposium (IV), Paris, France, 2019, pp. 474–479, doi: 10.1109/IVS.2019.8814000.
 ```
 
 ---
