@@ -768,5 +768,20 @@
       "TV3/scripts/proposed_method/run_p_inference_e4.py": "ccee8a82eac0ec9ab71baf18e658f1ea4bb3bffdf7bcb70ee079ca6f3d1c596a",
       "TV3/scripts/proposed_method/build_p05_slides.py": "6349e70949c19759f4d51ee9a688ed585317ccb7f8b016ad0b8c4a5cc7511078"
     }
+  },
+  "current_review_20261126": {
+    "date": "2026-11-26",
+    "note": "Addressed PR #28 review: documented non-identical training conditions (OpenCV 07/11 for r=8 vs NumPy current for r=4/16) as sensitivity-only, moved HANDOFF.md into TV3/docs/proposed_method/, added relocated hash-tamper unit test.",
+    "files_sha256": {
+      "TV3/deliverables/p05/TV3_P05_method.docx": "b8c36cbfa47e15f43a4543f02100364fb032f73b9e89947e72995727eb92b6be",
+      "TV3/deliverables/p05/TV3_P05_slides.pptx": "ed124696bbc47babd3f09ed40f85a9b44502c5fe185458033105e06f879a2da9",
+      "TV3/reports/proposed_method/method_section.md": "8e9b7ba958e739d618a86955c29d50324f58ec5c2a8a965e3f6921add9426485",
+      "TV3/docs/proposed_method/slide_outline.md": "ed163ad540fe2aad8a208bba06e939b16be60cbd5c9dd011aa964ef8f0dccb3e",
+      "TV3/docs/proposed_method/qna.md": "0abe9a1f7955be5fa4f436f9d3b3f7412398a912e2634b6c02cfe16d8320da64",
+      "TV3/docs/proposed_method/P04_handoff.md": "dda9dface76d378a0efa4241779c666fcaab8dd4fa0d5392adb21692d2048fae",
+      "TV3/docs/proposed_method/HANDOFF.md": "0ba614fcefb260d6165d1e95efc05a5c5b7dfd7735d61a27236191fdd8a77f61",
+      "TV3/deliverables/e2_parameter_survey/ca_reduction_summary.csv": "bc74d7ef3bca266b31911b601728a60e613dac9347a2212c18959990d38a5d64",
+      "TV3/deliverables/e2_parameter_survey/ca_reduction_survey.json": "a13dc0852771bd778e739661a5fbc2193186ec87fe1c2ac38bed28693529435c"
+    }
   }
 }

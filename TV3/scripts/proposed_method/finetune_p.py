@@ -131,6 +131,8 @@ def verify_data(data_dir):
             raise ValueError('Mixed source roots in Development provenance')
         source_hashes[str(TV3 / 'Du_lieu_thu_nghiem/Chia_tap_du_lieu/Development' / relative)] = expected
     samples, audit = inspect_development(TV3 / 'Du_lieu_thu_nghiem', split_path, audit_path)
+    # Khi chuyển máy/đổi đường dẫn checkout rồi chạy lại prepare_p_data.py với audit lịch sử,
+    # manifest mới ghi current_root thay vì recorded_root cũ; vẫn bắt buộc khớp toàn bộ SHA256 nguồn.
     allowed_roots = {audit['source_binding']['recorded_root'], audit['source_binding']['current_root']}
     if (str(recorded_dev.parents[1]) not in allowed_roots
             or audit['source_sha256'] != source_hashes):

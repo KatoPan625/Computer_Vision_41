@@ -1,6 +1,6 @@
-"""Xuất bộ slide thuyết trình P05 (TV3) bằng python-pptx chuẩn, không phụ thuộc cache Codex.
+"""Xuất bộ slide thuyết trình P05 (TV3) bằng python-pptx chuẩn.
 
-Đọc ảnh trung gian trong TV3/deliverables/p05/assets/ và kết quả khảo sát E2 (3 mức CLAHE + 3 mức CA)
+Đọc ảnh trung gian trong TV3/deliverables/p05/assets/ và kết quả khảo sát độ nhạy E2 (3 mức CLAHE + 3 mức CA)
 trong TV3/deliverables/e2_parameter_survey/ nếu đã tạo; không chạy model hay đọc Evaluation.
 """
 
@@ -173,7 +173,7 @@ def build_slides(output: Path = DEFAULT_OUTPUT) -> dict:
     _add_notes(s4, 'Đường PAN node 15→16 giữ nguyên để P4/P5 không bị nhiễu khi khởi tạo CA. Bắt buộc nạp bằng load_checkpoint của TV3.')
 
     # Slide 5: Khảo sát E2 - Kỹ thuật 1: CLAHE 3 giá trị (1.0 / 2.0 / 4.0)
-    s5 = _new_slide(prs, 'Khảo sát E2 (1/2): Tham số CLAHE clip_limit ∈ {1.0, 2.0, 4.0}', 5, 'Đánh giá trên 18 ảnh Development inner-validation (16 GT, cutoff 0.30, bộ chấm TV4 pycocotools)')
+    s5 = _new_slide(prs, 'Khảo sát độ nhạy E2 (1/2): CLAHE clip_limit ∈ {1.0, 2.0, 4.0}', 5, 'Đánh giá trên 18 ảnh Development inner-validation (16 GT, cutoff 0.30, bộ chấm TV4 pycocotools)')
     clahe_rows = [
         ['clip_limit (CA ON)', 'mAP@0.5', 'mAP50-95', 'F1 (.30)', 'TP/FP/FN'],
         ['clip = 1.0', '0.2073', '0.0624', '0.2105', '2 / 1 / 14'],
@@ -183,10 +183,10 @@ def build_slides(output: Path = DEFAULT_OUTPUT) -> dict:
     _add_table(s5, clahe_rows, 0.55, 1.65, [2.05, 1.05, 1.1, 1.0, 1.25], 2.2, font_size=12)
     _add_text(
         s5,
-        'Nhận xét cơ chế lý thuyết:\n'
+        'Nhận xét độ nhạy & cơ chế lý thuyết:\n'
         '• clip = 1.0: Cắt histogram chặt → giữ FP ảnh âm = 0 nhưng biên nứt tầng trung bình chưa đủ nổi.\n'
-        '• clip = 2.0: Cân bằng tốt nhất (trùng điều kiện train).\n'
-        '• clip = 4.0: Khuếch đại mạnh texture hạt nhựa đường, làm tụt mAP50 xuống 0.1309 (D10 giảm sâu).',
+        '• clip = 2.0 (khóa): Trùng điều kiện lúc huấn luyện; không suy ra tối ưu toàn cục.\n'
+        '• clip = 4.0: Khuếch đại mạnh texture hạt nhựa đường, mAP50 giảm còn 0.1309.',
         0.55, 4.05, 6.45, 2.7, size=14,
     )
     clahe_fig = E2_DIR / 'figures/Japan_000070_clahe_3levels_pipeline.png'
@@ -197,23 +197,24 @@ def build_slides(output: Path = DEFAULT_OUTPUT) -> dict:
     _add_notes(s5, 'Số liệu khớp 100% báo cáo E2 của TV4 (TV4/docs/e2_parameter_survey_report.md). Lưu ý giới hạn inference-only train-test mismatch tại clip 1.0 và 4.0.')
 
     # Slide 6: Khảo sát E2 - Kỹ thuật 2: Coordinate Attention r ∈ {4, 8, 16}
-    s6 = _new_slide(prs, 'Khảo sát E2 (2/2): Tham số CA reduction r ∈ {4, 8, 16}', 6, 'Huấn luyện nhất quán trên 45 ảnh train / chấm trên 18 ảnh val (clip=2.0, seed=42, 20 epochs)')
+    s6 = _new_slide(prs, 'Khảo sát độ nhạy E2 (2/2): CA reduction r ∈ {4, 8, 16}', 6, '18 ảnh Dev val (cutoff 0.30). Lưu ý: r=8 dùng best.pt 07/11 (OpenCV CLAHE), r=4/16 train mới (NumPy CLAHE)')
     ca_rows = _load_ca_summary_rows()
     _add_table(s6, ca_rows, 0.55, 1.65, [2.15, 1.05, 1.1, 1.0, 1.25], 2.2, font_size=12)
     _add_text(
         s6,
-        'Nhận xét cơ chế lý thuyết:\n'
-        '• r = 4 (m = 32): Nút thắt rộng nhất, nhiều tham số nhất nhưng dễ quá khớp trên tập 45 ảnh.\n'
-        '• r = 8 (m = 16, khóa): Cân bằng giữa khả năng biểu diễn hai trục H/W và độ ổn định.\n'
-        '• r = 16 (m = 8): Nén kênh mạnh nhất, giảm dung lượng biểu diễn tương tác giữa 128 kênh P3.',
-        0.55, 4.05, 6.55, 2.7, size=14,
+        'Nhận xét độ nhạy & giới hạn so sánh:\n'
+        '• r = 4 (m = 32): Nút thắt rộng, nhiều tham số trên tập 45 ảnh (TP = 1 tại cutoff 0.30).\n'
+        '• r = 8 (m = 16, khóa): Tái sử dụng best.pt 07/11 (OpenCV CLAHE).\n'
+        '• r = 16 (m = 8): Nén mạnh 128 kênh P3 → điểm tin cậy giảm (TP = 0 tại 0.30).\n'
+        '• Chênh lệch lẫn ảnh hưởng CLAHE/môi trường train → chỉ mô tả độ nhạy, không kết luận r=8 tốt nhất.',
+        0.55, 4.0, 6.55, 2.85, size=13,
     )
     ca_fig = E2_DIR / 'figures/Japan_000091_ca_r4_r8_r16_pipeline.png'
     if ca_fig.is_file():
         _add_picture_fit(s6, ca_fig, 7.2, 1.55, 5.65, 5.3)
     else:
         _add_picture_fit(s6, ASSET_DIR / 'Japan_000345_p3_after_ca.png', 7.3, 1.8, 5.2, 4.5)
-    _add_notes(s6, 'Khảo sát bổ sung 3 giá trị r ∈ {4, 8, 16} đáp ứng yêu cầu trang 8 đề bài cho kỹ thuật CA. Checkpoint khóa chính thức vẫn giữ nguyên r=8 (SHA256 972fb4ac...).')
+    _add_notes(s6, 'Khảo sát bổ sung 3 giá trị r ∈ {4, 8, 16} chỉ dùng mô tả độ nhạy vì r=8 dùng checkpoint khóa 07/11 (OpenCV CLAHE theo P_LOCK.md) còn r=4/16 train bằng NumPy CLAHE trên môi trường hiện tại. Không kết luận r=8 tối ưu.')
 
     # Slide 7: Kết quả E1 và E3 trên Evaluation
     s7 = _new_slide(prs, 'Kết quả đối chứng E1 và Ablation E3 trên Evaluation', 7, '27 ảnh Evaluation (42 GT), bộ chấm pycocotools 2.0.11; P không dẫn đầu E1')
@@ -267,7 +268,7 @@ def build_slides(output: Path = DEFAULT_OUTPUT) -> dict:
         0.55, 4.5, 12.1, 1.5, size=15, color=C_MUTED,
     )
     _add_text(s8, 'Gói P05 & E2 của TV3 đã đồng bộ 100% với main và sẵn sàng ghép báo cáo chung.', 0.55, 6.2, 12.1, 0.5, size=17, color=C_TEAL, bold=True)
-    _add_notes(s8, 'Script dựng slide hoàn toàn bằng python-pptx chuẩn (TV3/scripts/proposed_method/build_p05_slides.py), không phụ thuộc môi trường Codex.')
+    _add_notes(s8, 'Script dựng slide bằng python-pptx chuẩn (TV3/scripts/proposed_method/build_p05_slides.py).')
 
     output.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(output))

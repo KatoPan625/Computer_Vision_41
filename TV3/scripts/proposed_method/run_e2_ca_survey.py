@@ -379,7 +379,13 @@ def run_ca_reduction_survey(
         'experiment': 'e2_ca_reduction_3value_survey',
         'created_at': datetime.now(ZoneInfo('Asia/Ho_Chi_Minh')).isoformat(),
         'split': 'Development inner-validation (18 images, 16 GT, seed=42)',
-        'note': 'Supplementary 3-value CA reduction survey (r=4, 8, 16) on Development; locked production P remains r=8 (SHA256 972fb4ac...).',
+        'note': (
+            'Supplementary 3-value CA reduction sensitivity survey (r=4, 8, 16) on 18 Development inner-val images. '
+            'Limitation: r=8 reuses the locked production checkpoint best.pt (trained 07/11/2026 with OpenCV CLAHE per P_LOCK.md), '
+            'whereas r=4 and r=16 were trained in run_e2_ca_survey.py with the current NumPy CLAHE pipeline and environment. '
+            'Differences across r=4/8/16 may therefore reflect both reduction r and CLAHE/runtime differences; '
+            'interpret as sensitivity analysis only, not proof that r=8 is optimal.'
+        ),
         'cutoff': LOCKED_CUTOFF,
         'clip_limit': 2.0,
         'train_summaries': train_summaries,

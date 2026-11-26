@@ -378,6 +378,19 @@ def test_verify_freshly_prepared_derived_on_relocated_checkout(runner, relocated
     assert len(samples) == 63
 
 
+def test_verify_freshly_prepared_derived_on_relocated_checkout_rejects_tampered_source_hash(runner, relocated_data):
+    """Even when current_root is allowed on a relocated checkout, any source hash mismatch must still fail."""
+    from TV3.scripts.proposed_method.prepare_p_data import prepare_dataset
+    _, tv3, _, _, audit_path, split_path = relocated_data
+    fresh = tv3 / 'derived/fresh_local_tampered'
+    prepare_dataset(tv3 / 'Du_lieu_thu_nghiem', split_path, audit_path, fresh, verify=True, imgsz=64)
+    manifest = json.loads((fresh / 'manifest.json').read_text(encoding='utf-8'))
+    first_source = Path(manifest['samples'][0]['image_path'])
+    first_source.write_bytes(first_source.read_bytes() + b'tampered')
+    with pytest.raises(ValueError):
+        runner.verify_data(fresh)
+
+
 def test_wrong_pretrained_hash_is_rejected_before_load(runner):
     from TV3.src.proposed_method.detector import PModel
     from TV3.src.proposed_method.preprocessing import PConfig

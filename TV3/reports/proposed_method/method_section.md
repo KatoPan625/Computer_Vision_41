@@ -98,7 +98,7 @@ Issue #9 do leader KatoPan625 tạo lúc 13/11/2026 05:39:07 UTC, tức 12:39:07
 
 *Hình 3. Feature P3 trước/sau CA của Japan_000345, Development inner-validation, chế độ full ON. Hiển thị mean(abs(feature), channel), cùng thang tuyến tính trong một ID. Feature không phải ảnh đường được khôi phục hay mask nứt. Metadata còn lưu tensor/gate để đối chiếu.*
 
-Khảo sát tham số E2 trên 18 ảnh Development inner-validation (16 GT, seed 42, ngưỡng vận hành khóa 0.30, chấm bằng bộ chấm dùng chung `TV4.src.metrics.evaluate_detections` / `pycocotools 2.0.11`) được thực hiện đủ tối thiểu ba giá trị cho cả hai kỹ thuật chính của P: (1) `clip_limit` của CLAHE ở ba mức `1.0 / 2.0 / 4.0` (suy luận trên checkpoint khóa `r=8`, đã được TV4 chấm tại `TV4/docs/e2_parameter_survey_report.md`) và (2) tỷ số nén kênh `reduction r` của Coordinate Attention ở ba mức `4 / 8 / 16` (huấn luyện nhất quán 20 epochs trên 45 ảnh Development train ở cùng `clip=2.0`, seed 42; trọng số khóa production vẫn giữ nguyên `r=8`).
+Khảo sát độ nhạy tham số E2 trên 18 ảnh Development inner-validation (16 GT, seed 42, ngưỡng vận hành khóa 0.30, chấm bằng bộ chấm dùng chung `TV4.src.metrics.evaluate_detections` / `pycocotools 2.0.11`) được thực hiện với ba giá trị cho mỗi kỹ thuật chính của P: (1) `clip_limit` của CLAHE ở ba mức `1.0 / 2.0 / 4.0` (suy luận inference-only trên checkpoint khóa `r=8`, đã được TV4 chấm tại `TV4/docs/e2_parameter_survey_report.md`) và (2) tỷ số nén kênh `reduction r` của Coordinate Attention ở ba mức `4 / 8 / 16` (`clip=2.0`, 20 epochs trên 45 ảnh Development train; trọng số khóa production vẫn giữ nguyên `r=8`). **Giới hạn điều kiện huấn luyện cần lưu ý:** mức `r=8` tái sử dụng checkpoint khóa `best.pt` (train ngày 07/11/2026 bằng OpenCV CLAHE theo `P_LOCK.md`), trong khi `r=4` và `r=16` được huấn luyện bổ sung trong `run_e2_ca_survey.py` bằng pipeline NumPy CLAHE hiện tại trên môi trường hiện tại; do đó chênh lệch giữa ba mức `r=4/8/16` có thể lẫn cả ảnh hưởng của pipeline CLAHE và môi trường train chứ không chỉ riêng `r`, nên bảng dưới đây chỉ dùng để mô tả độ nhạy trên 18 ảnh Development, không dùng để kết luận `r=8` là tốt nhất hay tối ưu.
 
 | Cấu hình CLAHE (CA ON) | mAP@0.5 | mAP@0.5:0.95 | Precision | Recall | F1 (0.30) |
 |---|---|---|---|---|---|
@@ -108,7 +108,7 @@ Khảo sát tham số E2 trên 18 ảnh Development inner-validation (16 GT, see
 
 ![Khảo sát CLAHE 3 mức](../../deliverables/e2_parameter_survey/figures/Japan_000070_clahe_3levels_pipeline.png)
 
-*Hình 4. So sánh song song ba giá trị `clip_limit` (1.0 / 2.0 / 4.0) qua các bước trung gian kênh L, ảnh BGR sau CLAHE và đầu ra phát hiện trên `Japan_000070` (tầng tương phản thấp, Development inner-validation). Mức `clip=1.0` giữ báo động giả thấp nhưng biên nứt chưa đủ nổi; mức `clip=4.0` khuếch đại mạnh texture hạt nhựa đường làm mAP@0.5 giảm sâu xuống 0.1309; mức `clip=2.0` cân bằng tốt nhất (cần lưu ý đây cũng là mức trùng điều kiện lúc huấn luyện).*
+*Hình 4. So sánh độ nhạy ba giá trị `clip_limit` (1.0 / 2.0 / 4.0) qua các bước trung gian kênh L, ảnh BGR sau CLAHE và đầu ra phát hiện trên `Japan_000070` (tầng tương phản thấp, Development inner-validation). Mức `clip=1.0` giữ báo động giả thấp nhưng biên nứt chưa đủ nổi; mức `clip=4.0` khuếch đại mạnh texture hạt nhựa đường làm mAP@0.5 giảm sâu xuống 0.1309; mức `clip=2.0` đạt chỉ số cao hơn trong ba mức khảo sát nhưng trùng điều kiện lúc huấn luyện nên chỉ mang ý nghĩa phân tích độ nhạy.*
 
 | Cấu hình CA (clip=2.0) | mAP@0.5 | mAP@0.5:0.95 | Precision | Recall | F1 (0.30) |
 |---|---|---|---|---|---|
@@ -118,7 +118,7 @@ Khảo sát tham số E2 trên 18 ảnh Development inner-validation (16 GT, see
 
 ![Khảo sát CA 3 mức r](../../deliverables/e2_parameter_survey/figures/Japan_000091_ca_r4_r8_r16_pipeline.png)
 
-*Hình 5. So sánh song song ba giá trị `reduction r` (4 / 8 / 16) qua đặc trưng P3 trước CA, bản đồ cổng chú ý `a^h × a^w`, đặc trưng P3 sau CA và đầu ra phát hiện trên `Japan_000091` (tầng tương phản trung bình, Development inner-validation). Khi `r=4` (`m=32`), số tham số nút thắt tăng gấp đôi trên tập 45 ảnh khiến tổng TP tại cutoff 0.30 giảm còn 1; khi `r=16` (`m=8`), phép nén quá gắt làm mất thông tin tương tác 128 kênh P3 khiến không hộp nào vượt ngưỡng 0.30 (`TP=0`); mức `r=8` (`m=16`) đạt cân bằng cao nhất (`mAP@0.5=0.2300`, `F1=0.2857`). Xem đầy đủ CSV và hình 3 ca tiêu biểu tại `TV3/deliverables/e2_parameter_survey/`.*
+*Hình 5. So sánh độ nhạy ba giá trị `reduction r` (4 / 8 / 16) qua đặc trưng P3 trước CA, bản đồ cổng chú ý `a^h × a^w`, đặc trưng P3 sau CA và đầu ra phát hiện trên `Japan_000091` (tầng tương phản trung bình, Development inner-validation). Khi `r=4` (`m=32`), số tham số nút thắt tăng gấp đôi trên tập 45 ảnh và tổng TP tại cutoff 0.30 là 1; khi `r=16` (`m=8`), phép nén quá gắt làm giảm dung lượng tương tác 128 kênh P3 khiến không hộp nào vượt ngưỡng 0.30 (`TP=0`); mức `r=8` (`m=16`, checkpoint khóa 07/11) ghi nhận `mAP@0.5=0.2300`, `F1=0.2857`. Vì `r=8` train bằng OpenCV CLAHE còn `r=4/16` train bằng NumPy CLAHE trên môi trường mới, bảng này chỉ mô tả độ nhạy và không kết luận `r=8` tốt nhất. Xem đầy đủ CSV và hình 3 ca tiêu biểu tại `TV3/deliverables/e2_parameter_survey/`.*
 
 | Mã toggle | Registry | CLAHE | CA |
 |---|---|---|---|

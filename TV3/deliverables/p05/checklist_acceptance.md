@@ -15,7 +15,7 @@ Bản sửa ngày khóa 15/11 đã xuất lại DOCX tám trang/PPTX sáu slide 
 | DOCX/PPTX chỉnh sửa được và nhất quán với Markdown | Kiểm tại mục Office hiện hành | Hai sản phẩm Office, builders, render/QA hiện hành trong inventory; kiểm 09/11 bên dưới chỉ là lịch sử |
 | Nguồn tham khảo kiểm chứng được | ĐẠT trong phạm vi phương pháp | Năm nguồn sơ cấp [1]–[5] đã kiểm 09/11; không tự hoàn thành yêu cầu ≥3 related works của TV5 |
 | Q&A/phân tích lỗi và giới hạn H1–H4 | ĐẠT trong phạm vi biên soạn | Không dựng matching, alpha gãy hoặc chứng cứ trước-code; chưa thay Q03 hay nghiệm thu H3/E4 |
-| Nghiệm thu chính thức P05 | CHỜ XÁC NHẬN | Phần kỹ thuật đã cập nhật 25/11 (DOCX/PPTX mới, đủ E2 3 mức CLAHE & CA); chờ Khôi dán minh chứng lên Google Sheets và nhóm trưởng tích `Duyệt` |
+| Nghiệm thu chính thức P05 | CHỜ XÁC NHẬN | Phần kỹ thuật đã cập nhật 26/11 (DOCX/PPTX mới, khảo sát độ nhạy E2 3 mức CLAHE & CA kèm giới hạn điều kiện huấn luyện); theo dõi review/nghiệm thu qua PR #28 và Issues nhóm |
 
 ### Kiểm Office và tài liệu ngày 14/11
 
@@ -28,7 +28,7 @@ Kiểm Markdown ngày 14/11: **108 link cục bộ hợp lệ, 0 link thiếu** 
 | Phần còn thiếu | Chủ nhiệm / điều kiện xác nhận |
 |---|---|
 | Metric sáu run E2 Development | **ĐÃ HOÀN TẤT** tại `TV4/docs/e2_parameter_survey_report.md` (PR #27) và đã đồng bộ vào `TV3_P05_method.docx` / `TV3_P05_slides.pptx` |
-| E2 train/inference nhất quán và reduction | **ĐÃ HOÀN TẤT** khảo sát 3 giá trị `r ∈ {4, 8, 16}` (`TV3/deliverables/e2_parameter_survey/`, 20 epochs trên 45 train / chấm 18 val); checkpoint khóa production vẫn giữ nguyên `r=8` |
+| E2 khảo sát độ nhạy reduction CA (`r ∈ {4, 8, 16}`) | **ĐÃ BỔ SUNG** khảo sát độ nhạy 3 giá trị `r ∈ {4, 8, 16}` (`TV3/deliverables/e2_parameter_survey/`, 20 epochs trên 45 train / chấm 18 val); **giới hạn:** `r=8` tái sử dụng `best.pt` khóa 07/11 (OpenCV CLAHE theo `P_LOCK.md`) còn `r=4/16` train bằng NumPy CLAHE hiện tại nên chỉ mô tả độ nhạy, không kết luận `r=8` tốt nhất |
 | Protocol E4/H3 và chạy suy luận thật | Thiết kế E4 đã có tại `TV5/docs/e4_failure_stress/R02_e4_design.md`; TV3 đã cung cấp `run_p_inference_e4.py` hỗ trợ TV5 chạy suy luận thật thay cho số liệu mô phỏng cứng trong PR #23 |
 | P01 trước-code và YC06 | Người phụ trách xác nhận giới hạn Git: commit 05/11 thêm P01 và code cùng lúc; chỉ chứng minh trước train 07/11, không tạo chứng cứ hồi tố |
 | B04 và nghiệm thu P01–P05 | An/người phụ trách/người kiểm tra xác nhận tiếp nhận độc lập; source snapshot portable không thay biên nhận hoặc tái lập sạch |

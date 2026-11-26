@@ -1,6 +1,6 @@
 # Nội dung trình bày P05
 
-Khôi, TV3, cập nhật 25/11/2026. **Tám slide tổng cộng**, khổ 16:9, xuất trực tiếp bằng script Python chuẩn [build_p05_slides.py](../../scripts/proposed_method/build_p05_slides.py) (`python-pptx`, không phụ thuộc cache Codex). Đã bổ sung Slide 5 & Slide 6 trình bày đầy đủ khảo sát E2 (3 mức `clip_limit` 1.0/2.0/4.0 của CLAHE và 3 mức `reduction r` 4/8/16 của Coordinate Attention kèm ảnh trung gian từng bước). Production P giữ nguyên khóa theo [P_LOCK](P_LOCK.md), cutoff 0.30; ngày khóa **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184). **Khóa sau E1, không chọn lại theo Evaluation.** Nguồn số [1]–[5] theo `TV3/reports/proposed_method/references.md`.
+Khôi, TV3, cập nhật 26/11/2026. **Tám slide tổng cộng**, khổ 16:9, xuất trực tiếp bằng script Python chuẩn [build_p05_slides.py](../../scripts/proposed_method/build_p05_slides.py) (`python-pptx`). Đã bổ sung Slide 5 & Slide 6 trình bày khảo sát độ nhạy E2 (3 mức `clip_limit` 1.0/2.0/4.0 của CLAHE và 3 mức `reduction r` 4/8/16 của Coordinate Attention kèm ảnh trung gian từng bước và giới hạn điều kiện huấn luyện). Production P giữ nguyên khóa theo [P_LOCK](P_LOCK.md), cutoff 0.30; ngày khóa **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184). **Khóa sau E1, không chọn lại theo Evaluation.** Nguồn số [1]–[5] theo `TV3/reports/proposed_method/references.md`.
 
 ## Slide 1 Bài toán và phương pháp P
 
@@ -67,9 +67,9 @@ Khôi, TV3, cập nhật 25/11/2026. **Tám slide tổng cộng**, khổ 16:9, x
 
 **Hình:** [Japan_000070_clahe_3levels_pipeline.png](../../deliverables/e2_parameter_survey/figures/Japan_000070_clahe_3levels_pipeline.png).
 
-## Slide 6 Khảo sát E2 (2/2): Tham số CA `reduction r ∈ {4, 8, 16}`
+## Slide 6 Khảo sát độ nhạy E2 (2/2): Tham số CA `reduction r ∈ {4, 8, 16}`
 
-**Thông điệp:** Huấn luyện nhất quán 20 epochs trên 45 ảnh train (`clip=2.0`, `seed=42`) cho đủ 3 mức `r = 4 / 8 / 16`, chấm trên 18 ảnh val ở cutoff 0.30.
+**Thông điệp:** So sánh độ nhạy 3 mức `r = 4 / 8 / 16` trên 18 ảnh Dev val ở cutoff 0.30 (`clip=2.0`, 20 epochs trên 45 ảnh train). **Giới hạn:** `r = 8` tái sử dụng `best.pt` khóa 07/11 (OpenCV CLAHE theo `P_LOCK.md`), còn `r = 4 / 16` train bổ sung bằng NumPy CLAHE hiện tại; chỉ mô tả độ nhạy, không kết luận `r = 8` tối ưu.
 
 | r (bottleneck m) | mAP@0.5 | mAP50-95 | F1 (.30) | TP/FP/FN |
 |---|---:|---:|---:|---|
@@ -109,7 +109,7 @@ Khôi, TV3, cập nhật 25/11/2026. **Tám slide tổng cộng**, khổ 16:9, x
 
 - Production **clip2 / grid8 / r8 / input640 / Full ON / cutoff 0.30**. Checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`.
 - **Khóa sau E1, không chọn lại theo Evaluation.** Ngày khóa: **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184).
-- E2 đã có đủ 3 giá trị cho cả CLAHE (`clip 1.0/2.0/4.0`, TV4 đã chấm) và CA (`r = 4/8/16`, TV3 bổ sung huấn luyện nhất quán trên Development) kèm hình trung gian từng bước. E4 đã có thiết kế `R02` của TV5 và script hỗ trợ suy luận thật `run_p_inference_e4.py` (không trích dẫn số liệu mô phỏng cứng từ PR #23).
+- E2 đã có khảo sát độ nhạy 3 giá trị cho cả CLAHE (`clip 1.0/2.0/4.0`, TV4 đã chấm) và CA (`r = 4/8/16`, TV3 bổ sung trên Development; lưu ý `r=8` dùng `best.pt` 07/11 OpenCV CLAHE còn `r=4/16` train bằng NumPy CLAHE hiện tại nên chỉ mô tả độ nhạy, không kết luận `r=8` tốt nhất). E4 đã có thiết kế `R02` của TV5 và script hỗ trợ suy luận thật `run_p_inference_e4.py` (không trích dẫn số liệu mô phỏng cứng từ PR #23).
 - Gói P05 & E2 của TV3 đã đồng bộ 100% với `main`, sẵn sàng bàn giao ghép báo cáo chung.
 
 **Lời trình bày:** TV3 tự triển khai CLAHE NumPy, tích hợp trước resize, CA riêng nhánh P3 và toggle có truy vết. CLAHE/CA/YOLOv8 là kỹ thuật kế thừa; không tự tuyên bố đạt YC06. P01 chưa chứng minh lưu dự đoán trước viết code; Git chỉ chứng minh trước training 07/11. P01/P02/P03 trên Sheet đã hoàn thành nhưng vẫn Duyệt=false; P04 đang làm. Q&A chưa là Q03 đã diễn tập. Native Windows 315 passed, 0 failed/skipped/warnings chỉ áp dụng commit `63a382d8032e40a712004cad1807a012f4a72cc2`, run `43591100828`, job `132435801271`; chưa kiểm cập nhật P05 hiện tại.
