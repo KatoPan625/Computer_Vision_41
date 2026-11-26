@@ -29,7 +29,7 @@ Kiểm Markdown ngày 14/11: **108 link cục bộ hợp lệ, 0 link thiếu** 
 |---|---|
 | Metric sáu run E2 Development | **ĐÃ HOÀN TẤT** tại `TV4/docs/e2_parameter_survey_report.md` (PR #27) và đã đồng bộ vào `TV3_P05_method.docx` / `TV3_P05_slides.pptx` |
 | E2 khảo sát độ nhạy reduction CA (`r ∈ {4, 8, 16}`) | **ĐÃ BỔ SUNG** khảo sát độ nhạy 3 giá trị `r ∈ {4, 8, 16}` (`TV3/deliverables/e2_parameter_survey/`, 20 epochs trên 45 train / chấm 18 val); **giới hạn:** `r=8` tái sử dụng `best.pt` khóa 07/11 (OpenCV CLAHE theo `P_LOCK.md`) còn `r=4/16` train bằng NumPy CLAHE hiện tại nên chỉ mô tả độ nhạy, không kết luận `r=8` tốt nhất |
-| Protocol E4/H3 và chạy suy luận thật | Thiết kế E4 đã có tại `TV5/docs/e4_failure_stress/R02_e4_design.md`; TV3 đã cung cấp `run_p_inference_e4.py` hỗ trợ TV5 chạy suy luận thật thay cho số liệu mô phỏng cứng trong PR #23 |
+| Protocol E4/H3 và kết quả thực đo | **ĐÃ HOÀN TẤT** trên `main` (`TV5/docs/e4_failure_stress/R02_e4_design.md`, `TV5/reports/e4_failure_stress/R03_e4_report.md`, 6 mức `α ∈ {1.0, 0.75, 0.5, 0.25, 0.125, 0.0}`): P gãy cùng mức `α* = 0.25` với tuyến A; giả thuyết đẩy điểm gãy xuống thấp hơn A không được ủng hộ |
 | P01 trước-code và YC06 | Người phụ trách xác nhận giới hạn Git: commit 05/11 thêm P01 và code cùng lúc; chỉ chứng minh trước train 07/11, không tạo chứng cứ hồi tố |
 | B04 và nghiệm thu P01–P05 | An/người phụ trách/người kiểm tra xác nhận tiếp nhận độc lập; source snapshot portable không thay biên nhận hoặc tái lập sạch |
 | Source drift candidate lịch sử | Giữ guard/hash cũ; nhóm quyết định provenance riêng, không nới guard để ép PASS. Production đã khóa |

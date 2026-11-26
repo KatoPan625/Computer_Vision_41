@@ -153,10 +153,20 @@ def test_historical_training_cannot_create_candidate_for_changed_core_source(sup
     external = json.loads((ROOT / 'TV3/configs/p04_integration_contract.json').read_text(encoding='utf-8'))
     assert external['m04']['p_confidence'] == 0.30
     assert external['m04']['selected_variant'] == 'full'
-    assert external['e4']['protocol_reference'] is not None
+    assert external['e4']['protocol_reference'] == 'TV5/docs/e4_failure_stress/R02_e4_design.md'
+    assert external['e4']['result_reference'] == 'TV5/reports/e4_failure_stress/R03_e4_report.md'
+    assert external['e4']['levels'] == [1.0, 0.75, 0.5, 0.25, 0.125, 0.0]
     with pytest.raises(ValueError, match='Trained core source changed:'):
         support.create_candidate(TRAINING, ARCHIVE, output)
     assert not output.exists()
+
+
+def test_p04_integration_contract_matches_r02_and_r03_e4_levels():
+    """Unit check ensuring p04_integration_contract.json matches R02/R03 E4 levels."""
+    external = json.loads((ROOT / 'TV3/configs/p04_integration_contract.json').read_text(encoding='utf-8'))
+    assert external['m04']['p_confidence'] == 0.30
+    assert external['e4']['levels'] == [1.0, 0.75, 0.5, 0.25, 0.125, 0.0]
+    assert external['e4']['result_reference'] == 'TV5/reports/e4_failure_stress/R03_e4_report.md'
 
 
 @pytest.mark.integration

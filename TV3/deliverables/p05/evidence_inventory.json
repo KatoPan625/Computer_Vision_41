@@ -783,5 +783,18 @@
       "TV3/deliverables/e2_parameter_survey/ca_reduction_summary.csv": "bc74d7ef3bca266b31911b601728a60e613dac9347a2212c18959990d38a5d64",
       "TV3/deliverables/e2_parameter_survey/ca_reduction_survey.json": "a13dc0852771bd778e739661a5fbc2193186ec87fe1c2ac38bed28693529435c"
     }
+  },
+  "current_review_20261126_e4_sync": {
+    "date": "2026-11-26",
+    "note": "Aligned E4 levels to [1.0, 0.75, 0.5, 0.25, 0.125, 0.0] per Issue #9 (#7194945640) and synced TV3 docs/DOCX/PPTX with merged real E4 results (alpha*=0.25 for P and A).",
+    "files_sha256": {
+      "TV3/configs/p04_integration_contract.json": "2806c1a1d5145aca8f63421dbe1981b3b7f6ae1e68347d5ee582472a126ec233",
+      "TV3/deliverables/p05/TV3_P05_method.docx": "bf335fb4fa16cfbb1263d9438ffefa774e7445828e4a11c3a7999f6d1518089c",
+      "TV3/deliverables/p05/TV3_P05_slides.pptx": "f40a82808ba020b98188dd527ac9bcba7dd6f1d686ca6f8c53cdceeae7f17a7a",
+      "TV3/reports/proposed_method/method_section.md": "d4d7a94e6aa528ff4493ca682b11b91d7fb539c3987db1bd1162a5d780249b57",
+      "TV3/docs/proposed_method/qna.md": "25099864a806130a039c7cf612dcc3b1e7c600ecf59e1bd636722f649d9c527c",
+      "TV3/docs/proposed_method/HANDOFF.md": "99740af34c94b0d62725dc2d4aaf1090ead01b3c3a8dcc995376dfcfd00d2d8b",
+      "TV3/docs/proposed_method/slide_outline.md": "058395859fcb3814c507e0436da22fe94f70e55c287557efec48fdf3d1f8aeb6"
+    }
   }
 }

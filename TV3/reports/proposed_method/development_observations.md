@@ -14,7 +14,7 @@ Production đã khóa **clip2/grid8/r8/input640/Full ON, cutoff 0.30**, checkpoi
 | 2 | 544 | 1605 |
 | 4 | 486 | 1603 |
 
-Các tổng trên ở **score floor 0.001**, là số prediction, không phải TP, AP hoặc metric chất lượng. Chưa score vì fallback evaluator TV4 R1/R2 cần Tiến xử lý. Chưa có checkpoint r4/r16; chưa hoàn tất khảo sát train/inference nhất quán theo P01. Nguồn: [sáu JSON portable](../../deliverables/e2_development_20261114/), [P04 handoff](../../docs/proposed_method/P04_handoff.md#e2-development-inference-only).
+Các tổng trên ở **score floor 0.001**, là số prediction, không phải TP, AP hoặc metric chất lượng. **Cập nhật sau PR #27 & PR #28:** Tiến (`TV4`) đã hoàn tất chấm điểm 6 run trên tại `TV4/docs/e2_parameter_survey_report.md` (`mAP@0.5` khi CA ON cho `clip=1/2/4` là `0.2073 / 0.2300 / 0.1309`), và `TV3` đã bổ sung khảo sát độ nhạy 3 mức `reduction r ∈ {4, 8, 16}` tại `TV3/deliverables/e2_parameter_survey/` (`mAP@0.5 = 0.2017 / 0.2300 / 0.1556`; lưu ý `r=8` dùng `best.pt` khóa 07/11 train bằng OpenCV CLAHE còn `r=4/16` train bằng NumPy CLAHE hiện tại, nên chỉ mô tả độ nhạy). Nguồn: [sáu JSON portable](../../deliverables/e2_development_20261114/), [P04 handoff](../../docs/proposed_method/P04_handoff.md#e2-development-inference-only).
 
 ## Quan sát lịch sử 07–09/11 được giữ làm minh chứng
 
