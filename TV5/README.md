@@ -57,7 +57,7 @@ TV5/
 Thực thi trên **18 ảnh inner-validation Development** (`TV2/reports/tv2_development/split.json`, `16 GT`), cutoff cố định `A = 0.15`, `B = 0.05`, `P = 0.30`, chấm bằng `TV4.src.metrics.evaluate_detections` (`pycocotools 2.0.11`):
 
 - **Điểm gãy $\alpha^*$ thực đo:** `A = 0.25`, `B = 0.75`, `P = 0.25` (`M(1.0)` khớp B04: `A = 0.2539`, `B = 0.0967`, `P = 0.2300`).
-- **Kết luận trung thực:** Phương pháp P giữ `mAP@0.5` nhỉnh hơn A ở $\alpha = 0.75$ (`0.2238` vs `0.2213`) và $\alpha = 0.5$ (`0.1871` vs `0.1657`), nhưng **gãy cùng mức $\alpha^* = 0.25$ với A** (từ $\alpha \le 0.25$ trở xuống không còn TP nào). Giả thuyết P đẩy điểm gãy xuống thấp hơn A **không được ủng hộ**; Tuyến B dao động mạnh trên mẫu nhỏ và gãy sớm tại `0.75` do baseline thấp và nhiễu FP lớn.
+- **Kết luận trung thực:** Phương pháp P giữ `mAP@0.5` nhỉnh hơn A ở $\alpha = 0.75$ (`0.2238` vs `0.2213`) và $\alpha = 0.5$ (`0.1871` vs `0.1657`), nhưng **gãy cùng mức $\alpha^* = 0.25$ với A** (riêng P từ $\alpha \le 0.25$ trở xuống không còn TP nào, trong khi A vẫn còn `TP=1` tại `0.25` và `TP=2` tại `0.0`). Giả thuyết P đẩy điểm gãy xuống thấp hơn A **không được ủng hộ**; Tuyến B dao động mạnh trên mẫu nhỏ và gãy sớm tại `0.75` do baseline thấp và nhiễu FP lớn.
 
 ---
 

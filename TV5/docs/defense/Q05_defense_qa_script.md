@@ -18,7 +18,7 @@
 > *Từ đó nhóm thử nghiệm kiến trúc lai: tiền xử lý CLAHE trên kênh L (CIE LAB) kết hợp Coordinate Attention (Hou et al., CVPR 2021 [5]) tại nhánh P3 của YOLOv8-s."*
 
 ### Slide 2: Thiết Kế Thí Nghiệm Kiểm Tra Điểm Gãy E4 (R02)
-> *"Theo yêu cầu bài tập lớn, ngoài đo điểm trên tập kiểm thử (E1–E3), nhóm phải thực hiện Thí nghiệm E4 để khảo sát giới hạn chịu đựng của phương pháp P khi tăng cường độ thách thức C có kiểm soát.*  
+> *"Theo yêu cầu bài tập lớn, ngoài đo điểm trên tập kiểm thử Evaluation (E1 và E3) và khảo sát độ nhạy tham số trên inner-validation Development (E2), nhóm phải thực hiện Thí nghiệm E4 để khảo sát giới hạn chịu đựng của phương pháp P khi tăng cường độ thách thức C có kiểm soát.*  
 > *Nhóm áp dụng phép co nén affine kênh độ chói $L$ trong không gian LAB trên 18 ảnh inner-validation Development (16 GT) qua 6 mức $\alpha \in \{1.0, 0.75, 0.5, 0.25, 0.125, 0.0\}$. Tại $\alpha = 1.0$, giữ nguyên ảnh gốc để khớp đúng baseline B04; ở các mức $\alpha < 1.0$, giữ hai kênh sắc độ $a, b$ trong không gian LAB trung gian trước khi chuyển về BGR để chấm trên cùng runner `TV4Evaluator` (`pycocotools 2.0.11`) với cutoff cố định: A = `0.15`, B = `0.05`, P = `0.30`.*  
 > *Tiêu chí xác định điểm gãy vận hành $\alpha^*$ do nhóm đề xuất tại R02 là giá trị $\alpha < 1.0$ lớn nhất có $mAP@0.5(\alpha^*) < 0.5 \times mAP@0.5(1.0)$ và duy trì mức giảm dưới 50% ở mức kế tiếp."*
 
