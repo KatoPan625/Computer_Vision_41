@@ -19,15 +19,15 @@ Metadata chia sẻ: [P03_metadata_20261108.json](../../deliverables/p05/assets/P
 
 T01 SHA256 `e6fe95320e343d8abb7284c6adec2a87fb7a5d20a51bb90daa8a0388ef5c745b`. Chỉ số lát cắt, shape, dtype và equality với source có trong index bàn giao; mở bằng `numpy.load(..., allow_pickle=False)`. Không suy tensor/gate thành mask nứt, chất lượng detection hoặc giải thích nhân quả.
 
-| Nơi dùng hiện hành | Nội dung |
+| Nơi dùng hiện hành (26/11/2026) | Nội dung |
 |---|---|
-| DOCX | Pipeline, cặp L A03/A04 và cặp P3 A07/A08; feature vẫn có caption giới hạn |
-| PPTX slide 1 | Raw A01 |
-| PPTX slide 2 | L A03/A04 |
-| PPTX slide 3/4 | Sơ đồ CA/pipeline native, chỉnh sửa được |
-| PPTX slide 5 | Hai bảng E1/E3 native từ CSV/manifest đã có; thay bố cục preview 09/11 |
-| PPTX slide 6 | Cấu hình khóa, thời điểm quyết định và phần còn chờ |
-| Assets để biên tập | A02, A05/A06 và A09–A13/T01 giữ để truy vết; không tự coi là ảnh matching Evaluation |
+| DOCX (7 hình) | Pipeline (Hình 1), cặp L A03/A04 (Hình 2), cặp P3 A07/A08 (Hình 3), hình khảo sát độ nhạy E2 CLAHE 3 mức `Japan_000070_clahe_3levels_pipeline.png` (Hình 4) và CA 3 mức `Japan_000091_ca_r4_r8_r16_pipeline.png` (Hình 5) |
+| PPTX slide 1–2 | Raw A01 (Slide 1); cặp L A03/A04 (Slide 2) |
+| PPTX slide 3–4 | Sơ đồ CA (Slide 3) và sơ đồ pipeline P (Slide 4) |
+| PPTX slide 5–6 | Khảo sát độ nhạy E2: bảng + hình CLAHE 3 mức (Slide 5) và CA `r=4/8/16` kèm giới hạn điều kiện train (Slide 6) |
+| PPTX slide 7 | Hai bảng E1/E3 native từ CSV/manifest đã có |
+| PPTX slide 8 | Cấu hình khóa, đóng góp TV3 và kết quả E4 thực đo (`α* = 0.25` cùng tuyến A) |
+| Assets để biên tập | A02, A05/A06, A09–A13/T01 và 7 hình trong `TV3/deliverables/e2_parameter_survey/figures/` |
 
 [Checklist hiện hành](../../deliverables/p05/checklist_acceptance.md) và `current_review_20261114` trong [inventory](../../deliverables/p05/evidence_inventory.json) ghi kiểm Office/hash hiện tại. [verification_20261109.json](../../deliverables/p05/verification_20261109.json) bên dưới chỉ là biên bản 09/11, không dùng checksum cũ để xác nhận Office mới.
 
@@ -154,4 +154,4 @@ SVG là sơ đồ do tác giả dựng, PNG là bản render để ghép tài li
 
 Không tái dùng contact sheet cũ ở `TV3/results/p03_review/20261107T174258+0700/final/` làm feature đã học: các contact sheet đó dựa trên checkpoint technical_only. Danh mục này chỉ dùng tám PNG trained preview08/11 có truy vết ở trên.
 
-Nguồn diễn giải: [method_section.md](method_section.md), [development_observations.md](development_observations.md), [references.md](references.md), [P02 fine-tune](P02_finetune_20261107.md), [biên bản kỹ thuật08/11](technical_acceptance_20261108.md). Production/cutoff đã khóa theo P_LOCK và E1/E3 đã có kết quả lưu sẵn. Nghiệm thu nhóm, E2 train nhất quán/reduction, protocol E4 và source drift candidate lịch sử vẫn cần giải quyết riêng. Hình không thay các xác nhận đó.
+Nguồn diễn giải: [method_section.md](method_section.md), [development_observations.md](development_observations.md), [references.md](references.md), [P02 fine-tune](P02_finetune_20261107.md), [biên bản kỹ thuật08/11](technical_acceptance_20261108.md). Production/cutoff đã khóa theo P_LOCK; E1, E2 (CLAHE + CA độ nhạy), E3 và E4 đều đã có kết quả thực đo trên `main`. Hình minh họa không thay thế kiểm định định lượng.

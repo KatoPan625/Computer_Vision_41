@@ -7,11 +7,11 @@ Cập nhật 15/11/2026, nhánh TV3. Phạm vi theo yêu cầu hoàn thiện P01
 - Dùng bản production tại [P_LOCK](P_LOCK.md): checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`, clip2/grid8/r8/input640, Full ON, cutoff **0.30**. **Khóa sau E1, không chọn lại theo Evaluation.**
 - Issue #9 do KatoPan625 tạo `2026-11-13T05:39:07Z`, tức 13/11/2026 12:39:07 +07. Ngày khóa có hiệu lực: **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184); ngày công bố không thay mốc hiệu lực.
 - Bảng E1/E3 lấy từ CSV/manifest đã xuất, có nguồn trong [method_section](../../reports/proposed_method/method_section.md). P chưa vượt A/B ở E1. CLAHE OFF có AP50 cao hơn Full ở E3 nhưng P/R/F1 tại 0.30 đều bằng 0.
-- Sáu run E2 Development inference-only ngày 14/11 đã có JSON thật, mỗi run 18 inner-validation. Chưa có metric chất lượng, checkpoint r4/r16 hay kết luận khảo sát train/inference nhất quán. E4 còn chờ rubric/phép tạo mức/ΔL/tiêu chí do Huy, Tiến và Đạt xác nhận.
+- Sáu run E2 Development inference-only đã được TV4 chấm tại `TV4/docs/e2_parameter_survey_report.md` (`clip 1/2/4`), kèm khảo sát độ nhạy 3 mức `r ∈ {4, 8, 16}` của TV3 tại `TV3/deliverables/e2_parameter_survey/` (lưu ý khác điều kiện CLAHE lúc train giữa `r=8` và `r=4/16`). E4 thực đo đã hoàn tất trên `main` (`TV5/reports/e4_failure_stress/R03_e4_report.md`, 6 mức `α ∈ {1.0, 0.75, 0.5, 0.25, 0.125, 0.0}`, P gãy tại `α* = 0.25` cùng tuyến A).
 
 ## Sản phẩm và cách thực hiện
 
-Markdown là nguồn biên tập phần lý thuyết/phương pháp để Đạt ghép báo cáo. DOCX có công thức, pipeline và ảnh trung gian thật. PPTX gồm đúng sáu slide 16:9, không thêm trang bìa riêng: bài toán, CLAHE, CA, pipeline, E1/E3 và khóa/giới hạn. Sơ đồ có bản chỉnh sửa được; ảnh thực nghiệm không dùng AI tạo.
+Markdown là nguồn biên tập phần lý thuyết/phương pháp để Đạt ghép báo cáo. DOCX có công thức OMML, pipeline, ảnh trung gian P03 và hình khảo sát độ nhạy E2. PPTX gồm **tám slide 16:9** (xuất bằng `build_p05_slides.py` dùng `python-pptx` chuẩn): bài toán, CLAHE, CA, pipeline, E2 CLAHE 3 mức, E2 CA 3 mức, E1/E3 và khóa/giới hạn/E4. Sơ đồ có bản chỉnh sửa được; ảnh thực nghiệm không dùng AI tạo.
 
 | Công việc | Trạng thái kỹ thuật | Bằng chứng / giới hạn |
 |---|---|---|

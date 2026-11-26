@@ -20,8 +20,9 @@
   "e4": {
     "owner": "Huy",
     "protocol_reference": "TV5/docs/e4_failure_stress/R02_e4_design.md",
+    "result_reference": "TV5/reports/e4_failure_stress/R03_e4_report.md",
     "controlled_c_definition": "LAB L-channel affine compression around image mean",
-    "levels": [1.0, 0.75, 0.5, 0.35, 0.25, 0.125],
+    "levels": [1.0, 0.75, 0.5, 0.25, 0.125, 0.0],
     "failure_rule": "M(alpha) < 0.5 * M(1.0) at two consecutive levels"
   },
   "b04": {

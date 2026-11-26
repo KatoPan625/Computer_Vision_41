@@ -15,7 +15,7 @@ E3 Evaluation 27 ảnh / 42 GT, cùng checkpoint production và cutoff 0.30, kh�
 
 Nguồn: [e3_run_manifest.json](../../../TV1/results/e3/evaluation/e3_run_manifest.json). CLAHE OFF có AP50 cao hơn Full nhưng P/R/F1 tại 0.30 đều bằng 0. AP dùng thứ hạng scores qua nhiều mức, khác một điểm vận hành. Các tổng này chưa quy FP cho texture hoặc FN cho lượng tử hóa. **Khóa sau E1, không chọn lại theo Evaluation.**
 
-H1 gốc xét inner-validation tầng thấp nên E3 Evaluation overall không thay kiểm định đúng miền. H2 cần train/inference nhất quán; sáu run E2 Development inference-only ngày 14/11 chưa đáp ứng điều kiện đó và chưa có metric chất lượng. H3 chưa có alpha gãy đã xác nhận. H4 cần đo bề rộng nứt thật, không suy từ cạnh bbox hoặc stride 8.
+H1 gốc xét inner-validation tầng thấp nên E3 Evaluation overall không thay kiểm định đúng miền. H2 cần train/inference nhất quán; sáu run E2 Development inference-only đã được TV4 chấm tại `TV4/docs/e2_parameter_survey_report.md` (`mAP@0.5 = 0.2073 / 0.2300 / 0.1309` cho `clip=1/2/4`, `FP` ảnh âm `0/1/1`), chỉ mang tính phân tích độ nhạy. H3 đã được đối chiếu bằng thực nghiệm E4 thật tại `TV5/reports/e4_failure_stress/R03_e4_report.md` (6 mức `α ∈ {1.0, 0.75, 0.5, 0.25, 0.125, 0.0}`): P gãy tại `α* = 0.25` cùng mức với tuyến A (`α* = 0.25`, tuyến B gãy tại `0.75`), nên giả thuyết P đẩy điểm gãy xuống thấp hơn A không được ủng hộ. H4 cần đo bề rộng nứt thật, không suy từ cạnh bbox hoặc stride 8.
 
 ## Hướng phân tích giữ từ P01
 
@@ -30,6 +30,6 @@ H1 gốc xét inner-validation tầng thấp nên E3 Evaluation overall không t
 
 H1–H4 và điều kiện bác bỏ giữ trong [P01_theory.md](../../docs/proposed_method/P01_theory.md). H3 đề nghị M(α) < 0.5 M(1) tại **hai mức liền kề** trên lưới giảm dần, với M(1)>0. Đây là đề nghị vận hành chưa được nhóm phê duyệt/chạy; không gọi là điểm gãy vật lý đã xác nhận. Nếu không có giao cắt hoặc M(1)=0/N/A, ghi đúng chưa quan sát hoặc không kiểm được.
 
-Huy, Tiến và Đạt còn cần chốt rubric C, phép stress, lát cắt đo ΔL, ánh xạ tầng, lưới mức và tiêu chí trước run E4. Không lấy khoảng alpha ở tài liệu khác làm dự đoán P01 hồi tố, không coi bbox là crack mask hoặc gate là giải thích nhân quả. Giữ nguyên P01 và giới hạn Git chưa chứng minh preregistration trước code; chỉ chứng minh trước training 07/11.
+Thiết kế `R02` (`TV5/docs/e4_failure_stress/R02_e4_design.md`) và thực nghiệm chạy thật `R03` (`TV5/reports/e4_failure_stress/R03_e4_report.md`) đã được phê duyệt và merge vào `main` với 6 mức `α ∈ {1.0, 0.75, 0.5, 0.25, 0.125, 0.0}`. Không lấy khoảng alpha ở tài liệu khác làm dự đoán P01 hồi tố, không coi bbox là crack mask hoặc gate là giải thích nhân quả. Giữ nguyên P01 và giới hạn Git chưa chứng minh preregistration trước code; chỉ chứng minh trước training 07/11.
 
 Khi bổ sung ca lỗi cụ thể, cần run_id, split/ID, code/checkpoint/config/hash, raw/ảnh biến đổi, cutoff/backend/protocol và matching đúng lớp/IoU. Đối chiếu TP/FP/FN theo tầng/lớp, giữ ảnh zero-target; nếu dữ liệu chưa đủ hoặc giả thuyết không được hỗ trợ, ghi đúng giới hạn. Không dựng box hoặc alpha điểm gãy.

@@ -264,7 +264,7 @@ def build_slides(output: Path = DEFAULT_OUTPUT) -> dict:
         s8,
         'Giới hạn công bố trung thực: (1) Tập dữ liệu nhỏ (45 train / 18 val / 27 eval); '
         '(2) Checkpoint khóa 07/11 train bằng OpenCV CLAHE (đã kiểm khớp bit-exact với NumPy CLAHE trên 63 ảnh Dev); '
-        '(3) Không trích dẫn kết quả E4 chưa chạy suy luận thật.',
+        '(3) E4 thực đo (6 mức α ∈ {1.0..0.0}): P gãy cùng mức α* = 0.25 với tuyến A; giả thuyết đẩy điểm gãy xuống thấp hơn A không được ủng hộ.',
         0.55, 4.5, 12.1, 1.5, size=15, color=C_MUTED,
     )
     _add_text(s8, 'Gói P05 & E2 của TV3 đã đồng bộ 100% với main và sẵn sàng ghép báo cáo chung.', 0.55, 6.2, 12.1, 0.5, size=17, color=C_TEAL, bold=True)

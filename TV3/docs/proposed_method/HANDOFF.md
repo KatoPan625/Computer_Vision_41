@@ -53,7 +53,7 @@ Các tài sản sau đã được nhóm khóa và dùng chung qua E1 (`TV2`), E2
 ### 3.2. Thực nghiệm E1 (`TV2`) và E3 (`TV1`) trên Evaluation (27 ảnh, 42 GT)
 - **E1 (`TV2/reports/tv2_e1_20261109/e1_results.csv`):** `AP50` của `A / B / C / P` = `0.0429 / 0.0784 / 0.0215 / 0.0327` (cutoff `0.15 / 0.05 / 0.10 / 0.30`). P chưa vượt A/B.
 - **E3 (`TV1/results/e3/evaluation/e3_run_manifest.json`):** `full / clahe_off / ca_off / both_off` có `AP50 = 0.0327 / 0.0691 / 0.0079 / 0.0087` và `F1 (0.30) = 0.0833 / 0.0000 / 0.0373 / 0.0000`.
-- **Lưu ý E4 (`TV5` PR #23):** PR #23 đang bị nhóm trưởng chặn vì gán cứng số liệu mô phỏng. Không trích dẫn PR #23 cho tới khi `TV5` chạy lại bằng `run_p_inference_e4.py`.
+- **E4 (`TV5/reports/e4_failure_stress/R03_e4_report.md`, `TV5/deliverables/e4/e4_breakdown_summary.csv`):** Đã chạy suy luận thật trên 18 ảnh Development inner-validation qua 6 mức $\alpha \in \{1.0, 0.75, 0.5, 0.25, 0.125, 0.0\}$; `P` đạt `mAP@0.5 = 0.2300 / 0.2238 / 0.1871 / 0.0218 / 0.0191 / 0.0244`, **gãy tại $\alpha^*_P = 0.25$ cùng mức với tuyến A ($\alpha^*_A = 0.25$; tuyến B gãy tại $0.75$)** — giả thuyết P đẩy điểm gãy xuống thấp hơn A không được ủng hộ.
 
 ---
 
