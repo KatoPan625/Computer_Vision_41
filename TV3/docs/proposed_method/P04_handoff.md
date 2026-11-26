@@ -65,7 +65,24 @@ Output trong `TV3/results/e2_development/<run>` được Git ignore, không ghi 
 
 Sáu tập predictions khác nhau, không tái dùng một cache cho các clip. Riêng clip2/CA ON khớp hoàn toàn `predictions_full_validation18.json` bàn giao09/11. Số box ở bảng **không phải TP/FP/FN/AP hoặc chứng cứ chất lượng**. Mỗi JSON giữ predictions từ score0.001 để tính AP; Tiến áp cutoff khóa0.30 khi tính P/R/F1. Dùng trường `predictions` của đúng JSON theo từng giá trị, không dùng cả record làm một prediction và không dùng chung cache cho clip khác nhau.
 
-TV3 đã sẵn sàng phần suy luận lại. M04/E2 cuối còn chờ Tiến sửa R1/R2/fallback theo [Issue #10](https://github.com/KatoPan625/Computer_Vision_41/issues/10), tính bảng/ảnh/chỉ số và xác nhận protocol. CA ON/OFF có hai trạng thái, chưa đáp ứng riêng yêu cầu ít nhất ba giá trị của một tham số CA. Đối chiếu các checkpoint trained hiện có trong run07/11 đều reduction8; không có checkpoint r4/r16 hợp lệ để kiểm thêm, không tự train hoặc đổi config bundle để vượt guard.
+### Cập nhật đồng bộ E2 (đủ 3 giá trị cho CLAHE & CA) và hỗ trợ E4 — 25/11/2026
+
+1. **Kết quả E2 của TV4 (`TV4/docs/e2_parameter_survey_report.md`, đã merge PR #27):** Trên 18 ảnh inner-validation (16 GT, cutoff 0.30, `TV4Evaluator` / `pycocotools 2.0.11`), 3 mức `clip_limit` với `CA=ON` đạt: `clip=1.0` (`mAP@0.5=0.2073, F1=0.2105`), `clip=2.0` (`mAP@0.5=0.2300, F1=0.2857`), `clip=4.0` (`mAP@0.5=0.1309, F1=0.2000`).
+2. **Khảo sát độ nhạy bổ sung 3 giá trị `reduction r ∈ {4, 8, 16}` cho Coordinate Attention ([run_e2_ca_survey.py](../../scripts/proposed_method/run_e2_ca_survey.py)):** Chấm trên 18 ảnh val ở cutoff 0.30 (`clip=2.0`, 20 epochs trên 45 ảnh train): `r=4 (m=32)` đạt `mAP@0.5=0.2017, F1=0.1111 (TP=1, FP=1)`; `r=8 (m=16, khóa)` đạt `mAP@0.5=0.2300, F1=0.2857 (TP=3, FP=2)`; `r=16 (m=8)` đạt `mAP@0.5=0.1556, F1=0.0000 (TP=0, FP=0)`. **Giới hạn điều kiện huấn luyện:** `r=8` tái sử dụng `best.pt` khóa ngày 07/11 (train bằng OpenCV CLAHE theo `P_LOCK.md` dòng 44), còn `r=4/16` train mới bằng NumPy CLAHE hiện tại; chênh lệch vì vậy lẫn cả ảnh hưởng pipeline CLAHE và môi trường train, chỉ dùng mô tả độ nhạy và không kết luận `r=8` tối ưu. Toàn bộ CSV/JSON và 7 hình trung gian song song lưu tại `TV3/deliverables/e2_parameter_survey/`. Bản production khóa không thay đổi (`best.pt`, `r=8`).
+3. **Hỗ trợ E4 thực tế cho TV5 ([run_p_inference_e4.py](../../scripts/proposed_method/run_p_inference_e4.py)):** Dùng lệnh sau (hoặc import `predict_bgr_batch`) để gọi trực tiếp `best.pt` đã khóa trên từng thư mục ảnh suy giảm tương phản α mà không vướng `dataset_guard`:
+
+```bash
+TV3/.venv/bin/python -B TV3/scripts/proposed_method/run_p_inference_e4.py \
+  --image-dir <thu_muc_anh_suy_giam_alpha> \
+  --output <file_predictions_alpha.json> \
+  --split-val-only
+```
+
+4. **Xác minh gói production khóa (`p04_handoff.py verify-locked`):** Kiểm tra toàn vẹn `best.pt` (`972fb4ac...`), `P01_theory.md`, 8/8 file nguồn train gốc trong `TV3/deliverables/p02_training_source_20261107/` và hợp đồng [p04_integration_contract.json](../../configs/p04_integration_contract.json) (`p_confidence=0.30`):
+
+```bash
+TV3/.venv/bin/python -B TV3/scripts/proposed_method/p04_handoff.py verify-locked
+```
 
 ## Khảo sát P01 và các toggle E3
 

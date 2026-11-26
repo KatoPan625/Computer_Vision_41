@@ -263,12 +263,26 @@ def test_official_pretrained_mapping_is_exact_and_ca_is_separate(runner):
         torch.testing.assert_close(value, ca_before[key], rtol=0, atol=0)
 
 
+def _local_derived_data(directory: Path) -> Path:
+    """Use p02_development_v1 if its YAML matches ROOT, else prepare a fresh derived dataset."""
+    import yaml
+    from TV3.scripts.proposed_method.prepare_p_data import DEFAULT_AUDIT, DEFAULT_SPLIT, prepare_dataset
+    default_data = ROOT / 'TV3/derived/p02_development_v1'
+    data_yaml = yaml.safe_load((default_data / 'data.yaml').read_text(encoding='utf-8'))
+    if Path(data_yaml['path']).absolute() == default_data:
+        return default_data
+    relocated = ROOT / 'TV3/derived' / f'_smoke_{directory.name}'
+    prepare_dataset(ROOT / 'TV3/Du_lieu_thu_nghiem', DEFAULT_SPLIT, DEFAULT_AUDIT, relocated, verify=True, imgsz=640)
+    return relocated
+
+
 # Một epoch thật đi qua constructor, train loop, loss/backward/optimizer/EMA/selector/export.
 @pytest.mark.integration
 @pytest.mark.development
 @pytest.mark.pretrained
 @pytest.mark.smoke
 def test_real_development_one_epoch_finetune_roundtrip(runner, monkeypatch):
+    import shutil
     from TV3.src.proposed_method.detector import load_checkpoint
     threads = []
     real_step = runner.DevelopmentTrainer.optimizer_step
@@ -280,25 +294,30 @@ def test_real_development_one_epoch_finetune_roundtrip(runner, monkeypatch):
     monkeypatch.setattr(runner.DevelopmentTrainer, 'optimizer_step', observed_step)
     with tempfile.TemporaryDirectory(prefix='p_train_test_', dir=ROOT / 'TV3/.cache') as directory:
         output = Path(directory) / 'run'
-        result = runner.run_training(ROOT / 'TV3/derived/p02_development_v1',
-                                     ROOT / 'TV3/weights/pretrained/yolov8s-v8.4.0.pt',
-                                     output, epochs=1, imgsz=64, batch=4)
-        assert result['status'] == 'trained_development'
-        assert result['epochs_completed'] == 1 and result['optimizer_steps'] > 0
-        assert result['ca_updated'] and result['source_inputs_unchanged']
-        assert result['best_epoch'] == 1 and result['checkpoint_reload_predict_equal']
-        assert threads and set(threads) == {4}, 'Native constructor changed the declared CPU threads'
-        assert result['effective_threads'] == 4 and any(result['ca_parameter_updates'].values())
-        loaded = load_checkpoint(result['best_checkpoint'])
-        assert loaded.status == 'trained'
-        assert loaded.model.model[22].f == 15 and loaded.model.model[23].f == [22,18,21]
-        config = json.loads((output / 'training_config.json').read_text(encoding='utf-8'))
-        assert config['selection']['tie_break'] == 'earliest epoch'
-        assert config['train_options']['augmentations'] == [] and config['effective_threads'] == 4
-        assert (output / 'last.pt').is_file() and (output / 'history.jsonl').is_file()
-        with pytest.raises(FileExistsError):
-            runner.run_training(ROOT / 'TV3/derived/p02_development_v1',
-                                ROOT / 'TV3/weights/pretrained/yolov8s-v8.4.0.pt', output, epochs=1, imgsz=64)
+        data_dir = _local_derived_data(Path(directory))
+        try:
+            result = runner.run_training(data_dir,
+                                         ROOT / 'TV3/weights/pretrained/yolov8s-v8.4.0.pt',
+                                         output, epochs=1, imgsz=64, batch=4)
+            assert result['status'] == 'trained_development'
+            assert result['epochs_completed'] == 1 and result['optimizer_steps'] > 0
+            assert result['ca_updated'] and result['source_inputs_unchanged']
+            assert result['best_epoch'] == 1 and result['checkpoint_reload_predict_equal']
+            assert threads and set(threads) == {4}, 'Native constructor changed the declared CPU threads'
+            assert result['effective_threads'] == 4 and any(result['ca_parameter_updates'].values())
+            loaded = load_checkpoint(result['best_checkpoint'])
+            assert loaded.status == 'trained'
+            assert loaded.model.model[22].f == 15 and loaded.model.model[23].f == [22,18,21]
+            config = json.loads((output / 'training_config.json').read_text(encoding='utf-8'))
+            assert config['selection']['tie_break'] == 'earliest epoch'
+            assert config['train_options']['augmentations'] == [] and config['effective_threads'] == 4
+            assert (output / 'last.pt').is_file() and (output / 'history.jsonl').is_file()
+            with pytest.raises(FileExistsError):
+                runner.run_training(data_dir,
+                                    ROOT / 'TV3/weights/pretrained/yolov8s-v8.4.0.pt', output, epochs=1, imgsz=64)
+        finally:
+            if data_dir != ROOT / 'TV3/derived/p02_development_v1' and data_dir.exists():
+                shutil.rmtree(data_dir)
 
 
 # Một biến thể Development nhỏ qua CLI, không sweep/không thay ngân sách train chính.
@@ -307,6 +326,7 @@ def test_real_development_one_epoch_finetune_roundtrip(runner, monkeypatch):
 @pytest.mark.pretrained
 @pytest.mark.smoke
 def test_cli_real_one_epoch_variant_preserves_config_and_strict_reload(runner, monkeypatch):
+    import shutil
     from TV3.src.proposed_method.detector import load_checkpoint
     from TV3.src.proposed_method.preprocessing import PConfig
     values = {'clip_limit': 1.0, 'tile_grid_size': [8, 8], 'reduction': 4, 'imgsz': 64,
@@ -322,24 +342,53 @@ def test_cli_real_one_epoch_variant_preserves_config_and_strict_reload(runner, m
     with tempfile.TemporaryDirectory(prefix='p_train_variant_test_', dir=ROOT / 'TV3/.cache') as directory:
         config_path, output = Path(directory) / 'p_config.json', Path(directory) / 'run'
         config_path.write_text(json.dumps(values))
-        monkeypatch.setattr(sys, 'argv', ['finetune_p.py', '--data', str(ROOT / 'TV3/derived/p02_development_v1'),
-                                         '--pretrained', str(ROOT / 'TV3/weights/pretrained/yolov8s-v8.4.0.pt'),
-                                         '--output', str(output), '--epochs', '1', '--imgsz', '64', '--batch', '4',
-                                         '--p-config', str(config_path)])
-        runner.main()
-        record = json.loads((output / 'training_config.json').read_text(encoding='utf-8'))
-        result = json.loads((output / 'training_result.json').read_text(encoding='utf-8'))
-        assert record['p_config'] == values
-        assert result['status'] == 'trained_development' and result['epochs_completed'] == 1
-        assert result['ca_updated'] and result['checkpoint_reload_predict_equal']
-        for filename in ('best.pt', 'last.pt'):
-            loaded = load_checkpoint(output / filename)
-            assert loaded.status == 'trained' and loaded.config == expected
-            assert loaded.model.model[22].conv1.out_channels == 32
-            payload = torch.load(output / filename, map_location='cpu', weights_only=True)
-            saved_config = json.loads(json.dumps(payload['config']))
-            training_config = json.loads(json.dumps(payload['training_metadata']['p_config']))
-            assert saved_config == training_config == values
+        data_dir = _local_derived_data(Path(directory))
+        try:
+            monkeypatch.setattr(sys, 'argv', ['finetune_p.py', '--data', str(data_dir),
+                                             '--pretrained', str(ROOT / 'TV3/weights/pretrained/yolov8s-v8.4.0.pt'),
+                                             '--output', str(output), '--epochs', '1', '--imgsz', '64', '--batch', '4',
+                                             '--p-config', str(config_path)])
+            runner.main()
+            record = json.loads((output / 'training_config.json').read_text(encoding='utf-8'))
+            result = json.loads((output / 'training_result.json').read_text(encoding='utf-8'))
+            assert record['p_config'] == values
+            assert result['status'] == 'trained_development' and result['epochs_completed'] == 1
+            assert result['ca_updated'] and result['checkpoint_reload_predict_equal']
+            for filename in ('best.pt', 'last.pt'):
+                loaded = load_checkpoint(output / filename)
+                assert loaded.status == 'trained' and loaded.config == expected
+                assert loaded.model.model[22].conv1.out_channels == 32
+                payload = torch.load(output / filename, map_location='cpu', weights_only=True)
+                saved_config = json.loads(json.dumps(payload['config']))
+                training_config = json.loads(json.dumps(payload['training_metadata']['p_config']))
+                assert saved_config == training_config == values
+        finally:
+            if data_dir != ROOT / 'TV3/derived/p02_development_v1' and data_dir.exists():
+                shutil.rmtree(data_dir)
+
+
+def test_verify_freshly_prepared_derived_on_relocated_checkout(runner, relocated_data):
+    """When prepare_p_data runs on a relocated clone using a historical audit JSON, verify_data accepts it."""
+    from TV3.scripts.proposed_method.prepare_p_data import prepare_dataset
+    _, tv3, _, _, audit_path, split_path = relocated_data
+    fresh = tv3 / 'derived/fresh_local'
+    prepare_dataset(tv3 / 'Du_lieu_thu_nghiem', split_path, audit_path, fresh, verify=True, imgsz=64)
+    verified, samples = runner.verify_data(fresh)
+    assert verified['status'] == 'ready_data_only'
+    assert len(samples) == 63
+
+
+def test_verify_freshly_prepared_derived_on_relocated_checkout_rejects_tampered_source_hash(runner, relocated_data):
+    """Even when current_root is allowed on a relocated checkout, any source hash mismatch must still fail."""
+    from TV3.scripts.proposed_method.prepare_p_data import prepare_dataset
+    _, tv3, _, _, audit_path, split_path = relocated_data
+    fresh = tv3 / 'derived/fresh_local_tampered'
+    prepare_dataset(tv3 / 'Du_lieu_thu_nghiem', split_path, audit_path, fresh, verify=True, imgsz=64)
+    manifest = json.loads((fresh / 'manifest.json').read_text(encoding='utf-8'))
+    first_source = Path(manifest['samples'][0]['image_path'])
+    first_source.write_bytes(first_source.read_bytes() + b'tampered')
+    with pytest.raises(ValueError):
+        runner.verify_data(fresh)
 
 
 def test_wrong_pretrained_hash_is_rejected_before_load(runner):
