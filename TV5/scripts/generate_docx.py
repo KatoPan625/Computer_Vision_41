@@ -298,7 +298,7 @@ def generate_compact_academic_doc():
         "[2] D. Arya et al., 'Global Road Damage Detection: State-of-the-Art Solutions,' in Proc. IEEE Int. Conf. Big Data, 2020, pp. 5533–5539, doi: 10.1109/BigData50022.2020.9377790.",
         "[3] H. Maeda, Y. Sekimoto, T. Seto, T. Kashiyama, and H. Omata, 'Road damage detection and classification using deep neural networks with smartphone images,' Comput.-Aided Civ. Infrastruct. Eng., vol. 33, no. 12, pp. 1127–1141, Dec. 2018, doi: 10.1111/mice.12387.",
         "[4] F. Yang, L. Zhang, S. Yu, D. V. Prokhorov, X. Mei, and H. Ling, 'Feature Pyramid and Hierarchical Boosting Network for Pavement Crack Detection,' IEEE Trans. Intell. Transp. Syst., vol. 21, no. 4, pp. 1525–1535, Apr. 2020, doi: 10.1109/TITS.2019.2910595.",
-        "[5] Q. Hou, D. Zhou, and J. Feng, 'Coordinate Attention for Efficient Mobile Network Design,' in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2021, pp. 13713–13722, doi: 10.1109/CVPR46437.2021.01350.",
+        "[5] Q. Hou, D. Zhou, and J. Feng, 'Coordinate Attention for Efficient Mobile Network Design,' in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2021, pp. 13708–13717, doi: 10.1109/CVPR46437.2021.01350.",
         "[6] R. Fan et al., 'Road Crack Detection Using Deep Convolutional Neural Network and Adaptive Thresholding,' in Proc. IEEE Intell. Veh. Symp. (IV), 2019, pp. 474–479, doi: 10.1109/IVS.2019.8814000."
     ]
     

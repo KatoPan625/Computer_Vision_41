@@ -100,7 +100,7 @@ Dưới đây là khảo sát và phân tích chuyên sâu $\ge 3$ công trình 
 ### 2.4. Công trình 4: Cơ chế chú ý tọa độ định hướng cho mạng nơ-ron hiệu quả (Hou, Zhou, and Feng, IEEE/CVF CVPR 2021)
 
 * **Trích dẫn IEEE:**  
-  [5] Q. Hou, D. Zhou, and J. Feng, "Coordinate Attention for Efficient Mobile Network Design," in *Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)*, 2021, pp. 13713–13722, doi: 10.1109/CVPR46437.2021.01350.
+  [5] Q. Hou, D. Zhou, and J. Feng, "Coordinate Attention for Efficient Mobile Network Design," in *Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)*, 2021, pp. 13708–13717, doi: 10.1109/CVPR46437.2021.01350.
 
 * **Cơ chế hoạt động:**  
   Công trình đề xuất khối **Coordinate Attention (CA)** khắc phục nhược điểm của Squeeze-and-Excitation (SE) và CBAM:
@@ -155,7 +155,7 @@ Dưới đây là khảo sát và phân tích chuyên sâu $\ge 3$ công trình 
 
 [4] F. Yang, L. Zhang, S. Yu, D. V. Prokhorov, X. Mei, and H. Ling, "Feature Pyramid and Hierarchical Boosting Network for Pavement Crack Detection," IEEE Transactions on Intelligent Transportation Systems, vol. 21, no. 4, pp. 1525–1535, Apr. 2020, doi: 10.1109/TITS.2019.2910595.
 
-[5] Q. Hou, D. Zhou, and J. Feng, "Coordinate Attention for Efficient Mobile Network Design," in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2021, pp. 13713–13722, doi: 10.1109/CVPR46437.2021.01350.
+[5] Q. Hou, D. Zhou, and J. Feng, "Coordinate Attention for Efficient Mobile Network Design," in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2021, pp. 13708–13717, doi: 10.1109/CVPR46437.2021.01350.
 
 [6] R. Fan, M. J. Bocus, Y. Zhu, J. Jiao, L. Wang, F. Ma, S. Cheng, and M. Liu, "Road Crack Detection Using Deep Convolutional Neural Network and Adaptive Thresholding," in 2019 IEEE Intelligent Vehicles Symposium (IV), Paris, France, 2019, pp. 474–479, doi: 10.1109/IVS.2019.8814000.
 ```

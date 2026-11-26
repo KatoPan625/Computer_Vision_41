@@ -57,7 +57,7 @@ Tất cả các nguồn tham khảo được chọn lọc đều thuộc các t�
 
 ### [5] Cơ chế chú ý tọa độ định hướng cho mạng nơ-ron hiệu quả
 * **Trích dẫn chuẩn IEEE:**  
-  Q. Hou, D. Zhou, and J. Feng, "Coordinate Attention for Efficient Mobile Network Design," in *Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)*, 2021, pp. 13713–13722, doi: [10.1109/CVPR46437.2021.01350](https://doi.org/10.1109/CVPR46437.2021.01350).
+  Q. Hou, D. Zhou, and J. Feng, "Coordinate Attention for Efficient Mobile Network Design," in *Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)*, 2021, pp. 13708–13717, doi: [10.1109/CVPR46437.2021.01350](https://doi.org/10.1109/CVPR46437.2021.01350).
 * **Định danh số:** `doi:10.1109/CVPR46437.2021.01350` (CVPR 2021)
 * **Vai trò trong đề tài:** Cung cấp công thức phân tách pooling 1D theo trục $X, Y$; là nền tảng của khối Coordinate Attention được chèn tại nhánh $P_3$ trong Phương pháp $P$.
 
@@ -122,7 +122,7 @@ Tệp [`references.bib`](references.bib) chứa đầy đủ 6 mục BibTeX kh�
   author    = {Hou, Qibin and Zhou, Daquan and Feng, Jiashi},
   title     = {Coordinate Attention for Efficient Mobile Network Design},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
-  pages     = {13713--13722},
+  pages     = {13708--13717},
   year      = {2021},
   doi       = {10.1109/CVPR46437.2021.01350}
 }

@@ -50,7 +50,7 @@
 * **Trả lời:**  
   Dữ liệu thực đo từ [`e4_breakdown_summary.csv`](../../deliverables/e4/e4_breakdown_summary.csv) và [`e4_by_stratum.csv`](../../deliverables/e4/e4_by_stratum.csv) cho thấy hai nguyên nhân chính:
   1. **Điểm tin cậy tụt dưới cutoff `0.30`:** Tại $\alpha = 0.5$, P chỉ còn 2 TP và 0 FP (`mAP@0.5 = 0.1871`); khi giảm tiếp xuống $\alpha = 0.25$, biên độ tín hiệu yếu đi khiến không còn dự đoán nào của P vượt được cutoff vận hành `0.30` (`TP=0, FP=0, FN=16`).
-  2. **Giới hạn ở tầng tương phản thấp:** Trên cả 3 ảnh (3 GT) của `Tuong_phan_thap`, P cũng như A và B đều đạt `TP = 0` tại cutoff vận hành ngay từ $\alpha = 1.0$, và từ $\alpha \le 0.25$ thì `mAP@0.5` trên ranking của P cũng về `0.0000`. Kết quả này đồng nhất với **E1** (trên 27 ảnh Evaluation, AP50 của P là `3.27%`, chưa vượt A `4.29%` hay B `7.84%`) và **E3** (tắt CLAHE làm AP50 tăng từ `3.27%` lên `6.91%`).
+  2. **Giới hạn ở tầng tương phản thấp:** Trên cả 6 ảnh (3 GT) của `Tuong_phan_thap`, P cũng như A và B đều đạt `TP = 0` tại cutoff vận hành ngay từ $\alpha = 1.0$, và từ $\alpha \le 0.25$ thì `mAP@0.5` trên ranking của P cũng về `0.0000`. Kết quả này đồng nhất với **E1** (trên 27 ảnh Evaluation, AP50 của P là `3.27%`, chưa vượt A `4.29%` hay B `7.84%`) và **E3** (tắt CLAHE làm AP50 tăng từ `3.27%` lên `6.91%`).
 
 ---
 
