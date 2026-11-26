@@ -3,7 +3,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 results/
-!TV5/results/**
 Du_lieu_thu_nghiem/
 .cache/
 derived/
