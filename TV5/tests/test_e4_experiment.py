@@ -25,6 +25,7 @@ from TV5.scripts.run_e4_experiment import (
     find_breakdown_alpha,
     load_validation_ids,
     plot_breakdown_curves,
+    replot_from_summary_csv,
     run_e4_experiment,
 )
 
@@ -211,7 +212,9 @@ def test_evaluate_and_export_functions_independently(tmp_path: Path) -> None:
     export_summary_csv(evaluated, tmp_path / "summary.csv")
     export_by_stratum_csv(evaluated, tmp_path / "stratum.csv")
     plot_breakdown_curves(evaluated, tmp_path / "curve.png")
+    replot_from_summary_csv(tmp_path / "summary.csv", tmp_path / "recurve.png")
 
     assert (tmp_path / "summary.csv").is_file()
     assert (tmp_path / "stratum.csv").is_file()
     assert (tmp_path / "curve.png").stat().st_size > 1000
+    assert (tmp_path / "recurve.png").stat().st_size > 1000

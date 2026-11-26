@@ -401,10 +401,16 @@ def export_by_stratum_csv(evaluated: dict[str, Any], output_path: Path) -> None:
 
 
 def plot_breakdown_curves(evaluated: dict[str, Any], output_path: Path) -> None:
-    """Vẽ biểu đồ suy giảm mAP@0.5 theo alpha và đánh dấu điểm gãy alpha* thực đo."""
+    """Vẽ biểu đồ suy giảm mAP@0.5 theo alpha, ngưỡng 50% cho từng tuyến và đánh dấu alpha*."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     alphas = evaluated["alphas"]
-    fig, ax = plt.subplots(figsize=(9, 5.5), dpi=300)
+    fig, ax = plt.subplots(figsize=(9.2, 5.8), dpi=300)
+
+    annotation_offsets = {
+        "A": (-58, 14),
+        "B": (10, 12),
+        "P": (12, -16),
+    }
 
     max_y = 0.05
     for model_id, info in evaluated["models"].items():
@@ -421,46 +427,81 @@ def plot_breakdown_curves(evaluated: dict[str, Any], output_path: Path) -> None:
             markersize=7,
         )
 
+        base_val = info["mAP50"][0] if info["mAP50"] else None
+        if base_val is not None and float(base_val) > 0:
+            half_val = 0.5 * float(base_val)
+            ax.axhline(
+                y=half_val,
+                color=info["color"],
+                linestyle="--",
+                linewidth=1.1,
+                alpha=0.55,
+                label=f"Ngưỡng 50% {model_id} ({half_val:.4f})",
+            )
+
         bd_alpha = info["breakdown_alpha"]
         if bd_alpha is not None and bd_alpha in alphas:
             bd_idx = alphas.index(bd_alpha)
             bd_val = y_vals[bd_idx]
             ax.scatter([bd_alpha], [bd_val], color=info["color"], s=130, zorder=5, edgecolor="black", linewidth=1.5)
+            offset = annotation_offsets.get(model_id, (8, 10))
             ax.annotate(
                 f"{model_id}: $\\alpha^*={bd_alpha}$",
                 (bd_alpha, bd_val),
                 textcoords="offset points",
-                xytext=(8, 10),
+                xytext=offset,
                 fontsize=9,
                 fontweight="bold",
                 color=info["color"],
+                bbox=dict(boxstyle="round,pad=0.2", fc="white", ec=info["color"], alpha=0.85, lw=0.8),
                 arrowprops=dict(arrowstyle="->", color=info["color"], lw=1.1),
-            )
-
-    if "P" in evaluated["models"]:
-        p_base = evaluated["models"]["P"]["mAP50"][0]
-        if p_base is not None and p_base > 0:
-            p_half = 0.5 * float(p_base)
-            ax.axhline(
-                y=p_half,
-                color="#003366",
-                linestyle="--",
-                linewidth=1.2,
-                alpha=0.65,
-                label=f"Ngưỡng 50% mức chuẩn P ({p_half:.4f})",
             )
 
     ax.set_title("Đường Cong Suy Giảm mAP@0.5 Theo Hệ Số Tương Phản $\\alpha$ (E4)", fontsize=12, fontweight="bold", pad=12)
     ax.set_xlabel("Hệ số nén tương phản $\\alpha$ (Kênh L — CIE LAB)", fontsize=10.5, fontweight="bold")
     ax.set_ylabel("mAP@0.5 (TV4Evaluator)", fontsize=10.5, fontweight="bold")
     ax.set_xlim(-0.05, 1.05)
-    ax.set_ylim(-0.01, max(0.10, max_y * 1.18))
+    ax.set_ylim(-0.015, max(0.12, max_y * 1.35))
     ax.grid(True, linestyle=":", alpha=0.6)
-    ax.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.9, fontsize=9)
+    ax.legend(loc="upper left", ncol=2, frameon=True, facecolor="white", framealpha=0.92, fontsize=8.3)
 
     plt.tight_layout()
     plt.savefig(str(output_path), dpi=300)
     plt.close(fig)
+
+
+def replot_from_summary_csv(summary_csv: Path, output_png: Path) -> None:
+    """Vẽ lại biểu đồ điểm gãy trực tiếp từ e4_breakdown_summary.csv đã đo."""
+    if not summary_csv.is_file():
+        raise FileNotFoundError(f"Không tìm thấy summary CSV: {summary_csv}")
+    with summary_csv.open(encoding="utf-8-sig") as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        raise ValueError(f"Summary CSV rỗng: {summary_csv}")
+
+    models: dict[str, dict[str, Any]] = {}
+    alphas_seen: list[float] = []
+    for r in rows:
+        a = float(r["alpha"])
+        if a not in alphas_seen:
+            alphas_seen.append(a)
+        mid = r["model_id"]
+        if mid not in models:
+            meta = MODEL_META.get(mid, {"model_id": mid, "name": r["model_name"], "color": "#333333", "marker": "o"})
+            bd_raw = r.get("breakdown_alpha", "None")
+            bd_val = None if bd_raw in ("", "None", "null") else float(bd_raw)
+            models[mid] = {
+                **meta,
+                "cutoff": float(r["cutoff"]),
+                "alphas": [],
+                "mAP50": [],
+                "breakdown_alpha": bd_val,
+            }
+        models[mid]["alphas"].append(a)
+        m_raw = r["mAP50"]
+        models[mid]["mAP50"].append(None if m_raw in ("", "N/A") else float(m_raw))
+
+    plot_breakdown_curves({"alphas": alphas_seen, "models": models}, output_png)
 
 
 def run_e4_experiment(
@@ -604,7 +645,14 @@ def main() -> None:
     parser.add_argument("--predictions-dir", type=Path, default=None, help="Tùy chọn: chấm lại từ thư mục predictions JSON có sẵn")
     parser.add_argument("--output-dir", type=Path, default=REPO_ROOT / "results/e4", help="Thư mục xuất kết quả (mặc định results/e4, ngoài Git)")
     parser.add_argument("--save-stressed-images", action="store_true", help="Lưu ảnh biến thể theo từng alpha ra output-dir/stressed_images")
+    parser.add_argument("--replot-from-csv", type=Path, default=None, help="Vẽ lại biểu đồ điểm gãy từ file e4_breakdown_summary.csv có sẵn")
     args = parser.parse_args()
+
+    if args.replot_from_csv is not None:
+        out_png = args.output_dir / "e4_breakdown_curve.png"
+        replot_from_summary_csv(args.replot_from_csv, out_png)
+        print(json.dumps({"curve_png": str(out_png)}, ensure_ascii=False))
+        return
 
     result = run_e4_experiment(
         data_root=args.data_root,

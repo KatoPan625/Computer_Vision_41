@@ -11,6 +11,8 @@
 
 ```text
 TV5/
+├── deliverables/
+│   └── e4/                            # Kết quả E4 thực đo (CSV tổng, CSV theo tầng, PNG, manifest, predictions)
 ├── docs/
 │   ├── related_work/
 │   │   └── R01_related_work.md        # [R01] Khảo sát ≥3 công trình IEEE, cơ chế, giới hạn và đối sánh với P
@@ -18,14 +20,14 @@ TV5/
 │       └── R02_e4_design.md           # [R02] Thiết kế thực nghiệm E4, mô hình hóa C và tiêu chí điểm gãy (alpha*)
 ├── reports/
 │   └── e4_failure_stress/
-│       └── R03_e4_report.md           # [R03] Báo cáo quy trình và hướng dẫn chạy E4 thực tế
+│       └── R03_e4_report.md           # [R03] Báo cáo kết quả thực nghiệm E4 thực đo và phân tích giới hạn
 ├── scripts/
 │   ├── stress_contrast.py             # Module sinh ảnh biến thể nén tương phản L_alpha (LAB) và tính metric
-│   ├── run_e4_experiment.py           # Pipeline E4: stress 18 ảnh val -> suy luận A/B/P -> chấm TV4 -> xuất results/e4/
-│   └── generate_e4_docx.py            # Biên dịch Word R03 từ CSV/PNG/manifest thực đo
+│   ├── run_e4_experiment.py           # Pipeline E4: stress 18 ảnh val -> suy luận A/B/P -> chấm TV4 -> xuất CSV/PNG/manifest
+│   └── generate_e4_docx.py            # Biên dịch Word R03 từ TV5/deliverables/e4/
 ├── tests/
 │   ├── test_stress_contrast.py        # Unit tests cho stress_contrast.py
-│   └── test_e4_experiment.py          # Unit tests logic tìm alpha*, guard Evaluation và luồng export trên dữ liệu tổng hợp
+│   └── test_e4_experiment.py          # Unit tests logic tìm alpha*, guard Evaluation và luồng export
 └── README.md                          # Tài liệu tổng quan và hướng dẫn sử dụng TV5
 ```
 
@@ -36,10 +38,10 @@ TV5/
 | Mã việc | Nhiệm vụ | Hạn chót | Trạng thái | Minh chứng / Tài liệu |
 | :---: | :--- | :---: | :---: | :--- |
 | **R01** | Đọc và phân tích $\ge 3$ công trình liên quan | **08/11/2026** | **Đã hoàn thành** | [`docs/related_work/R01_related_work.md`](docs/related_work/R01_related_work.md) (4 công trình IEEE/CVPR, phân tích cơ chế, giới hạn, kế thừa/làm khác). |
-| **R02** | Thiết kế E4 và tiêu chí thất bại / điểm gãy | **15/11/2026** | **Đã hoàn thành trước hạn** | [`docs/e4_failure_stress/R02_e4_design.md`](docs/e4_failure_stress/R02_e4_design.md) (Chuẩn hóa công thức nén $L_\alpha$, xác lập tiêu chí $M(\alpha^*) < 0.5 M(1)$). |
-| **R03** | Chạy E4 và đối chiếu điểm gãy | 23/11/2026 | **Sẵn sàng chạy thực tế (chờ bộ ảnh & checkpoint A/B)** | [`scripts/run_e4_experiment.py`](scripts/run_e4_experiment.py), [`reports/e4_failure_stress/R03_e4_report.md`](reports/e4_failure_stress/R03_e4_report.md). Kết quả xuất vào `results/e4/` (ngoài Git). |
+| **R02** | Thiết kế E4 và tiêu chí thất bại / điểm gãy | **15/11/2026** | **Đã hoàn thành** | [`docs/e4_failure_stress/R02_e4_design.md`](docs/e4_failure_stress/R02_e4_design.md) (Chuẩn hóa công thức nén $L_\alpha$, xác lập tiêu chí $M(\alpha^*) < 0.5 M(1)$). |
+| **R03** | Chạy E4 và đối chiếu điểm gãy | 23/11/2026 | **Đã hoàn thành** | [`reports/e4_failure_stress/R03_e4_report.md`](reports/e4_failure_stress/R03_e4_report.md), [`deliverables/e4/e4_breakdown_summary.csv`](deliverables/e4/e4_breakdown_summary.csv), [`deliverables/e4/e4_by_stratum.csv`](deliverables/e4/e4_by_stratum.csv), [`deliverables/e4/manifest.json`](deliverables/e4/manifest.json). |
 | **R04** | Hoàn thiện tổng quan và nguồn IEEE ($\ge 5$ nguồn) | 23/11/2026 | Đã có dự thảo | Đã tổng hợp 6 nguồn chuẩn IEEE có DOI tại Mục 4 của `R01_related_work.md`. |
-| **R05** | Viết README và kiểm tra chạy lại toàn bộ | 26/11/2026 | Đang thực hiện | Kiểm thử tự động pipeline E4 trên fixture + hướng dẫn tái lập. |
+| **R05** | Viết README và kiểm tra chạy lại toàn bộ | 26/11/2026 | Đang thực hiện | Kiểm thử tự động pipeline E4 + hướng dẫn tái lập đầy đủ. |
 | **Q05** | Diễn tập và trả lời Q&A phần E4 & liên quan | 28/11/2026 | Chưa bắt đầu | Chuẩn bị slide và kịch bản bảo vệ. |
 
 ---
@@ -56,14 +58,22 @@ py -m pytest TV5/tests/
 py TV5/scripts/stress_contrast.py --input <duong_dan_anh_hoac_thu_muc> --output-dir results/e4_stress_samples --alphas 1.0 0.75 0.5 0.25 0.125 0.0
 ```
 
-### Chạy thực nghiệm E4 thật trên 18 ảnh inner-validation Development
-Yêu cầu có dữ liệu Development (`TV1/Du_lieu_thu_nghiem`), checkpoint fine-tuned A/B (`results/detector_training/{A,B}_run01/best_common_map50.pt`), checkpoint P khóa (`TV3/results/p02_finetune/20261107T184550+0700/training/best.pt`), và môi trường đầy đủ (`torch`, `ultralytics`, `pycocotools`):
-
+### Chạy thực nghiệm E4 hoặc chấm lại từ predictions đã lưu
 ```powershell
+# Chạy đầy đủ (khi có dữ liệu Development và checkpoint A/B/P)
 py -B TV5/scripts/run_e4_experiment.py `
   --data-root TV1/Du_lieu_thu_nghiem `
   --checkpoint-a results/detector_training/A_run01/best_common_map50.pt `
   --checkpoint-b results/detector_training/B_run01/best_common_map50.pt `
   --checkpoint-p TV3/results/p02_finetune/20261107T184550+0700/training/best.pt `
   --output-dir results/e4
+
+# Chấm lại từ bộ predictions thật đã bàn giao
+py -B TV5/scripts/run_e4_experiment.py `
+  --data-root TV1/Du_lieu_thu_nghiem `
+  --predictions-dir TV5/deliverables/e4/predictions `
+  --output-dir results/e4_recheck
+
+# Xuất báo cáo Word từ TV5/deliverables/e4/
+py -B TV5/scripts/generate_e4_docx.py
 ```
