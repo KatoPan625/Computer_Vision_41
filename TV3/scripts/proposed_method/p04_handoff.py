@@ -215,6 +215,44 @@ def verify_candidate(output):
     return {'integrity': 'PASS', 'status': record['status'], 'scientific_freeze': False, 'p04_complete': False}
 
 
+def verify_locked_production():
+    """Verify locked production checkpoint, P01 preregistration, portable 07/11 training archive, and contract."""
+    from hashlib import sha256
+    checkpoint = safe_path(TV3 / 'results/p02_finetune/20261107T184550+0700/training/best.pt', TV3)
+    ckpt_sha = digest(checkpoint)
+    expected_ckpt_sha = '972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e'
+    if ckpt_sha != expected_ckpt_sha:
+        raise ValueError(f'Locked checkpoint SHA256 mismatch: {ckpt_sha}')
+    detector = load_checkpoint(checkpoint)
+    if detector.config != PConfig():
+        raise ValueError(f'Locked checkpoint config differs from default PConfig: {detector.config}')
+    archive = safe_input_path(TV3 / 'deliverables/p02_training_source_20261107')
+    train_cfg = json.loads(safe_path(archive / 'training_metadata/training_config.json', TV3).read_text(encoding='utf-8'))
+    p01 = safe_path(TV3 / 'docs/proposed_method/P01_theory.md', TV3)
+    if digest(p01) != train_cfg['p01_sha256']:
+        raise ValueError('P01 changed after training')
+    prereg = p01.read_bytes().split(b'<!-- BEGIN PREREGISTRATION P01-v1.0 -->')[1].split(
+        b'<!-- END PREREGISTRATION P01-v1.0 -->')[0]
+    verified_sources = 0
+    for relative, expected in train_cfg['source_sha256'].items():
+        archived_file = safe_path(archive / relative, TV3)
+        if digest(archived_file) != expected:
+            raise ValueError(f'Portable training source archive mismatch: {relative}')
+        verified_sources += 1
+    contract = json.loads(safe_path(INTEGRATION, TV3).read_text(encoding='utf-8'))
+    cutoff = contract.get('m04', {}).get('p_confidence')
+    if cutoff != 0.30 or contract.get('m04', {}).get('selected_variant') != 'full':
+        raise ValueError('Integration contract does not record locked production P')
+    return {
+        'integrity': 'PASS',
+        'status': contract['status'],
+        'checkpoint_sha256': ckpt_sha,
+        'p01_preregistration_sha256': sha256(prereg).hexdigest(),
+        'locked_cutoff': cutoff,
+        'training_source_verified_count': verified_sources,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -225,7 +263,11 @@ def main():
     create.add_argument('--output', type=Path, required=True)
     verify = sub.add_parser('verify', help='verify referenced inputs and copied source/config')
     verify.add_argument('--output', type=Path, required=True)
+    sub.add_parser('verify-locked', help='verify locked production P against portable 07/11 archive and contract')
     args = parser.parse_args()
+    if args.command == 'verify-locked':
+        print(json.dumps(verify_locked_production(), ensure_ascii=True))
+        return
     if args.command == 'create':
         create_candidate(args.training, args.training_source, args.output, data=args.data)
     print(json.dumps(verify_candidate(args.output), ensure_ascii=False))

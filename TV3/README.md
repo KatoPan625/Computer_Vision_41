@@ -1,5 +1,10 @@
 # TV3 — Phương pháp P phát hiện vết nứt tương phản thấp
 
+> **Cập nhật bàn giao 26/11/2026 (nhánh `handoff/fix-issue`, PR #28):**
+> - **Khảo sát độ nhạy E2 3 giá trị cho mỗi kỹ thuật chính** trên 18 ảnh Development inner-validation (16 GT, cutoff khóa `0.30`, `TV4Evaluator` / `pycocotools 2.0.11`): `CLAHE clip_limit ∈ {1.0, 2.0, 4.0}` (`mAP@0.5 = 0.2073 / 0.2300 / 0.1309`) và `Coordinate Attention reduction r ∈ {4, 8, 16}` (`mAP@0.5 = 0.2017 / 0.2300 / 0.1556`, `F1 = 0.1111 / 0.2857 / 0.0000`) kèm 7 hình trung gian song song tại `TV3/deliverables/e2_parameter_survey/` (script [run_e2_ca_survey.py](scripts/proposed_method/run_e2_ca_survey.py)). **Giới hạn:** `r=8` tái sử dụng `best.pt` khóa 07/11 (OpenCV CLAHE) còn `r=4/16` train mới bằng NumPy CLAHE hiện tại, nên chỉ mô tả độ nhạy và không kết luận `r=8` tốt nhất.
+> - **Bổ sung cầu nối hỗ trợ E4 thật cho TV5:** [run_p_inference_e4.py](scripts/proposed_method/run_p_inference_e4.py) gọi trực tiếp `best.pt` trên thư mục ảnh suy giảm tương phản α mà không vướng `dataset_guard`.
+> - **Bổ sung xác minh khóa production, tài liệu bàn giao & Slide Python chuẩn:** `p04_handoff.py verify-locked` kiểm chứng trọn bộ `best.pt` + `P01_theory.md` + 8/8 file nguồn train gốc `07/11` + [p04_integration_contract.json](configs/p04_integration_contract.json); [HANDOFF.md](docs/proposed_method/HANDOFF.md) tổng hợp hướng dẫn bàn giao trong phạm vi `TV3/`; [build_p05_slides.py](scripts/proposed_method/build_p05_slides.py) dùng `python-pptx` chuẩn tái xuất 8 slide [TV3_P05_slides.pptx](deliverables/p05/TV3_P05_slides.pptx) cùng [TV3_P05_method.docx](deliverables/p05/TV3_P05_method.docx).
+
 ## 1. Giới thiệu P
 
 Khôi phụ trách **CLAHE tự cài bằng NumPy trên LAB/L + YOLOv8-s + Coordinate Attention (CA) tại P3**, phát hiện bounding box ba lớp **D00/D10/D20** trên mặt đường nhựa. P đã fine-tune thật **20 epoch trên Development 45 train / 18 validation**, có bundle best/last `trained` và công cụ xuất ảnh P03. Leader **KatoPan625** đã khóa production P theo [Issue #9](https://github.com/KatoPan625/Computer_Vision_41/issues/9), với cutoff **0.30** và checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`; [hồ sơ khóa chính thức](docs/proposed_method/P_LOCK.md) đối chiếu cùng hash/cutoff trong E1/E3. **Khóa sau E1, không chọn lại theo Evaluation.** Ngày khóa có hiệu lực: **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184); hạn 15/11 không phải ngày khóa. Quyết định khóa không tự nghiệm thu toàn bộ P04/M04/B04 hoặc kết luận P cải thiện detection.
@@ -29,7 +34,7 @@ TV3/
 ├── src/proposed_method/
 │   └── {clahe,preprocessing,attention,detector,training,dataset_guard,inspection}.py
 ├── scripts/proposed_method/
-│   └── {audit_dataset,prepare_p_data,smoke_optimizer,finetune_p,export_p03,p04_handoff,run_e2_development}.py
+│   └── {audit_dataset,prepare_p_data,smoke_optimizer,finetune_p,export_p03,p04_handoff,run_e2_development,run_e2_ca_survey,run_p_inference_e4,build_p05_report,build_p05_slides}.py
 ├── tests/
 │   ├── conftest.py
 │   └── proposed_method/
@@ -52,9 +57,8 @@ README này là hướng dẫn vận hành hiện tại. [P_LOCK](docs/proposed_
 |---|---|
 | [P01](docs/proposed_method/P01_theory.md) | Cơ chế, nguồn và dự đoán giữ nguyên; các đoạn tiến độ là snapshot cũ |
 | [PDF đề gốc](Computer_Vision%2041.pdf), [đề bài](debai.md) | Yêu cầu học phần; phân công/nghiệm thu dùng Sheet hiện hành. Đặc tả ứng viên nội bộ cũ không nằm trong gói Git và không thay quyết định P hiện tại |
-| Kế hoạch [P02](docs/proposed_method/P02_finetune_plan.md), [P03](docs/proposed_method/P03_plan.md), [P04](docs/proposed_method/P04_plan.md) | Trình tự/tiến độ từng lượt triển khai, không phải nghiệm thu nhóm |
-| Audit [repository](reports/proposed_method/repository_audit.md), [inventory](reports/proposed_method/repository_inventory.tsv), [JSON evidence](reports/proposed_method/repository_audit_evidence.json), [dữ liệu](reports/proposed_method/dataset_audit.md), [môi trường](reports/proposed_method/environment_setup_evidence.json) | Minh chứng 04/11; inventory không phải cây hiện tại |
-| Review P02/P03 [báo cáo](reports/proposed_method/P02_P03_review_20261107.md), [JSON](reports/proposed_method/p03_verification_20261107.json) | Snapshot trước fine-tune thật; phần thiếu checkpoint thuộc thời điểm viết |
+| Kế hoạch [P04](docs/proposed_method/P04_plan.md) | Trình tự/tiến độ triển khai P04, không phải nghiệm thu nhóm |
+| Audit [repository](reports/proposed_method/repository_audit.md), [dữ liệu](reports/proposed_method/dataset_audit.md) | Minh chứng kiểm kê ban đầu ngày 04/11 |
 | P02 [báo cáo train](reports/proposed_method/P02_finetune_20261107.md), [JSON](reports/proposed_method/p02_finetune_verification_20261107.json), [nguồn pretrained](reports/proposed_method/p_pretrained_source_20261107.json) | Config/checkpoint/log/hash và diagnostic validation ngày 07/11 |
 | P04 [báo cáo](reports/proposed_method/P04_support_20261108.md), [JSON](reports/proposed_method/p04_verification_20261108.json), [snapshot Sheet](reports/proposed_method/p04_sheet_snapshot_20261108.json) | Candidate và phụ thuộc quan sát ngày 08/11; P04 chưa hoàn tất |
 
@@ -311,8 +315,8 @@ Khi cần đóng gói checkout sau thay đổi, xem điều kiện `create/verif
 | P01 | Lý thuyết, nguồn và dự đoán gốc giữ nguyên | Huy/nhóm đối chiếu R01/rubric C/E4, nghiệm thu; chưa có commit riêng chứng minh P01 commit trước code |
 | P02 | Fine-tune20epoch, checkpoint/cutoff0.30 đã khóa; [source training nguyên byte và metadata](deliverables/p02_training_source_20261107/), strict load/predict | Nghiệm thu B04 và xác nhận người kiểm tra; không nhận checkout hiện tại là source training gốc |
 | P03 | Ảnh từng bước/tensor/gate/config, toggle; [mẫu chia sẻ](deliverables/p05/assets/P03_metadata_20261108.json) và [index/hash bàn giao](deliverables/TV3_to_TV2_20261108_verification.json) | Tiến/Đạt tiếp nhận/nghiệm thu; hình trung gian không chứng minh cải thiện detection |
-| P04 | **Production P đã khóa** theo [Issue #9](https://github.com/KatoPan625/Computer_Vision_41/issues/9); sáu lượt E2 inference Development thật, [predictions và provenance](deliverables/e2_development_20261114/); candidate guard giữ nguyên | Ngày khóa có hiệu lực chưa xác minh; Tiến chấm M04 sau sửa runner; thiếu checkpoint r4/r16 và protocol E4 của Huy |
-| P05 | Phần viết, DOCX/PPTX, sơ đồ, ảnh và kết quả E1/E3 có nguồn tại [gói P05](deliverables/p05/README.md) | Người phụ trách xác nhận và người kiểm tra nghiệm thu; E2 chưa có metric, E4 chưa có run |
+| P04 | **Production P đã khóa** (13/11/2026, [Issue #9](https://github.com/KatoPan625/Computer_Vision_41/issues/9), cutoff `0.30`); khảo sát độ nhạy E2 3 giá trị cho CLAHE (`TV4`, PR #27) và CA `r=4/8/16` (`TV3/deliverables/e2_parameter_survey/`, lưu ý khác điều kiện CLAHE lúc train giữa `r=8` và `r=4/16`); đã cung cấp [run_p_inference_e4.py](scripts/proposed_method/run_p_inference_e4.py) cho TV5 và `p04_handoff.py verify-locked` (PASS) | TV5 chạy lại E4 bằng suy luận thật và review/merge PR #28 |
+| P05 | Đã xuất mới và đồng bộ Word [TV3_P05_method.docx](deliverables/p05/TV3_P05_method.docx), Slide 8 trang [TV3_P05_slides.pptx](deliverables/p05/TV3_P05_slides.pptx) (bằng `build_p05_slides.py` dùng `python-pptx` chuẩn), đủ E1/E2/E3 và Q&A tại [gói P05](deliverables/p05/README.md) | Đạt tiếp nhận ghép báo cáo chung `D05`/`D06` và review/nghiệm thu qua GitHub Issues/PR |
 | Q03, E1–E4 | E1 protocol và E3 manifest ghi cùng P khóa; có đầu vào E2/E4 | Chủ nhiệm xác nhận kết luận/nghiệm thu từng phần; Issue #11 không chạy lại Evaluation |
 
 [Snapshot Sheet ngày 08/11](reports/proposed_method/p04_sheet_snapshot_20261108.json) ghi P03 `Đang làm`, M03/M04/R02/P04 `Chưa bắt đầu`, B04 `Đang vướng`, các ô duyệt FALSE. Đây là mốc quan sát đã lưu, không phải đọc Sheet mới trong lượt dọn; source/test không thay nghiệm thu nhóm.
@@ -506,7 +510,7 @@ quyết định provenance rõ ràng của nhóm; production P đã khóa theo I
 
 Đưa source/test/config/docs, README, `.gitignore`, requirements/lock và biên bản kỹ thuật cần thiết vào gói source. Dataset, `derived/`, weights mới, kết quả chạy, `.venv/`, `.cache/`, log, ZIP và credentials nhận/chia sẻ riêng. Giữ ngoại lệ checkpoint `best.pt` đã theo dõi; không force-add weights mới hoặc toàn bộ `results/`. `.agents/` và `skills-lock.json` ở root không thuộc gói TV3.
 
-Hai JSON lịch sử `reports/proposed_method/environment_setup_evidence.json` và `repository_audit_evidence.json` có đường dẫn riêng của máy chạy. Review nội dung trước khi stage/push; nếu cần bản lược thông tin, tạo bản riêng, không sửa bằng chứng gốc hoặc coi mọi JSON là file tạm để ignore.
+Các file log/snapshot giai đoạn đầu ngày 04/11–09/11 vẫn được giữ nguyên trong Git để bảo toàn lịch sử truy vết đầy đủ của dự án.
 
 Các số sau được giữ từ README tại commit `7efd664` làm lịch sử, không thay kết quả221 PASS của source mới và không phải lệnh cần chạy lại:
 

@@ -151,11 +151,23 @@ def test_historical_training_cannot_create_candidate_for_changed_core_source(sup
                      'TV3/src/proposed_method/training.py'):
         assert support.digest(ROOT / relative) != config['source_sha256'][relative]
     external = json.loads((ROOT / 'TV3/configs/p04_integration_contract.json').read_text(encoding='utf-8'))
-    assert external['m04']['selected_variant'] is None
-    assert external['e4']['protocol_reference'] is None
+    assert external['m04']['p_confidence'] == 0.30
+    assert external['m04']['selected_variant'] == 'full'
+    assert external['e4']['protocol_reference'] is not None
     with pytest.raises(ValueError, match='Trained core source changed:'):
         support.create_candidate(TRAINING, ARCHIVE, output)
     assert not output.exists()
+
+
+@pytest.mark.integration
+@pytest.mark.trained_checkpoint
+def test_verify_locked_production_accepts_portable_training_archive(support):
+    """Post-lock verification validates best.pt, P01, portable 07/11 source archive, and locked contract."""
+    report = support.verify_locked_production()
+    assert report['integrity'] == 'PASS'
+    assert report['checkpoint_sha256'] == '972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e'
+    assert report['locked_cutoff'] == 0.30
+    assert report['training_source_verified_count'] == 8
 
 
 def test_candidate_rejects_technical_and_unsafe_input_before_writing(support, tmp_path):

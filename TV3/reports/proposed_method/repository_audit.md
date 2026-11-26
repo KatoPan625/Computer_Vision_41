@@ -116,7 +116,7 @@ Các lệnh đọc/kiểm kê `git status --short --branch`, `git branch --show-
 | `python -B TV2/run_detectors.py --help` | root | 1 | `ModuleNotFoundError: No module named 'cv2'` trước parser |
 | `git diff --exit-code -- TV2 TV1 TV4 TV5 README.md CONTRIBUTING.md .gitignore` | root | 0 | Không có thay đổi phần nguồn chung/thành viên khác tại lúc kiểm tra |
 
-Đã chạy lại ba lệnh pytest/unittest/runner help sau xác nhận của Khôi lúc16:41:06; cả ba vẫn exit1 với cùng nguyên nhân. Kết quả mới: unittest22passed,0assertion failures,0skipped,9module import errors; pytest chưa khởi động. Log mới và kiểm tra assets tại [recheck.json](../../../results/proposed_method/repository_audit/20261104T164106+0700_requirement1_confirmation/recheck.json); bản tóm tắt được lưu vào `followup_confirmation` trong evidence JSON. Không ghi đè log/snapshot gốc.
+Đã chạy lại ba lệnh pytest/unittest/runner help sau xác nhận của Khôi lúc 16:41:06; cả ba vẫn exit 1 với cùng nguyên nhân. Kết quả mới: unittest 22 passed, 0 assertion failures, 0 skipped, 9 module import errors; pytest chưa khởi động. Log mới và kiểm tra assets tại `results/proposed_method/repository_audit/20261104T164106+0700_requirement1_confirmation/recheck.json` *(file runtime bị Git ignore)*; bản tóm tắt được lưu vào `followup_confirmation` trong evidence JSON. Không ghi đè log/snapshot gốc.
 
 22 test chạy được thuộc `test_box_utils` (3), `test_dataset` (11), `test_freeze_tv2` (8). Chín module còn lại lỗi import NumPy/OpenCV trước khi chạy assertion, không được đổi thành skipped hoặc pass. Static AST đếm71 test trong12file; con số “71 đạt” ở tài liệu TV2 là kết quả trên máy An, chưa được xác nhận tại đây. Fixtures/mock của test hiện có chỉ kiểm logic/contract, không phải thí nghiệm detection thật.
 
@@ -126,7 +126,7 @@ Môi trường ở **hai lượt audit đầu trước cài đặt**: `/usr/bin/
 
 Sau kiểm thử đã dọn cache cài đặt và bản sao test tạm theo yêu cầu Khôi, giải phóng398.1MiB. Giữ nguyên môi trường dùng thật, log và hash bằng chứng; kiểm tra lại pip check và import OpenCV/PyTorch đều exit0. Không tạo thêm file báo cáo cho lượt dọn này.
 
-Log đầy đủ, argv/CWD/exit code/timestamp: [commands.json](../../../results/proposed_method/repository_audit/20261104T162506+0700_requirement1/commands.json), [pytest](../../../results/proposed_method/repository_audit/20261104T162506+0700_requirement1/pytest_existing.log), [unittest](../../../results/proposed_method/repository_audit/20261104T162506+0700_requirement1/unittest_existing.log), [runner help](../../../results/proposed_method/repository_audit/20261104T162506+0700_requirement1/runner_help.log). Runtime logs ở root `results/` được Git bỏ qua; bản tóm tắt kiểm tra và hash log có trong [repository_audit_evidence.json](repository_audit_evidence.json).
+Log đầy đủ, argv/CWD/exit code/timestamp: `results/proposed_method/repository_audit/20261104T162506+0700_requirement1/{commands.json, pytest_existing.log, unittest_existing.log, runner_help.log}` *(runtime logs ở root `results/` được Git bỏ qua)*; bản tóm tắt kiểm tra và hash log có trong [repository_audit_evidence.json](repository_audit_evidence.json).
 
 Kiểm tra bảo toàn sau audit: SHA256 của **72/72 file tracked** giữ nguyên; kích thước và `mtime_ns` của **548/548 file dữ liệu** giữ nguyên. Kiểm tra dữ liệu này chỉ so stat, không đọc bytes Evaluation và không thay kiểm chứng checksum dữ liệu ở bước sau. Parse AST **23 file Python** và parse **4 config JSON** không lỗi; đây là kiểm tra tĩnh, không thay test/inference. Các link tới file trong hai tài liệu audit đã được kiểm tra tồn tại. `git diff --check` trả exit0.
 
@@ -167,7 +167,7 @@ Commit được kiểm tra: `4cf332f25711c2426c2b88d4fdca3c7b7b437ed3`, nhánh `
 
 Trạng thái: đã đối chiếu tài liệu với source hiện có; **chưa kiểm chứng tích hợp/inference thật trên máy Khôi**. Khôi đã chốt đầu ra Bounding Box; A=YOLOv8-n raw, B=YOLOv8-n+CLAHE, C=Faster R-CNN ResNet-50, P=YOLOv8-s+CLAHE+Coordinate Attention. Code C hiện có sử dụng ResNet50-FPN. Hai thành phần xử lý tương phản thấp của P là CLAHE và Coordinate Attention. Metric chính mAP@0.5; phụ mAP@0.5:0.95 và P/R/F1. Không còn blocker về lựa chọn kiến trúc hoặc tên metric.
 
-Đây là đầu ra Yêu cầu 1, chưa phải P01: vị trí chèn attention, cơ chế chi tiết, cấu hình và thiết kế E3 còn thuộc bước sau. Đã đọc toàn bộ [đặc tả TV3](../../Codex_Dac_ta_Khoi_CV41.md) trước khi đối chiếu repo. Xác nhận trực tiếp của Khôi thay trạng thái ứng viên phương pháp trong đặc tả; không triển khai nhánh chuẩn hóa nền thay cho P đã chốt. Các ví dụ JSON dưới đây chỉ mô tả schema.
+Đây là đầu ra Yêu cầu 1, chưa phải P01: vị trí chèn attention, cơ chế chi tiết, cấu hình và thiết kế E3 còn thuộc bước sau. Đã đọc toàn bộ tài liệu đặc tả TV3 (`TV3/Codex_Dac_ta_Khoi_CV41.md`, file cục bộ được Git bỏ qua) trước khi đối chiếu repo. Xác nhận trực tiếp của Khôi thay trạng thái ứng viên phương pháp trong đặc tả; không triển khai nhánh chuẩn hóa nền thay cho P đã chốt. Các ví dụ JSON dưới đây chỉ mô tả schema.
 
 ### 9.1. Mapping đường dẫn theo repo thực tế
 

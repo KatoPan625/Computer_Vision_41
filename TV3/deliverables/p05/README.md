@@ -1,15 +1,15 @@
 # Gói nội dung P05
 
-## Bản hiện hành — 15/11/2026
+## Bản hiện hành — 26/11/2026
 
-**Phần kỹ thuật P05 sẵn chuyển review/ghép báo cáo; chưa có nghiệm thu chính thức.** Bản hiện hành có lý thuyết/phương pháp, sơ đồ, ảnh trung gian và bảng E1/E3 có nguồn. Sáu run E2 Development đã xuất thật; chưa có metric chất lượng, checkpoint r4/r16 hoặc kết quả E4 đã xác nhận.
+**Phần kỹ thuật P05 & khảo sát độ nhạy E2 đã đồng bộ với `main` và sẵn sàng bàn giao ghép báo cáo chung.** Bản hiện hành có đầy đủ lý thuyết/phương pháp, sơ đồ, ảnh trung gian P03, **khảo sát độ nhạy E2 3 giá trị cho mỗi kỹ thuật chính** (`CLAHE clip_limit ∈ {1.0, 2.0, 4.0}` từ TV4 và `Coordinate Attention reduction r ∈ {4, 8, 16}` từ `TV3/deliverables/e2_parameter_survey/` kèm ảnh trung gian song song từng bước; lưu ý `r=8` dùng lại `best.pt` 07/11 train bằng OpenCV CLAHE còn `r=4/16` train bằng NumPy CLAHE hiện tại nên chỉ mô tả độ nhạy, không kết luận `r=8` tối ưu), bảng E1/E3 có nguồn, và script hỗ trợ E4 thật (`TV3/scripts/proposed_method/run_p_inference_e4.py`). Script xuất slide dùng `python-pptx` chuẩn (`TV3/scripts/proposed_method/build_p05_slides.py`).
 
-Production theo [P_LOCK](../../docs/proposed_method/P_LOCK.md): **clip2/grid8/r8/input640, Full ON, cutoff 0.30**, checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`. Issue #9 do KatoPan625 tạo 13/11/2026 12:39:07 +07 (`2026-11-13T05:39:07Z`); ngày khóa có hiệu lực: **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184). **Khóa sau E1, không chọn lại theo Evaluation.** Cấu hình/cutoff không còn chờ chọn lại M04.
+Production theo [P_LOCK](../../docs/proposed_method/P_LOCK.md): **clip2/grid8/r8/input640, Full ON, cutoff 0.30**, checkpoint SHA256 `972fb4ac495248d79a49eed26bbbddea6b10cf88e566f60aecce7b93250a3f0e`. Issue #9 do KatoPan625 tạo 13/11/2026 12:39:07 +07 (`2026-11-13T05:39:07Z`); ngày khóa có hiệu lực: **13/11/2026**, theo [leader xác nhận](https://github.com/KatoPan625/Computer_Vision_41/issues/11#issuecomment-6879378184). **Khóa sau E1, không chọn lại theo Evaluation.**
 
 | Sản phẩm hiện hành | Nội dung / cách nhận |
 |---|---|
-| [DOCX](TV3_P05_method.docx) | Phần phương pháp, công thức native, pipeline, cặp ảnh L/P3 thật, E1/E3 và giới hạn có nguồn |
-| [PPTX](TV3_P05_slides.pptx) | Đúng sáu slide 16:9, sơ đồ/table native và speaker notes; slide 5 là hai bảng E1/E3, slide 6 là khóa/giới hạn |
+| [DOCX](TV3_P05_method.docx) | Phần phương pháp, công thức native OMML, pipeline, cặp ảnh L/P3 thật, **bảng & ảnh trung gian E2 đủ 3 giá trị (CLAHE + CA)**, E1/E3 và giới hạn có nguồn |
+| [PPTX](TV3_P05_slides.pptx) | **Tám slide 16:9**, bảng native & speaker notes (Slide 5–6: E2 CLAHE 3 mức & CA 3 mức `r=4/8/16`; Slide 7: E1/E3; Slide 8: khóa & hỗ trợ E4), xuất bằng `build_p05_slides.py` |
 | [Markdown phương pháp](../../reports/proposed_method/method_section.md), [outline slide](../../docs/proposed_method/slide_outline.md), [Q&A](../../docs/proposed_method/qna.md) | Nguồn biên tập, kết quả và lời trình bày; Q&A chưa là Q03 đã diễn tập |
 | [Nguồn](../../reports/proposed_method/references.md), [danh mục hình](../../reports/proposed_method/figures_manifest.md), [quan sát](../../reports/proposed_method/development_observations.md), [phân tích lỗi](../../reports/proposed_method/failure_analysis.md) | Phân biệt cơ chế, giả thuyết và kết quả; năm nguồn sơ cấp không tự hoàn thành tổng quan ≥3 công trình của TV5 |
 | [Checklist](checklist_acceptance.md), [inventory](evidence_inventory.json) | Kiểm hiện hành ngày 14/11 và phần còn chờ; biên bản/snapshot 09/11 giữ riêng như lịch sử |
@@ -24,9 +24,9 @@ Office nhúng ảnh để mở độc lập. [assets/](assets/) giữ tám PNG P
 
 ### Phần còn chờ và cách cập nhật
 
-M04/E2 chờ Tiến xử lý fallback runner R1/R2 và chấm Development đúng protocol; chưa có weights r4/r16 hoặc khảo sát train/inference nhất quán. E4 chờ Huy/Tiến/Đạt xác nhận rubric C, ΔL, phép tạo mức/lưới và quy tắc gãy trước run. An/người phụ trách xác nhận tiếp nhận và nghiệm thu B04/P01–P05/YC06 riêng. Nguồn Git P01 chỉ chứng minh có trước training 07/11, chưa chứng minh trước viết code; không sửa dự đoán/hash/timestamp để lấp khoảng trống.
+M04/E2 đã được Tiến hoàn tất chấm điểm cho 3 mức `clip_limit ∈ {1.0, 2.0, 4.0}` tại `TV4/docs/e2_parameter_survey_report.md` (PR #27), và TV3 đã bổ sung đầy đủ khảo sát 3 mức `reduction r ∈ {4, 8, 16}` kèm 7 hình trung gian song song tại `TV3/deliverables/e2_parameter_survey/` (giữ nguyên checkpoint khóa `r=8`). Về E4, thiết kế `R02` đã có tại `TV5/docs/e4_failure_stress/R02_e4_design.md` và TV3 đã cung cấp script `TV3/scripts/proposed_method/run_p_inference_e4.py` nạp đúng `best.pt` để TV5 chạy lại suy luận thật (không trích dẫn số liệu mô phỏng cứng trong PR #23). An/người phụ trách xác nhận tiếp nhận và nghiệm thu B04/P01–P05/YC06 riêng. Nguồn Git P01 chỉ chứng minh có trước training 07/11, chưa chứng minh trước viết code; không sửa dự đoán/hash/timestamp để lấp khoảng trống.
 
-Sheet live được rà soát ngày 14/11 ghi P01/P02/P03 hoàn thành, P04 đang làm, P05 chưa bắt đầu (Khôi, hạn 23/11), tất cả Duyệt=false. Gói kỹ thuật không thay Sheet hay nghiệm thu người kiểm tra. Windows native 315 passed, 0 failed/skipped/warnings chỉ thuộc commit `63a382d8032e40a712004cad1807a012f4a72cc2`, run `43591100828`, job `132435801271`; chưa kiểm các cập nhật hiện tại.
+Các tài liệu Word/Slide và mã băm hiện hành nằm ở `current_review_20261126` trong [inventory](evidence_inventory.json); tài liệu bàn giao kỹ thuật đặt tại [HANDOFF.md](../../docs/proposed_method/HANDOFF.md). Tiến độ và nghiệm thu được theo dõi trực tiếp qua GitHub Issues/PR của nhóm.
 
 Lượt cập nhật ngày 15/11 chỉ đối chiếu kết quả lưu sẵn và đóng gói/render Office, không chạy training hoặc Evaluation. Theo yêu cầu của Khôi, bản sửa được đưa lên PR #20 để kiểm CI/review và bàn giao cho Đạt qua Issue #11; không đóng Issue hay tự xác nhận nghiệm thu. Tái xuất theo hướng dẫn lịch sử bên dưới rồi render lại toàn bộ; môi trường xuất Office khác môi trường P. Không dùng verification/checksum 09/11 cho binary mới.
 
@@ -48,7 +48,7 @@ Khôi, TV3, 09/11/2026. **Bản nháp có kiểm chứng, sẵn chuyển biên t
 - [Slide PowerPoint](TV3_P05_slides.pptx): sáu slide tổng cộng, khổ16:9, sơ đồ CA/pipeline và bảng ablation chỉnh sửa được, bảy PNG nhúng, có speaker notes và nguồn theo slide.
 - [Nguồn Markdown báo cáo](../../reports/proposed_method/method_section.md), [nguồn slide và lời trình bày](../../docs/proposed_method/slide_outline.md), [gợi ý Q&A](../../docs/proposed_method/qna.md).
 - [Nguồn tham khảo](../../reports/proposed_method/references.md), [danh mục hình/caption](../../reports/proposed_method/figures_manifest.md), [quan sát Development](../../reports/proposed_method/development_observations.md), [giả thuyết thất bại](../../reports/proposed_method/failure_analysis.md).
-- [Checklist và việc chờ](checklist_acceptance.md), [inventory đầu vào](evidence_inventory.json), [snapshot Sheet09/11](sheet_snapshot_20261109.json), [biên bản kiểm P05 máy đọc được](verification_20261109.json).
+- [Checklist và việc chờ](checklist_acceptance.md), [inventory đầu vào](evidence_inventory.json).
 
 Các ảnh đã nhúng trong DOCX/PPTX nên hai file Office mở độc lập, không cần cache hay checkpoint. `assets/` giữ tám PNG P03 nguyên byte và hai sơ đồ ở cả SVG/PNG để Đạt biên tập. Không kèm bộ dữ liệu, XML, weights hoặc bản sao checkpoint. SVG giữ text, PPTX giữ diagram/table native. Khi sửa Word/PowerPoint trực tiếp, cần kiểm lại caption/config để tránh lệch với Markdown nguồn.
 
@@ -73,10 +73,8 @@ Công cụ đóng gói này chỉ đọc nội dung Markdown/PNG; không import 
 Tại máy đã có managed runtime như phiên này, từ repo root:
 
 ```bash
-/home/khoi/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python \
-  TV3/scripts/proposed_method/build_p05_report.py --output /tmp/P05_method_review.docx
-/home/khoi/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node \
-  TV3/scripts/proposed_method/build_p05_slides.mjs
+python TV3/scripts/proposed_method/build_p05_report.py --overwrite
+python TV3/scripts/proposed_method/build_p05_slides.py
 ```
 
 Lệnh report từ chối ghi đè nếu không có `--overwrite`; dùng output mới khi review. Builder slide tạo staging/receipt mới và cập nhật bản public bằng byte của output đã qua finalizer. Script slide đọc ảnh từ `assets/` trong gói, không cần cache riêng; cache chỉ còn được nhắc trong notes như đường provenance gốc. Script dùng các path managed runtime của máy tạo; trên máy khác cần cấu hình đúng đường runtime/skill, không sửa source P để xuất slide. Hai file Office cuối không phụ thuộc các path này để xem.
