@@ -71,9 +71,7 @@ def test_monotonic_contrast_reduction(sample_image: np.ndarray) -> None:
 
 
 def test_alpha_one_fidelity(sample_image: np.ndarray) -> None:
-    """Tại alpha=1.0, ảnh không được sai khác đáng kể so với ảnh gốc (chỉ cho phép sai số nhỏ do chuyển đổi màu LAB)."""
+    """Tại alpha=1.0, ảnh phải giữ nguyên tuyệt đối để M(1.0) khớp baseline B04 trên ảnh gốc."""
     out = apply_contrast_stress(sample_image, 1.0)
-    diff = np.abs(out.astype(np.int16) - sample_image.astype(np.int16))
-    # Sai số tối đa do round-trip BGR -> LAB -> BGR trên OpenCV thường <= 2
-    assert np.mean(diff) < 2.0
-    assert np.max(diff) <= 3
+    assert np.array_equal(out, sample_image)
+    assert out is not sample_image

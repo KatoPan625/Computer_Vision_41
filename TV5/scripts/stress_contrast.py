@@ -41,6 +41,10 @@ def apply_contrast_stress(image_bgr: np.ndarray, alpha: float) -> np.ndarray:
     if image_bgr.dtype != np.uint8 or image_bgr.ndim != 3:
         raise ValueError("Ảnh đầu vào phải là mảng numpy uint8 kích thước H x W x 3.")
 
+    # alpha=1.0 là mức chuẩn M(1.0): trả ảnh gốc, vì round-trip BGR->LAB->BGR tự nó đã đổi ~80% pixel.
+    if alpha == 1.0:
+        return image_bgr.copy()
+
     # 1. Chuyển đổi sang không gian LAB
     lab = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2LAB)
     l_channel = lab[:, :, 0].astype(np.float64)
